@@ -191,6 +191,45 @@ describe('Testing Markdown Builder: enums', () => {
   });
 });
 
+describe('Testing Markdown Builder: custom attributes', () => {
+  let schemas;
+  let results;
+
+  before(async () => {
+    schemas = await traverseSchemas('custom-attributes');
+    results = build({
+      includeProperties: ['x-false', 'x-zero', 'x-empty', 'x-null', 'x-true', 'x-text', 'x-missing'],
+    })(schemas);
+  });
+
+  [['x-false', 'false'], ['x-zero', '0'], ['x-empty', ''], ['x-null', 'null']].forEach(([name, value]) => {
+    it(`includes the explicitly selected ${name} attribute`, () => {
+      assertMarkdown(results['custom-attributes'])
+        .contains(`${name}: ${value}`.trimEnd());
+    });
+  });
+
+  it('preserves truthy attributes and omits missing or unselected attributes', () => {
+    assertMarkdown(results['custom-attributes'])
+      .contains('x-true: true')
+      .contains('x-text: retained')
+      .doesNotContain('x-missing:')
+      .doesNotContain('x-unselected:');
+  });
+
+  it('omits custom attributes when none are selected', () => {
+    const defaultResults = build()(schemas);
+    assertMarkdown(defaultResults['custom-attributes'])
+      .doesNotContain('x-false:')
+      .doesNotContain('x-zero:')
+      .doesNotContain('x-empty:')
+      .doesNotContain('x-null:')
+      .doesNotContain('x-true:')
+      .doesNotContain('x-text:')
+      .doesNotContain('x-unselected:');
+  });
+});
+
 describe('Testing Markdown Builder: null', () => {
   let results;
 
