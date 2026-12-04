@@ -208,6 +208,35 @@ describe('Testing Markdown Builder: Skip titles', () => {
   });
 });
 
+describe('Testing Markdown Builder: YAML default', () => {
+  let results;
+
+  before(async () => {
+    const schemas = await traverseSchemas('format');
+    const builder = build({ header: false, exampleFormat: 'yaml' });
+    results = builder(schemas);
+  });
+
+  it('Format Schema has YAML default', () => {
+    assertMarkdown(results.format)
+      .fuzzy`## Properties Default Value
+
+The default value is:
+
+\`\`\`yaml
+format: Coolness
+value: Maximum
+\`\`\``;
+  });
+
+  it('False default renders as YAML', async () => {
+    const schemas = await traverseSchemas('boolean-defaults');
+    const builder = build({ header: false, exampleFormat: 'yaml' });
+    assertMarkdown(builder(schemas)['boolean-defaults'])
+      .contains('```yaml\nfalse\n```');
+  });
+});
+
 describe('Testing Markdown Builder: enums', () => {
   let results;
 

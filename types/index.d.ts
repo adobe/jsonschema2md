@@ -39,7 +39,8 @@ export type GeneratedOutput = import("../types/api.js").GeneratedOutput;
  * @param {string} [options.i18n="locales/"] - (optional) Path to a locales folder with
  * JSON files used for internationalization.
  * @param {"en_US" | "de"} [options.language="en_US"] - (optional) Selected language.
- * @param {"json" | "yaml"} [options.exampleFormat="json"] - (optional) How to format examples.
+ * @param {"json" | "yaml"} [options.exampleFormat="json"] - (optional) How to format
+ * examples and default values.
  * @param {string[]} [options.includeProperties=[]] - (optional) Name of custom properties
  * which should be also in the description of an element.
  * @param {boolean} [options.header=true] - (optional) Whether or not to include the header
