@@ -1,5 +1,6 @@
 export default function build({ header, links, includeProperties, rewritelinks, linkTitles, exampleFormat, skipProperties: rawSkipProperties, singleFile, }?: {
     exampleFormat?: string;
+    header?: boolean;
     includeProperties?: any[];
     linkTitles?: boolean;
     links?: {};
