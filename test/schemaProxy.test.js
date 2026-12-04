@@ -116,6 +116,19 @@ describe('Testing Schema Proxy', () => {
     ]));
   });
 
+  it('Schema proxy resolves local Reference Pointers in schemas without $id', () => {
+    const myloader = loader();
+    const withoutId = (type) => ({
+      definitions: { value: { type } },
+      properties: { list: { items: { anyOf: [{ $ref: '#/definitions/value' }] } } },
+    });
+    const first = myloader('/schemas/first.schema.json', withoutId('string'));
+    const second = myloader('/schemas/second.schema.json', withoutId('number'));
+
+    assert.equal(first.properties.list.items.anyOf[0].type, 'string');
+    assert.equal(second.properties.list.items.anyOf[0].type, 'number');
+  });
+
   it('Schema proxy generates unique names', () => {
     const myloader = loader();
     const proxied1 = myloader('proxy.schema.json', example);
