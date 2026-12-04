@@ -186,6 +186,28 @@ value: Maximum
   });
 });
 
+describe('Testing Markdown Builder: Skip titles', () => {
+  let results;
+  let defaults;
+
+  before(async () => {
+    const schemas = await traverseSchemas('skiptitles');
+    results = build({ header: false, linkTitles: false })(schemas);
+    defaults = build({ header: false })(schemas);
+  });
+
+  it('Links have titles by default', () => {
+    assertMarkdown(defaults.complete)
+      .contains('[Complete JSON Schema](complete-properties-foo.md "undefined#/properties/foo")');
+  });
+
+  it('Links have no titles', () => {
+    assertMarkdown(results.complete)
+      .contains('[Complete JSON Schema](complete-properties-foo.md)')
+      .doesNotContain('[Complete JSON Schema](complete-properties-foo.md "undefined#/properties/foo")');
+  });
+});
+
 describe('Testing Markdown Builder: YAML default', () => {
   let results;
 
