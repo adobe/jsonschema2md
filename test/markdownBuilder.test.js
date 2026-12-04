@@ -11,9 +11,16 @@
  */
 /* eslint-env mocha */
 /* eslint-disable no-unused-expressions */
+import assert from 'assert';
+import yaml from 'js-yaml';
+import { unified } from 'unified';
+import gfm from 'remark-gfm';
+import stringify from 'remark-stringify';
 import { assertMarkdown, traverseSchemas } from './testUtils.js';
 
 import build from '../lib/markdownBuilder.js';
+import loader from '../lib/schemaProxy.js';
+import traverse from '../lib/traverseSchema.js';
 
 describe('Testing Markdown Builder: content', () => {
   let results;
@@ -163,6 +170,19 @@ describe('Testing Markdown Builder: YAML examples', () => {
 format: Coolness
 value: Maximum
 \`\`\``;
+  });
+
+  it('YAML examples keep trailing newlines of block scalars', () => {
+    const example = { text: 'hello\n\n' };
+    const schema = loader()('yaml-examples.schema.json', {
+      $id: 'https://example.com/yaml-examples',
+      type: 'object',
+      examples: [example],
+    });
+    const markdown = build({ header: false, exampleFormat: 'yaml' })(traverse([schema]));
+    const output = unified().use(gfm).use(stringify).stringify(Object.values(markdown)[0]);
+    const [, block] = output.match(/```yaml\n([\s\S]*?)```/);
+    assert.deepStrictEqual(yaml.load(block), example);
   });
 });
 
