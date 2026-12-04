@@ -39,10 +39,16 @@ By default, `jsonschema2md` looks for schema files ending in `*.schema.json`. Yo
 The generated documentation can be internationalized. Select the language you want to use for the output using the `-l` parameter.
 
 Supported languages are:
-- English
-- German
+- English (`en_US`, default)
+- German (`de`)
+- Dutch (`nl_NL`)
 
-If you want to provide a translation of your own, [please use GitLocalize](https://gitlocalize.com/repo/3622)
+If you want to provide or improve a translation, please open a pull request. Translations are JSON files in [`lib/locales`](lib/locales), one per language, mapping each English source string to its translation:
+
+- [`lib/locales/en_US.json`](lib/locales/en_US.json) is the reference file that contains all translatable strings. It is updated by `node lib/locales/update.js`, which runs as part of `npm test` and adds any new strings found in `lib/`.
+- To improve an existing translation, edit the values in its file, e.g. [`lib/locales/de.json`](lib/locales/de.json).
+- To add a new language, copy `en_US.json` to `lib/locales/<language>.json`, set `"locales"` to the language tag and translate the values. Keep the keys and placeholders such as `${0}` unchanged. Then add `<language>` to the choices of the `-l` option in [`lib/index.js`](lib/index.js) and to the list above.
+- Check the result with `node cli.js -d examples/schemas -o <outdir> -x - -l <language>`.
 
 ## Display custom attributes in the property description
 `jsonschema2md` displays only the attributes of an property which are defined by the JSON Schema standard. If you want to display additional attributes in the property description you could provide these with the `--properties` (or `-p`) parameter.

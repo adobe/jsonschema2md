@@ -122,6 +122,35 @@ describe('Testing Public API', () => {
     });
   });
 
+  it('renders local references in schemas without $id like schemas with $id', () => {
+    const createSchema = (extra = {}) => ({
+      ...extra,
+      definitions: {
+        ItemLink: { type: 'object', properties: { class: { type: 'string' } } },
+      },
+      properties: {
+        items: { type: 'array', items: { anyOf: [{ $ref: '#/definitions/ItemLink' }] } },
+      },
+    });
+    const links = ({ markdown }) => markdown.flatMap(({ fileName, markdownAst }) => {
+      const found = [];
+      const collect = (node) => {
+        if (node.type === 'link' && node.url.endsWith('.md')) {
+          found.push(`${fileName} -> ${node.url}`);
+        }
+        (node.children || []).forEach(collect);
+      };
+      collect(markdownAst);
+      return found;
+    }).sort();
+
+    const withoutId = jsonschema2md(createSchema(), { includeReadme: false });
+    const withId = jsonschema2md(createSchema({ $id: 'https://example.com/item' }), { includeReadme: false });
+
+    assert.deepStrictEqual(links(withoutId), links(withId));
+    assert.ok(links(withoutId).includes('definition-properties-items-items.md -> definition-definitions-itemlink.md'));
+  });
+
   beforeEach(async () => {
     try {
       await fs.rm(path.resolve(__dirname, '..', 'tmp'), { recursive: true });
@@ -329,5 +358,41 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
     });
     const files = await fs.readdir(outDir);
     assert.strictEqual(files.length, 0);
+  });
+
+  it('generates markdown quickly for many $refs to an array schema of $refs (#251)', function test() {
+    // used to hang in "generating markdown"
+    this.timeout(2000);
+    const names = ['extends', 'extends2', 'extends3', 'extends4', 'extends5'];
+    const result = jsonschema2md([{
+      fileName: 'A.json',
+      content: {
+        $id: 'https://foo.bar/A',
+        $schema: 'http://json-schema.org/draft-07/schema#',
+        type: 'object',
+        properties: Object.fromEntries(names.map((name) => [name, {
+          type: 'array',
+          items: { $ref: 'https://foo.bar/B' },
+        }])),
+      },
+    }, {
+      fileName: 'B.json',
+      content: {
+        $id: 'https://foo.bar/B',
+        $schema: 'http://json-schema.org/draft-07/schema#',
+        type: 'array',
+        items: { $ref: 'https://foo.bar/C' },
+      },
+    }, {
+      fileName: 'C.json',
+      content: {
+        $id: 'https://foo.bar/C',
+        $schema: 'http://json-schema.org/draft-07/schema#',
+        type: 'string',
+      },
+    }], { includeReadme: false });
+
+    const a = result.markdown.find(({ fileName }) => fileName === 'a.md');
+    assert.strictEqual(a.content.match(/Type: `string\[\]\[\]`/g).length, names.length);
   });
 });
