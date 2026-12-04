@@ -204,8 +204,14 @@ The default value is:
 \`\`\`yaml
 format: Coolness
 value: Maximum
-
 \`\`\``;
+  });
+
+  it('False default renders as YAML', async () => {
+    const schemas = await traverseSchemas('boolean-defaults');
+    const builder = build({ header: false, exampleFormat: 'yaml' });
+    assertMarkdown(builder(schemas)['boolean-defaults'])
+      .contains('```yaml\nfalse\n```');
   });
 });
 
