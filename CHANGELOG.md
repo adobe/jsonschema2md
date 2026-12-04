@@ -1,3 +1,29 @@
+# [8.1.0](https://github.com/adobe/jsonschema2md/compare/v8.0.11...v8.1.0) (2026-12-04)
+
+
+### Bug Fixes
+
+* address review comments on single-file mode PR ([35619fd](https://github.com/adobe/jsonschema2md/commit/35619fdf3e391dfcf1d4517c6e7b9f4e8e2edb08))
+* **build:** make type emission work with TypeScript 6 ([12814e0](https://github.com/adobe/jsonschema2md/commit/12814e046fbab49fc459023ccd4956f09e3db4dd)), closes [#724](https://github.com/adobe/jsonschema2md/issues/724)
+* **deps:** update dependency fs-extra to v11.4.1 ([#767](https://github.com/adobe/jsonschema2md/issues/767)) ([1285548](https://github.com/adobe/jsonschema2md/commit/12855483536a44ead9316e5ba679eea153b1489c))
+* **deps:** update dependency js-yaml to v4.3.1 [security] ([#750](https://github.com/adobe/jsonschema2md/issues/750)) ([2d40673](https://github.com/adobe/jsonschema2md/commit/2d4067381236b0800450b611d6eda558eca0101a))
+* **deps:** update dependency js-yaml to v4.3.2 [security] ([#757](https://github.com/adobe/jsonschema2md/issues/757)) ([01d2949](https://github.com/adobe/jsonschema2md/commit/01d29491da3be8f088a4925a4beb4d8c039d0bff))
+* **deps:** update dependency readdirp to v5.1.1 ([#753](https://github.com/adobe/jsonschema2md/issues/753)) ([491756c](https://github.com/adobe/jsonschema2md/commit/491756cae28e11500ab6f8e65f8b937be7d5be93))
+* **deps:** update dependency yargs to v18.2.0 ([#766](https://github.com/adobe/jsonschema2md/issues/766)) ([e135ae7](https://github.com/adobe/jsonschema2md/commit/e135ae700ae99fdfea864bcda4f2e4db1127deac))
+* **deps:** update external fixes ([#733](https://github.com/adobe/jsonschema2md/issues/733)) ([552a2ab](https://github.com/adobe/jsonschema2md/commit/552a2abdda437fc237b1a4cd24bd03ef03dc992c))
+* **deps:** update external fixes ([#738](https://github.com/adobe/jsonschema2md/issues/738)) ([ed3b516](https://github.com/adobe/jsonschema2md/commit/ed3b516a9eac82eb0392d46ef2b91a31c2985802))
+* **deps:** update external fixes ([#744](https://github.com/adobe/jsonschema2md/issues/744)) ([ffc23dd](https://github.com/adobe/jsonschema2md/commit/ffc23ddb2b5d0c36f335127ba5ff3c70557e3774))
+* **deps:** update external fixes ([#748](https://github.com/adobe/jsonschema2md/issues/748)) ([2264686](https://github.com/adobe/jsonschema2md/commit/2264686fed4d6a2533c0d714f3f60709bbb56dba))
+* improve single-file mode code quality and test coverage ([0536b69](https://github.com/adobe/jsonschema2md/commit/0536b691a8942b8620243559aeb0b4946c28b921))
+* **markdownBuilder:** include falsy custom attributes ([d9b2057](https://github.com/adobe/jsonschema2md/commit/d9b2057124b4d3d1307971d0a4d42a58950e77d3)), closes [#777](https://github.com/adobe/jsonschema2md/issues/777)
+* **schemaProxy:** handle properties named $id ([7312a27](https://github.com/adobe/jsonschema2md/commit/7312a2737f9f056d99994bb7d122191c8e3137f0)), closes [#212](https://github.com/adobe/jsonschema2md/issues/212)
+* **schemaproxy:** reuse canonical slugs for referenced schema IDs ([9a34ade](https://github.com/adobe/jsonschema2md/commit/9a34adeaca51c66a5500d8aee8d1d407a3386de8)), closes [#254](https://github.com/adobe/jsonschema2md/issues/254)
+
+
+### Features
+
+* **adding a new generate option:** add single file mode ([501b49c](https://github.com/adobe/jsonschema2md/commit/501b49c7df971c15501827c6c7e8f2f7afded1c5)), closes [#531](https://github.com/adobe/jsonschema2md/issues/531) [#296](https://github.com/adobe/jsonschema2md/issues/296)
+
 ## [8.0.11](https://github.com/adobe/jsonschema2md/compare/v8.0.10...v8.0.11) (2026-03-23)
 
 

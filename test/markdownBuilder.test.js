@@ -11,9 +11,16 @@
  */
 /* eslint-env mocha */
 /* eslint-disable no-unused-expressions */
+import assert from 'assert';
+import yaml from 'js-yaml';
+import { unified } from 'unified';
+import gfm from 'remark-gfm';
+import stringify from 'remark-stringify';
 import { assertMarkdown, traverseSchemas } from './testUtils.js';
 
 import build from '../lib/markdownBuilder.js';
+import loader from '../lib/schemaProxy.js';
+import traverse from '../lib/traverseSchema.js';
 
 describe('Testing Markdown Builder: content', () => {
   let results;
@@ -162,8 +169,20 @@ describe('Testing Markdown Builder: YAML examples', () => {
 \`\`\`yaml
 format: Coolness
 value: Maximum
-
 \`\`\``;
+  });
+
+  it('YAML examples keep trailing newlines of block scalars', () => {
+    const example = { text: 'hello\n\n' };
+    const schema = loader()('yaml-examples.schema.json', {
+      $id: 'https://example.com/yaml-examples',
+      type: 'object',
+      examples: [example],
+    });
+    const markdown = build({ header: false, exampleFormat: 'yaml' })(traverse([schema]));
+    const output = unified().use(gfm).use(stringify).stringify(Object.values(markdown)[0]);
+    const [, block] = output.match(/```yaml\n([\s\S]*?)```/);
+    assert.deepStrictEqual(yaml.load(block), example);
   });
 });
 
@@ -188,6 +207,45 @@ describe('Testing Markdown Builder: enums', () => {
   it('Array Enums Schema looks OK', () => {
     assertMarkdown(results.arrayenums)
       .contains('| `["P","M"]` | Post Meridiem? |');
+  });
+});
+
+describe('Testing Markdown Builder: custom attributes', () => {
+  let schemas;
+  let results;
+
+  before(async () => {
+    schemas = await traverseSchemas('custom-attributes');
+    results = build({
+      includeProperties: ['x-false', 'x-zero', 'x-empty', 'x-null', 'x-true', 'x-text', 'x-missing'],
+    })(schemas);
+  });
+
+  [['x-false', 'false'], ['x-zero', '0'], ['x-empty', ''], ['x-null', 'null']].forEach(([name, value]) => {
+    it(`includes the explicitly selected ${name} attribute`, () => {
+      assertMarkdown(results['custom-attributes'])
+        .contains(`${name}: ${value}`.trimEnd());
+    });
+  });
+
+  it('preserves truthy attributes and omits missing or unselected attributes', () => {
+    assertMarkdown(results['custom-attributes'])
+      .contains('x-true: true')
+      .contains('x-text: retained')
+      .doesNotContain('x-missing:')
+      .doesNotContain('x-unselected:');
+  });
+
+  it('omits custom attributes when none are selected', () => {
+    const defaultResults = build()(schemas);
+    assertMarkdown(defaultResults['custom-attributes'])
+      .doesNotContain('x-false:')
+      .doesNotContain('x-zero:')
+      .doesNotContain('x-empty:')
+      .doesNotContain('x-null:')
+      .doesNotContain('x-true:')
+      .doesNotContain('x-text:')
+      .doesNotContain('x-unselected:');
   });
 });
 

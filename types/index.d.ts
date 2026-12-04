@@ -40,6 +40,8 @@
  * in markdown.
  * @param {string[]} [options.skipProperties=[]] - (optional) Name of a default property to
  * skip in markdown.
+ * @param {boolean} [options.singleFile=false] - (optional) Generate a single Markdown file
+ * per schema, inlining all property documentation instead of creating separate files.
  * @returns {GeneratedOutput} List of raw markdown that were generated from input schema.
  */
 export function jsonschema2md(schema: JsonSchema | SchemaFiles, options: {
@@ -59,6 +61,7 @@ export function jsonschema2md(schema: JsonSchema | SchemaFiles, options: {
     includeProperties?: string[];
     header?: boolean;
     skipProperties?: string[];
+    singleFile?: boolean;
 }): GeneratedOutput;
 /**
  * Main function used in the CLI.
