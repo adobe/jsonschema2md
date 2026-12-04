@@ -14,6 +14,7 @@
 import assert from 'assert';
 import fs from 'fs-extra';
 import path from 'path';
+import { readdirpPromise } from 'readdirp';
 import { fileURLToPath } from 'url';
 import { assertMarkdown, loadSchemas } from './testUtils.js';
 import { jsonschema2md } from '../lib/index.js';
@@ -80,6 +81,44 @@ describe('Testing Public API', () => {
       [...result.markdown, result.readme].forEach(({ markdownAst }) => checkLinks(markdownAst));
       const foo = result.markdown.find(({ fileName }) => fileName === 'foo.md');
       assert.match(foo.content, /\[Details\]\(bar\.md\)/);
+    });
+  });
+
+  describe('README links of the examples', () => {
+    const examplesDir = path.resolve(__dirname, '..', 'examples');
+
+    it('only link to generated pages', async () => {
+      const files = await readdirpPromise(path.resolve(examplesDir, 'schemas'), {
+        fileFilter: (f) => f.path.endsWith('.schema.json'),
+      });
+      const result = jsonschema2md(
+        files.map(({ basename, fullPath }) => ({ fileName: basename, fullPath })),
+        { includeReadme: true },
+      );
+      const pages = new Set(result.markdown.map(({ fileName }) => fileName));
+      const links = [];
+      const collectLinks = (node) => {
+        if (node.type === 'link' && node.url.endsWith('.md')) {
+          links.push(node.url.replace(/^\.\//, ''));
+        }
+        (node.children || []).forEach(collectLinks);
+      };
+      collectLinks(result.readme.markdownAst);
+
+      assert.ok(links.length > 0);
+      assert.deepStrictEqual(links.filter((link) => !pages.has(link)), []);
+      // $ref'd schemas are documented on the referenced page, not listed again
+      assert.ok(!result.readme.content.includes('simple#/properties/refnamed'));
+    });
+
+    it('only link to existing pages in the checked-in docs', async () => {
+      const docsDir = path.resolve(examplesDir, 'docs');
+      const readme = await fs.readFile(path.resolve(docsDir, 'README.md'), 'utf-8');
+      const links = [...readme.matchAll(/\]\(\.\/([^\s)]+\.md)/g)].map(([, link]) => link);
+      const missing = links.filter((link) => !fs.existsSync(path.resolve(docsDir, link)));
+
+      assert.ok(links.length > 0);
+      assert.deepStrictEqual(missing, []);
     });
   });
 
