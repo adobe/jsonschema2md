@@ -16,11 +16,12 @@ import fs from 'fs-extra';
 import assert from 'assert';
 import { fileURLToPath } from 'url';
 import loader from '../lib/schemaProxy.js';
-import { assertMarkdown } from './testUtils.js';
+import { assertMarkdown, traverseSchemas } from './testUtils.js';
 import readme from '../lib/readmeBuilder.js';
 import markdown from '../lib/markdownBuilder.js';
 import traverse from '../lib/traverseSchema.js';
 import writeSchema from '../lib/writeSchema.js';
+import { jsonschema2md } from '../lib/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -86,5 +87,63 @@ describe('Integration Test: Cyclic References', () => {
       examples: [{}],
       properties: { children: { type: 'array', items: { anyOf: [{ $ref: 'http://example.com/schemas/three' }, { $ref: 'http://example.com/schemas/two' }] } } },
     });
+  });
+});
+
+describe('Integration Test: Self-referencing $refs', () => {
+  function page(schema, fileName) {
+    const result = jsonschema2md(schema, { includeReadme: false });
+    return assertMarkdown(result.markdown.find((doc) => doc.fileName === fileName).markdownAst);
+  }
+
+  it('Schema referencing itself as additionalProperties generates Markdown', () => {
+    page({
+      $id: 'https://example.com/tree',
+      title: 'Tree',
+      type: 'object',
+      properties: { parent: { $ref: '#' } },
+      additionalProperties: { $ref: '#' },
+    }, 'definition.md')
+      .contains('Additional Properties | `object` | Optional')
+      .contains('`object` ([Tree](definition.md))');
+  });
+
+  it('Schema referencing itself in not generates Markdown', () => {
+    page({
+      $id: 'https://example.com/name',
+      type: 'object',
+      propertyNames: { $ref: '#/definitions/name' },
+      definitions: { name: { title: 'Name', type: 'string', not: { $ref: '#/definitions/name' } } },
+    }, 'definition-definitions-name.md')
+      .contains('`string` ([Name](definition-definitions-name.md))');
+  });
+
+  it('Recursive array schema generates Markdown', () => {
+    page({
+      $id: 'https://example.com/nested',
+      type: 'object',
+      properties: { list: { $ref: '#/definitions/list' } },
+      definitions: { list: { title: 'List', type: 'array', items: { $ref: '#/definitions/list' } } },
+    }, 'definition-definitions-list.md')
+      .contains('`array[]` ([List](');
+  });
+
+  [
+    ['a $ref to itself', { a: { $ref: '#/definitions/a' } }],
+    ['$refs to each other', { a: { $ref: '#/definitions/b' }, b: { $ref: '#/definitions/a' } }],
+  ].forEach(([name, definitions]) => it(`Definitions with ${name} generate Markdown`, () => {
+    page({
+      $id: 'https://example.com/loop',
+      type: 'object',
+      properties: { x: { $ref: '#/definitions/a' } },
+      definitions,
+    }, 'definition-definitions-a.md');
+  }));
+
+  it('Schema without $id referencing its own file generates Markdown', async () => {
+    const documents = markdown()(await traverseSchemas('cyclic-noid'));
+    assertMarkdown(documents.tree)
+      .contains('Additional Properties | `object` | Optional')
+      .contains('`object` ([Tree](tree.md))');
   });
 });
