@@ -56,7 +56,7 @@
     "json-logic-js": "axa-ch/cyclic-schemas-test",
     "lint-staged": "17.6.1",
     "mocha": "12.0.3",
-    "semantic-release": "25.0.9",
+    "semantic-release": "26.0.1",
     "typescript": "7.0.2",
     "unist-util-select": "5.1.0"
   },
