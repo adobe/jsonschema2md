@@ -73,6 +73,28 @@ By default, links in the generated Markdown carry a title (for example `[foo](fo
 $ jsonschema2md -d examples/schemas -o examples/docs -t false
 ```
 
+## Leave out parts of the output
+With the `--skip` (or `-s`) parameter you can leave out parts of the generated Markdown. Repeat it for each part:
+
+- `typesection`: the "… Type" section of each property, which repeats the type given in the property's facts
+- `typefact`: the "Type:" line in the facts of each property
+- `nullablefact`: the "can be null" / "cannot be null" line in the facts of each property
+- `definedinfact`: the "defined in" line in the facts of each property
+- `proptable`: the table of properties of each object
+- `arrayfact`: the list of item schemas of tuple arrays, which are then described as `array`
+
+```bash
+# mention the type of each property only once
+$ jsonschema2md -d examples/schemas -o examples/docs -s typesection
+```
+
+## Single file per schema
+By default, every property and sub-schema gets its own Markdown page. With `--single-file` (or `-S`) each schema is documented on one page, with the documentation of all its properties inlined. The "defined in" lines are left out, as they would only link to the same page.
+
+```bash
+$ jsonschema2md -d examples/schemas -o examples/docs -S
+```
+
 ## Examples as YAML
 
 If you are using JSON Schema to validate YAML documents, for instance configuration files, you might wish for examples and default values to be formatted as YAML, not JSON. Using the command line option `-f yaml` or `--example-format yaml` achieves this goal.
