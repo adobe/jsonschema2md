@@ -180,7 +180,7 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
   it('Public API with non-existent schema path works', async () => {
     const schemasFiles = await loadSchemas('readme-1');
     const schemas = schemasFiles.map(({ fileName, fullPath }) => ({
-      fileName: path.join('/my-custom-path-to-schema', fileName),
+      fileName: path.posix.join('/my-custom-path-to-schema', fileName),
       content: fs.readJSONSync(fullPath),
     }));
 
