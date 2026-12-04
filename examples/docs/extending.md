@@ -16,11 +16,11 @@ This is an extending schema. It pulls `definitions` from other schemas.
 
 all of
 
-*   [Untitled undefined type in Extending](extensible-definitions-second.md "check type definition")
+* [Untitled undefined type in Extending](extensible-definitions-second.md "check type definition")
 
-*   [Untitled undefined type in Extending](definitions-definitions-myid.md "check type definition")
+* [Untitled undefined type in Extending](definitions-definitions-myid.md "check type definition")
 
-*   [Untitled object in Extending](extending-definitions-third.md "check type definition")
+* [Untitled object in Extending](extending-definitions-third.md "check type definition")
 
 # Extending Definitions
 
@@ -42,13 +42,13 @@ This property has a unique name to demonstrate it's uniqueness.
 
 `baz`
 
-*   is optional
+* is optional
 
-*   Type: `string` ([BAAAZ!](extending-definitions-third-properties-baaaz.md))
+* Type: `string` ([BAAAZ!](extending-definitions-third-properties-baaaz.md))
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Extending](extending-definitions-third-properties-baaaz.md "https://example.com/schemas/extending#/definitions/third/properties/baz")
+* defined in: [Extending](extending-definitions-third-properties-baaaz.md "https://example.com/schemas/extending#/definitions/third/properties/baz")
 
 #### baz Type
 

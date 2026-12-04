@@ -19,8 +19,8 @@ This is an example schema that uses types defined in other schemas.
 | Property                            | Type      | Required | Nullable       | Defined by                                                                                                                    |
 | :---------------------------------- | :-------- | :------- | :------------- | :---------------------------------------------------------------------------------------------------------------------------- |
 | [refabstract](#refabstract)         | `object`  | Required | cannot be null | [Complex References](abstract-definitions-first.md "https://example.com/schemas/complex#/properties/refabstract")             |
-| [refnamed](#refnamed)               | `object`  | Optional | cannot be null | [Complex References](complex-properties-simple.md "https://example.com/schemas/simple#/properties/refnamed")                  |
-| [refrefed](#refrefed)               | `object`  | Optional | cannot be null | [Complex References](complex-properties-simple.md "https://example.com/schemas/simple#/properties/refrefed")                  |
+| [refnamed](#refnamed)               | `object`  | Optional | cannot be null | [Complex References](simple.md "https://example.com/schemas/simple#/properties/refnamed")                                     |
+| [refrefed](#refrefed)               | `object`  | Optional | cannot be null | [Complex References](simple.md "https://example.com/schemas/simple#/properties/refrefed")                                     |
 | [refobj](#refobj)                   | `object`  | Optional | cannot be null | [Complex References](complex-properties-refobj.md "https://example.com/schemas/complex#/properties/refobj")                   |
 | [refnestedobj](#refnestedobj)       | `object`  | Optional | cannot be null | [Complex References](complex-properties-refnestedobj.md "https://example.com/schemas/complex#/properties/refnestedobj")       |
 | [reflocalfile](#reflocalfile)       | `object`  | Optional | cannot be null | [Complex References](simple.md "https://example.com/schemas/simple#/properties/reflocalfile")                                 |
@@ -38,13 +38,13 @@ This is an example schema that uses types defined in other schemas.
 
 `refabstract`
 
-*   is required
+* is required
 
-*   Type: `object` ([Details](abstract-definitions-first.md))
+* Type: `object` ([Details](abstract-definitions-first.md))
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Complex References](abstract-definitions-first.md "https://example.com/schemas/complex#/properties/refabstract")
+* defined in: [Complex References](abstract-definitions-first.md "https://example.com/schemas/complex#/properties/refabstract")
 
 ### refabstract Type
 
@@ -56,13 +56,13 @@ This is a *very* simple example of a JSON schema. There is only one property.
 
 `refnamed`
 
-*   is optional
+* is optional
 
-*   Type: `object` ([Simple](simple.md))
+* Type: `object` ([Simple](simple.md))
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Complex References](simple.md "https://example.com/schemas/simple#/properties/refnamed")
+* defined in: [Complex References](simple.md "https://example.com/schemas/simple#/properties/refnamed")
 
 ### refnamed Type
 
@@ -74,13 +74,13 @@ This is a *very* simple example of a JSON schema. There is only one property.
 
 `refrefed`
 
-*   is optional
+* is optional
 
-*   Type: `object` ([Simple](simple.md))
+* Type: `object` ([Simple](simple.md))
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Complex References](simple.md "https://example.com/schemas/simple#/properties/refrefed")
+* defined in: [Complex References](simple.md "https://example.com/schemas/simple#/properties/refrefed")
 
 ### refrefed Type
 
@@ -92,13 +92,13 @@ This is a *very* simple example of a JSON schema. There is only one property.
 
 `refobj`
 
-*   is optional
+* is optional
 
-*   Type: `object` ([Details](complex-properties-refobj.md))
+* Type: `object` ([Details](complex-properties-refobj.md))
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Complex References](complex-properties-refobj.md "https://example.com/schemas/complex#/properties/refobj")
+* defined in: [Complex References](complex-properties-refobj.md "https://example.com/schemas/complex#/properties/refobj")
 
 ### refobj Type
 
@@ -110,13 +110,13 @@ This is a *very* simple example of a JSON schema. There is only one property.
 
 `refnestedobj`
 
-*   is optional
+* is optional
 
-*   Type: `object` ([Details](complex-properties-refnestedobj.md))
+* Type: `object` ([Details](complex-properties-refnestedobj.md))
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Complex References](complex-properties-refnestedobj.md "https://example.com/schemas/complex#/properties/refnestedobj")
+* defined in: [Complex References](complex-properties-refnestedobj.md "https://example.com/schemas/complex#/properties/refnestedobj")
 
 ### refnestedobj Type
 
@@ -128,13 +128,13 @@ This is a *very* simple example of a JSON schema. There is only one property.
 
 `reflocalfile`
 
-*   is optional
+* is optional
 
-*   Type: `object` ([Simple](simple.md))
+* Type: `object` ([Simple](simple.md))
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Complex References](simple.md "https://example.com/schemas/simple#/properties/reflocalfile")
+* defined in: [Complex References](simple.md "https://example.com/schemas/simple#/properties/reflocalfile")
 
 ### reflocalfile Type
 
@@ -146,13 +146,13 @@ This is a *very* simple example of a JSON schema. There is only one property.
 
 `reflocalfiledef`
 
-*   is optional
+* is optional
 
-*   Type: `object` ([Details](complex-properties-reflocalfiledef.md))
+* Type: `object` ([Details](complex-properties-reflocalfiledef.md))
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Complex References](complex-properties-reflocalfiledef.md "https://example.com/schemas/complex#/properties/reflocalfiledef")
+* defined in: [Complex References](complex-properties-reflocalfiledef.md "https://example.com/schemas/complex#/properties/reflocalfiledef")
 
 ### reflocalfiledef Type
 
@@ -164,13 +164,13 @@ String or number…
 
 `or`
 
-*   is optional
+* is optional
 
-*   Type: merged type ([Details](complex-properties-or.md))
+* Type: merged type ([Details](complex-properties-or.md))
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Complex References](complex-properties-or.md "https://example.com/schemas/complex#/properties/or")
+* defined in: [Complex References](complex-properties-or.md "https://example.com/schemas/complex#/properties/or")
 
 ### or Type
 
@@ -178,9 +178,9 @@ merged type ([Details](complex-properties-or.md))
 
 any of
 
-*   [Untitled string in Complex References](complex-properties-or-anyof-0.md "check type definition")
+* [Untitled string in Complex References](complex-properties-or-anyof-0.md "check type definition")
 
-*   [Untitled number in Complex References](complex-properties-or-anyof-1.md "check type definition")
+* [Untitled number in Complex References](complex-properties-or-anyof-1.md "check type definition")
 
 ## and
 
@@ -188,13 +188,13 @@ Number in a range
 
 `and`
 
-*   is optional
+* is optional
 
-*   Type: merged type ([Details](complex-properties-and.md))
+* Type: merged type ([Details](complex-properties-and.md))
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Complex References](complex-properties-and.md "https://example.com/schemas/complex#/properties/and")
+* defined in: [Complex References](complex-properties-and.md "https://example.com/schemas/complex#/properties/and")
 
 ### and Type
 
@@ -202,9 +202,9 @@ merged type ([Details](complex-properties-and.md))
 
 all of
 
-*   [Untitled number in Complex References](complex-properties-and-allof-0.md "check type definition")
+* [Untitled number in Complex References](complex-properties-and-allof-0.md "check type definition")
 
-*   [Untitled number in Complex References](complex-properties-and-allof-1.md "check type definition")
+* [Untitled number in Complex References](complex-properties-and-allof-1.md "check type definition")
 
 ## xor
 
@@ -212,13 +212,13 @@ Exclusive choice.
 
 `xor`
 
-*   is optional
+* is optional
 
-*   Type: merged type ([Details](complex-properties-xor.md))
+* Type: merged type ([Details](complex-properties-xor.md))
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Complex References](complex-properties-xor.md "https://example.com/schemas/complex#/properties/xor")
+* defined in: [Complex References](complex-properties-xor.md "https://example.com/schemas/complex#/properties/xor")
 
 ### xor Type
 
@@ -226,9 +226,9 @@ merged type ([Details](complex-properties-xor.md))
 
 one (and only one) of
 
-*   [Untitled number in Complex References](complex-properties-xor-oneof-0.md "check type definition")
+* [Untitled number in Complex References](complex-properties-xor-oneof-0.md "check type definition")
 
-*   [Untitled number in Complex References](complex-properties-xor-oneof-1.md "check type definition")
+* [Untitled number in Complex References](complex-properties-xor-oneof-1.md "check type definition")
 
 ## Pattern: `int.*`
 
@@ -236,13 +236,13 @@ one (and only one) of
 
 `int.*`
 
-*   is optional
+* is optional
 
-*   Type: `integer`
+* Type: `integer`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Complex References](complex-patternproperties-int.md "https://example.com/schemas/complex#/patternProperties/int.\*")
+* defined in: [Complex References](complex-patternproperties-int.md "https://example.com/schemas/complex#/patternProperties/int.*")
 
 ### int.\* Type
 
@@ -254,13 +254,13 @@ one (and only one) of
 
 `str.*`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Complex References](complex-patternproperties-str.md "https://example.com/schemas/complex#/patternProperties/str.\*")
+* defined in: [Complex References](complex-patternproperties-str.md "https://example.com/schemas/complex#/patternProperties/str.*")
 
 ### str.\* Type
 
@@ -272,13 +272,13 @@ Additional properties are allowed, as long as they follow this schema:
 
 
 
-*   is optional
+* is optional
 
-*   Type: `boolean`
+* Type: `boolean`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Complex References](complex-additionalproperties.md "https://example.com/schemas/complex#/additionalProperties")
+* defined in: [Complex References](complex-additionalproperties.md "https://example.com/schemas/complex#/additionalProperties")
 
 ### additionalProperties Type
 

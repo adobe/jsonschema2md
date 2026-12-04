@@ -26,13 +26,13 @@ A unique identifier given to every addressable thing.
 
 `id`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Simple](simple-properties-id.md "https://example.com/schemas/simple#/properties/id")
+* defined in: [Simple](simple-properties-id.md "https://example.com/schemas/simple#/properties/id")
 
 ### id Type
 

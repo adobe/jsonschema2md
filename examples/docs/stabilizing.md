@@ -26,13 +26,13 @@ A unique identifier given to every addressable thing.
 
 `id`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Stabilizing](stabilizing-properties-id.md "https://example.com/schemas/stabilizing#/properties/id")
+* defined in: [Stabilizing](stabilizing-properties-id.md "https://example.com/schemas/stabilizing#/properties/id")
 
 ### id Type
 

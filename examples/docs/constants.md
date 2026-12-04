@@ -26,13 +26,13 @@ A simple string, without strong constraints.
 
 `hello`
 
-*   is required
+* is required
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Constant Types](constants-properties-hello.md "https://example.com/schemas/constants#/properties/hello")
+* defined in: [Constant Types](constants-properties-hello.md "https://example.com/schemas/constants#/properties/hello")
 
 ### hello Type
 

@@ -29,13 +29,13 @@ This is just nothing
 
 `null`
 
-*   is optional
+* is optional
 
-*   Type: `null`, the value must be null
+* Type: `null`, the value must be null
 
-*   can be null
+* can be null
 
-*   defined in: [Type Arrays](typearrays-properties-null.md "https://example.com/schemas/typearrays#/properties/null")
+* defined in: [Type Arrays](typearrays-properties-null.md "https://example.com/schemas/typearrays#/properties/null")
 
 ### null Type
 
@@ -47,13 +47,13 @@ Nullable string
 
 `string-or-null`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   can be null
+* can be null
 
-*   defined in: [Type Arrays](typearrays-properties-string-or-null.md "https://example.com/schemas/typearrays#/properties/string-or-null")
+* defined in: [Type Arrays](typearrays-properties-string-or-null.md "https://example.com/schemas/typearrays#/properties/string-or-null")
 
 ### string-or-null Type
 
@@ -65,13 +65,13 @@ Types can be many things
 
 `string-or-number`
 
-*   is optional
+* is optional
 
-*   Type: any of the following: `string` or `number` ([Details](typearrays-properties-string-or-number.md))
+* Type: any of the following: `string` or `number` ([Details](typearrays-properties-string-or-number.md))
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Type Arrays](typearrays-properties-string-or-number.md "https://example.com/schemas/typearrays#/properties/string-or-number")
+* defined in: [Type Arrays](typearrays-properties-string-or-number.md "https://example.com/schemas/typearrays#/properties/string-or-number")
 
 ### string-or-number Type
 
@@ -83,13 +83,13 @@ Types can be many things, even nothing at all.
 
 `string-or-number-null`
 
-*   is optional
+* is optional
 
-*   Type: any of the following: `string` or `number` ([Details](typearrays-properties-string-or-number-null.md))
+* Type: any of the following: `string` or `number` ([Details](typearrays-properties-string-or-number-null.md))
 
-*   can be null
+* can be null
 
-*   defined in: [Type Arrays](typearrays-properties-string-or-number-null.md "https://example.com/schemas/typearrays#/properties/string-or-number-null")
+* defined in: [Type Arrays](typearrays-properties-string-or-number-null.md "https://example.com/schemas/typearrays#/properties/string-or-number-null")
 
 ### string-or-number-null Type
 

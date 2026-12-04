@@ -6,9 +6,9 @@ https://example.com/schemas/nestedobject#/properties/settings/properties/collabo
 
 collaborators
 
-| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                                  |
-| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :------------------------------------------------------------------------------------------ |
-| Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [nestedobj.schema.json*](../generated-schemas/nestedobj.schema.json "open original schema") |
+| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                                   |
+| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :------------------------------------------------------------------------------------------- |
+| Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [nestedobj.schema.json\*](../generated-schemas/nestedobj.schema.json "open original schema") |
 
 ## collaborators Type
 
@@ -27,13 +27,13 @@ collaborators
 
 `id`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Nested Object](nestedobj-properties-settings-properties-collaborators-properties-id.md "https://example.com/schemas/nestedobject#/properties/settings/properties/collaborators/properties/id")
+* defined in: [Nested Object](nestedobj-properties-settings-properties-collaborators-properties-id.md "https://example.com/schemas/nestedobject#/properties/settings/properties/collaborators/properties/id")
 
 ### id Type
 
@@ -45,13 +45,13 @@ collaborators
 
 `.*`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Nested Object](nestedobj-properties-settings-properties-collaborators-patternproperties-.md "https://example.com/schemas/nestedobject#/properties/settings/properties/collaborators/patternProperties/.\*")
+* defined in: [Nested Object](nestedobj-properties-settings-properties-collaborators-patternproperties-.md "https://example.com/schemas/nestedobject#/properties/settings/properties/collaborators/patternProperties/.*")
 
 ### .\* Type
 

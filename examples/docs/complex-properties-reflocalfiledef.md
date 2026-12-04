@@ -6,9 +6,9 @@ https://example.com/schemas/complex#/properties/reflocalfiledef
 
 
 
-| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                              |
-| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :-------------------------------------------------------------------------------------- |
-| Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [complex.schema.json*](../generated-schemas/complex.schema.json "open original schema") |
+| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                               |
+| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :--------------------------------------------------------------------------------------- |
+| Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [complex.schema.json\*](../generated-schemas/complex.schema.json "open original schema") |
 
 ## reflocalfiledef Type
 
@@ -26,13 +26,13 @@ https://example.com/schemas/complex#/properties/reflocalfiledef
 
 `third`
 
-*   is optional
+* is optional
 
-*   Type: `object` ([Details](extending-definitions-third.md))
+* Type: `object` ([Details](extending-definitions-third.md))
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Complex References](extending-definitions-third.md "https://example.com/schemas/complex#/properties/reflocalfiledef/properties/third")
+* defined in: [Complex References](extending-definitions-third.md "https://example.com/schemas/complex#/properties/reflocalfiledef/properties/third")
 
 ### third Type
 

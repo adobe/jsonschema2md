@@ -35,29 +35,29 @@ This is an array of two values, one positive, one negative. All additional value
 
 `tuple`
 
-*   is optional
+* is optional
 
-*   Type: an array where each item follows the corresponding schema in the following list:
+* Type: an array where each item follows the corresponding schema in the following list:
 
-    1.  [Positive Integer](arrays-properties-tuple-items-positive-integer.md "check type definition")
+  1. [Positive Integer](arrays-properties-tuple-items-positive-integer.md "check type definition")
 
-    2.  [Negative Integer](arrays-properties-tuple-items-negative-integer.md "check type definition")
+  2. [Negative Integer](arrays-properties-tuple-items-negative-integer.md "check type definition")
 
-    3.  and all following items must follow the schema: [Zero](arrays-properties-tuple-zero.md "check type definition")
+  3. and all following items must follow the schema: [Zero](arrays-properties-tuple-zero.md "check type definition")
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Arrays](arrays-properties-tuple.md "https://example.com/schemas/arrays#/properties/tuple")
+* defined in: [Arrays](arrays-properties-tuple.md "https://example.com/schemas/arrays#/properties/tuple")
 
 ### tuple Type
 
 an array where each item follows the corresponding schema in the following list:
 
-1.  [Positive Integer](arrays-properties-tuple-items-positive-integer.md "check type definition")
+1. [Positive Integer](arrays-properties-tuple-items-positive-integer.md "check type definition")
 
-2.  [Negative Integer](arrays-properties-tuple-items-negative-integer.md "check type definition")
+2. [Negative Integer](arrays-properties-tuple-items-negative-integer.md "check type definition")
 
-3.  and all following items must follow the schema: [Zero](arrays-properties-tuple-zero.md "check type definition")
+3. and all following items must follow the schema: [Zero](arrays-properties-tuple-zero.md "check type definition")
 
 ## list
 
@@ -65,13 +65,13 @@ This is an array
 
 `list`
 
-*   is optional
+* is optional
 
-*   Type: `string[]`
+* Type: `string[]`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Arrays](arrays-properties-list.md "https://example.com/schemas/arrays#/properties/list")
+* defined in: [Arrays](arrays-properties-list.md "https://example.com/schemas/arrays#/properties/list")
 
 ### list Type
 
@@ -83,13 +83,13 @@ This is an array of arrays
 
 `listlist`
 
-*   is optional
+* is optional
 
-*   Type: `array[]`
+* Type: `array[]`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Arrays](arrays-properties-listlist.md "https://example.com/schemas/arrays#/properties/listlist")
+* defined in: [Arrays](arrays-properties-listlist.md "https://example.com/schemas/arrays#/properties/listlist")
 
 ### listlist Type
 
@@ -101,13 +101,13 @@ This is an array of arrays of strings
 
 `stringlistlist`
 
-*   is optional
+* is optional
 
-*   Type: `string[][]`
+* Type: `string[][]`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Arrays](arrays-properties-stringlistlist.md "https://example.com/schemas/arrays#/properties/stringlistlist")
+* defined in: [Arrays](arrays-properties-stringlistlist.md "https://example.com/schemas/arrays#/properties/stringlistlist")
 
 ### stringlistlist Type
 
@@ -119,13 +119,13 @@ This is an array
 
 `intlist`
 
-*   is optional
+* is optional
 
-*   Type: `integer[]`
+* Type: `integer[]`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Arrays](arrays-properties-intlist.md "https://example.com/schemas/arrays#/properties/intlist")
+* defined in: [Arrays](arrays-properties-intlist.md "https://example.com/schemas/arrays#/properties/intlist")
 
 ### intlist Type
 
@@ -143,13 +143,13 @@ This is an array
 
 `boollist`
 
-*   is optional
+* is optional
 
-*   Type: `boolean[]`
+* Type: `boolean[]`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Arrays](arrays-properties-boollist.md "https://example.com/schemas/arrays#/properties/boollist")
+* defined in: [Arrays](arrays-properties-boollist.md "https://example.com/schemas/arrays#/properties/boollist")
 
 ### boollist Type
 
@@ -165,13 +165,13 @@ This is an array
 
 `numlist`
 
-*   is optional
+* is optional
 
-*   Type: `number[]`
+* Type: `number[]`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Arrays](arrays-properties-numlist.md "https://example.com/schemas/arrays#/properties/numlist")
+* defined in: [Arrays](arrays-properties-numlist.md "https://example.com/schemas/arrays#/properties/numlist")
 
 ### numlist Type
 
@@ -187,13 +187,13 @@ This is an array of coordinates in three-dimensional space.
 
 `coordinatelist`
 
-*   is optional
+* is optional
 
-*   Type: `number[][]`
+* Type: `number[][]`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Arrays](arrays-properties-coordinatelist.md "https://example.com/schemas/arrays#/properties/coordinatelist")
+* defined in: [Arrays](arrays-properties-coordinatelist.md "https://example.com/schemas/arrays#/properties/coordinatelist")
 
 ### coordinatelist Type
 
@@ -209,13 +209,13 @@ An array of simple objects
 
 `objectlist`
 
-*   is optional
+* is optional
 
-*   Type: `object[]` ([Details](arrays-properties-objectlist-items.md))
+* Type: `object[]` ([Details](arrays-properties-objectlist-items.md))
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Arrays](arrays-properties-objectlist.md "https://example.com/schemas/arrays#/properties/objectlist")
+* defined in: [Arrays](arrays-properties-objectlist.md "https://example.com/schemas/arrays#/properties/objectlist")
 
 ### objectlist Type
 
@@ -227,13 +227,13 @@ An array of simple objects
 
 `JoinTypelist`
 
-*   is optional
+* is optional
 
-*   Type: an array of merged types ([Details](arrays-properties-jointypelist-items.md))
+* Type: an array of merged types ([Details](arrays-properties-jointypelist-items.md))
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Arrays](arrays-properties-jointypelist.md "https://example.com/schemas/arrays#/properties/JoinTypelist")
+* defined in: [Arrays](arrays-properties-jointypelist.md "https://example.com/schemas/arrays#/properties/JoinTypelist")
 
 ### JoinTypelist Type
 

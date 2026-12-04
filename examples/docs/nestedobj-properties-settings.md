@@ -6,9 +6,9 @@ https://example.com/schemas/nestedobject#/properties/settings
 
 settings
 
-| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                                  |
-| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :------------------------------------------------------------------------------------------ |
-| Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [nestedobj.schema.json*](../generated-schemas/nestedobj.schema.json "open original schema") |
+| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                                   |
+| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :------------------------------------------------------------------------------------------- |
+| Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [nestedobj.schema.json\*](../generated-schemas/nestedobj.schema.json "open original schema") |
 
 ## settings Type
 
@@ -26,13 +26,13 @@ collaborators
 
 `collaborators`
 
-*   is optional
+* is optional
 
-*   Type: `object` ([Details](nestedobj-properties-settings-properties-collaborators.md))
+* Type: `object` ([Details](nestedobj-properties-settings-properties-collaborators.md))
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Nested Object](nestedobj-properties-settings-properties-collaborators.md "https://example.com/schemas/nestedobject#/properties/settings/properties/collaborators")
+* defined in: [Nested Object](nestedobj-properties-settings-properties-collaborators.md "https://example.com/schemas/nestedobject#/properties/settings/properties/collaborators")
 
 ### collaborators Type
 

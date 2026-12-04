@@ -16,7 +16,7 @@ A schema in a sub directory
 
 all of
 
-*   [Untitled undefined type in Subdir](subdir-allof-0.md "check type definition")
+* [Untitled undefined type in Subdir](subdir-allof-0.md "check type definition")
 
 # Subdir Definitions
 
@@ -38,13 +38,13 @@ A unique identifier given to every addressable thing.
 
 `id`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Subdir](subdir-definitions-content-properties-id.md "https://example.com/schemas/subdir/subdir#/definitions/content/properties/id")
+* defined in: [Subdir](subdir-definitions-content-properties-id.md "https://example.com/schemas/subdir/subdir#/definitions/content/properties/id")
 
 #### id Type
 

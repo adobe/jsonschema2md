@@ -6,9 +6,9 @@ https://example.com/schemas/arrays#/properties/JoinTypelist/items/oneOf/0
 
 A simple string.
 
-| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                            |
-| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :------------------------------------------------------------------------------------ |
-| Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [arrays.schema.json*](../generated-schemas/arrays.schema.json "open original schema") |
+| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                             |
+| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :------------------------------------------------------------------------------------- |
+| Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [arrays.schema.json\*](../generated-schemas/arrays.schema.json "open original schema") |
 
 ## 0 Type
 
@@ -26,13 +26,13 @@ A simple string.
 
 `foo`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Arrays](arrays-properties-jointypelist-items-oneof-0-properties-foo.md "https://example.com/schemas/arrays#/properties/JoinTypelist/items/oneOf/0/properties/foo")
+* defined in: [Arrays](arrays-properties-jointypelist-items-oneof-0-properties-foo.md "https://example.com/schemas/arrays#/properties/JoinTypelist/items/oneOf/0/properties/foo")
 
 ### foo Type
 

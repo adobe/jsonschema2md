@@ -6,9 +6,9 @@ https://example.com/schemas/deepextending#/allOf/1
 
 
 
-| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                                          |
-| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :-------------------------------------------------------------------------------------------------- |
-| Can be instantiated | No         | Unknown status | Yes          | Forbidden         | Allowed               | none                | [deepextending.schema.json*](../generated-schemas/deepextending.schema.json "open original schema") |
+| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                                           |
+| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :--------------------------------------------------------------------------------------------------- |
+| Can be instantiated | No         | Unknown status | Yes          | Forbidden         | Allowed               | none                | [deepextending.schema.json\*](../generated-schemas/deepextending.schema.json "open original schema") |
 
 ## 1 Type
 
@@ -28,13 +28,13 @@ A unique identifier given to every addressable thing.
 
 `id`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Definitions](definitions-definitions-myid-properties-id.md "https://example.com/schemas/definitions#/definitions/myid/properties/id")
+* defined in: [Definitions](definitions-definitions-myid-properties-id.md "https://example.com/schemas/definitions#/definitions/myid/properties/id")
 
 ### id Type
 
@@ -50,13 +50,13 @@ An `id` with an `@` in front of it. The `@` stands for "dot com"
 
 `@id`
 
-*   is required
+* is required
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Definitions](definitions-definitions-myid-properties-id-1.md "https://example.com/schemas/definitions#/definitions/myid/properties/@id")
+* defined in: [Definitions](definitions-definitions-myid-properties-id-1.md "https://example.com/schemas/definitions#/definitions/myid/properties/@id")
 
 ### @id Type
 
@@ -72,13 +72,13 @@ An about ids. It is meta. If you are confused, send an email to the address spec
 
 `meta:id`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Definitions](definitions-definitions-myid-properties-metaid.md "https://example.com/schemas/definitions#/definitions/myid/properties/meta:id")
+* defined in: [Definitions](definitions-definitions-myid-properties-metaid.md "https://example.com/schemas/definitions#/definitions/myid/properties/meta:id")
 
 ### meta:id Type
 
