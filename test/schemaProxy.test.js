@@ -144,6 +144,14 @@ describe('Testing Schema Proxy', () => {
     assert.equal(exampleschema[meta].shortdescription, 'This is an example of using a definitions object within a schema');
   });
 
+  it('Schema proxy loads description and example files from a path with dots in a directory name', () => {
+    const schemafile = path.resolve(__dirname, 'fixtures', 'dot.in.path', 'sidecar.schema.json');
+    const proxied = loader()(schemafile, fs.readJSONSync(schemafile));
+
+    assert.equal(proxied[meta].description, 'Long description from `sidecar.description.md`.\n');
+    assert.deepStrictEqual(proxied.examples, [{ from: 'sidecar.example.1.json' }]);
+  });
+
   it('Schema proxy loads complex schemas with meta information', () => {
     const myloader = loader();
 
