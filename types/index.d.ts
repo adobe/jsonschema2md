@@ -1,17 +1,22 @@
+export type JsonSchema = import("../types/api.js").JsonSchema;
+export type SchemaList = import("../types/api.js").SchemaList;
+export type SchemaContent = import("../types/api.js").SchemaContent;
+export type SchemaFiles = import("../types/api.js").SchemaFiles;
+export type GeneratedOutput = import("../types/api.js").GeneratedOutput;
 /**
- * @typedef {import("../types/api").JsonSchema} JsonSchema
+ * @typedef {import("../types/api.js").JsonSchema} JsonSchema
  */
 /**
- * @typedef {import("../types/api").SchemaList} SchemaList
+ * @typedef {import("../types/api.js").SchemaList} SchemaList
  */
 /**
- * @typedef {import("../types/api").SchemaContent} SchemaContent
+ * @typedef {import("../types/api.js").SchemaContent} SchemaContent
  */
 /**
- * @typedef {import("../types/api").SchemaFiles} SchemaFiles
+ * @typedef {import("../types/api.js").SchemaFiles} SchemaFiles
  */
 /**
- * @typedef {import("../types/api").GeneratedOutput} GeneratedOutput
+ * @typedef {import("../types/api.js").GeneratedOutput} GeneratedOutput
  */
 /**
  * Public API for jsonschema2md that can be used to turn JSON Schema files
@@ -44,7 +49,7 @@
  * per schema, inlining all property documentation instead of creating separate files.
  * @returns {GeneratedOutput} List of raw markdown that were generated from input schema.
  */
-export function jsonschema2md(schema: JsonSchema | SchemaFiles, options: {
+export declare function jsonschema2md(schema: JsonSchema | SchemaFiles, options: {
     schemaPath?: string;
     outDir?: string;
     metadata?: {
@@ -68,11 +73,6 @@ export function jsonschema2md(schema: JsonSchema | SchemaFiles, options: {
  * @param {{ [key:string]: unknown }} args CLI arguments from user input
  * @returns The generated Markdown files to the specified output directory
  */
-export function main(args: {
+export declare function main(args: {
     [key: string]: unknown;
 }): Promise<number>;
-export type JsonSchema = import("../types/api").JsonSchema;
-export type SchemaList = import("../types/api").SchemaList;
-export type SchemaContent = import("../types/api").SchemaContent;
-export type SchemaFiles = import("../types/api").SchemaFiles;
-export type GeneratedOutput = import("../types/api").GeneratedOutput;
