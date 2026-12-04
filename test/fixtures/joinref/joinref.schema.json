@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/joinref",
+  "title": "Join Ref",
+  "type": "object",
+  "definitions": {
+    "core": {
+      "type": "object",
+      "title": "Core identifiers",
+      "properties": {
+        "alias": { "type": "string" },
+        "accession": { "type": "string" }
+      },
+      "anyOf": [
+        { "title": "Has alias", "required": ["alias"] },
+        { "title": "Has accession", "required": ["accession"] }
+      ]
+    }
+  },
+  "properties": {
+    "ids": {
+      "type": "object",
+      "title": "IDs block",
+      "allOf": [
+        {
+          "title": "Inherited core",
+          "$ref": "#/definitions/core"
+        },
+        {
+          "anyOf": [
+            { "title": "Short accession", "properties": { "accession": { "maxLength": 8 } } },
+            { "title": "Prefixed accession", "properties": { "accession": { "pattern": "^EGA" } } }
+          ]
+        }
+      ]
+    }
+  }
+}

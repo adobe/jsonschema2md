@@ -116,6 +116,19 @@ describe('Testing Schema Proxy', () => {
     ]));
   });
 
+  it('Schema proxy resolves local Reference Pointers in schemas without $id', () => {
+    const myloader = loader();
+    const withoutId = (type) => ({
+      definitions: { value: { type } },
+      properties: { list: { items: { anyOf: [{ $ref: '#/definitions/value' }] } } },
+    });
+    const first = myloader('/schemas/first.schema.json', withoutId('string'));
+    const second = myloader('/schemas/second.schema.json', withoutId('number'));
+
+    assert.equal(first.properties.list.items.anyOf[0].type, 'string');
+    assert.equal(second.properties.list.items.anyOf[0].type, 'number');
+  });
+
   it('Schema proxy generates unique names', () => {
     const myloader = loader();
     const proxied1 = myloader('proxy.schema.json', example);
@@ -134,6 +147,32 @@ describe('Testing Schema Proxy', () => {
     assert.equal(proxied3[slug], 'anotherreference');
   });
 
+  it('Schema proxy resolves $refs against the referenced schema, not an earlier $ref site', () => {
+    const myloader = loader();
+    myloader('b.schema.json', { $id: 'https://example.com/b', type: 'array', items: { $ref: 'https://example.com/c' } });
+    myloader('c.schema.json', { $id: 'https://example.com/c', type: 'string' });
+    const proxied = myloader('a.schema.json', {
+      $id: 'https://example.com/a',
+      properties: { x: { type: 'array', items: { $ref: 'https://example.com/b' } } },
+    });
+
+    const nested = proxied.properties.x.items.items;
+    assert.equal(nested.type, 'string');
+    // each access used to wrap the schema in yet another proxy
+    assert.strictEqual(proxied.properties.x.items.items, nested);
+  });
+
+  it('Schema proxy resolves $refs to embedded schemas with their own $id', () => {
+    const proxied = loader()('embedded.schema.json', {
+      $id: 'https://example.com/embedded',
+      definitions: { inner: { $id: 'https://example.com/inner', type: 'string' } },
+      properties: { x: { $ref: 'https://example.com/inner' } },
+    });
+
+    assert.equal(proxied.definitions.inner.type, 'string');
+    assert.equal(proxied.properties.x.type, 'string');
+  });
+
   it('Schema proxy loads actual schemas with meta information', () => {
     const myloader = loader();
 
@@ -142,6 +181,14 @@ describe('Testing Schema Proxy', () => {
     const exampleschema = myloader(examplefile, fs.readJSONSync(examplefile));
 
     assert.equal(exampleschema[meta].shortdescription, 'This is an example of using a definitions object within a schema');
+  });
+
+  it('Schema proxy loads description and example files from a path with dots in a directory name', () => {
+    const schemafile = path.resolve(__dirname, 'fixtures', 'dot.in.path', 'sidecar.schema.json');
+    const proxied = loader()(schemafile, fs.readJSONSync(schemafile));
+
+    assert.equal(proxied[meta].description, 'Long description from `sidecar.description.md`.\n');
+    assert.deepStrictEqual(proxied.examples, [{ from: 'sidecar.example.1.json' }]);
   });
 
   it('Schema proxy loads complex schemas with meta information', () => {
@@ -192,6 +239,44 @@ describe('Testing Schema Proxy', () => {
     assert.deepEqual(schemas[0].properties.foo, { $ref: 'http://unknown-ref' });
   });
 
+  it('Schema proxy warns about references to non-existent paths in known schemas', () => {
+    const warnings = [];
+    const { error } = console;
+    // eslint-disable-next-line no-console
+    console.error = (...args) => warnings.push(args.join(' '));
+    try {
+      const myloader = loader();
+      myloader(path.resolve(__dirname, 'other.schema.json'), {
+        $id: 'https://example.com/schemas/other',
+        definitions: { exists: { type: 'string' } },
+      });
+      const proxied = myloader(path.resolve(__dirname, 'complex.schema.json'), {
+        $id: 'https://example.com/schemas/complex',
+        properties: {
+          refnamed: { type: 'string' },
+          refrefed: { $ref: '#/properties/refnamed' },
+          refbroken: { $ref: '#/properties/refnamed2' },
+          relbroken: { $ref: 'other.schema.json#/definitions/nope' },
+          absbroken: { $ref: 'https://example.com/schemas/other#/definitions/nope' },
+        },
+      });
+
+      assert.equal(proxied.properties.refrefed.type, 'string');
+      assert.deepEqual(proxied.properties.refbroken, { $ref: '#/properties/refnamed2' });
+      assert.deepEqual(proxied.properties.relbroken, { $ref: 'other.schema.json#/definitions/nope' });
+      assert.deepEqual(proxied.properties.absbroken, { $ref: 'https://example.com/schemas/other#/definitions/nope' });
+    } finally {
+      // eslint-disable-next-line no-console
+      console.error = error;
+    }
+
+    assert.deepEqual(warnings, [
+      'cannot resolve https://example.com/schemas/complex#/properties/refnamed2',
+      'cannot resolve other.schema.json#/definitions/nope',
+      'cannot resolve https://example.com/schemas/other#/definitions/nope',
+    ]);
+  });
+
   it('Schema proxy handles a property named $id', () => {
     const proxied = loader()('id.schema.json', {
       $id: 'https://example.com/schemas/id',
@@ -214,5 +299,19 @@ describe('Testing Schema Proxy', () => {
 
     assert.equal(proxied.properties.$ref.type, 'string');
     assert.equal(proxied.properties.$ref[pointer], '/properties/$ref');
+  });
+
+  it('Schema proxy handles a $ref to a boolean schema', () => {
+    const proxied = loader()('boolean.schema.json', {
+      $id: 'https://example.com/schemas/boolean',
+      properties: {
+        anything: { $ref: '#/definitions/anything' },
+      },
+      definitions: {
+        anything: true,
+      },
+    });
+
+    assert.deepEqual(proxied.properties.anything, { $ref: '#/definitions/anything' });
   });
 });
