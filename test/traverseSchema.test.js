@@ -86,6 +86,19 @@ describe('Testing Schema Traversal', () => {
     ]);
   });
 
+  it('Schema Traversal keeps keyword-named entries of other schema maps', () => {
+    const names = ['required', 'examples', 'properties'];
+    const proxied = loader()('maps.schema.json', {
+      definitions: Object.fromEntries(names.map((name) => [name, { type: 'string' }])),
+      $defs: Object.fromEntries(names.map((name) => [name, { type: 'string' }])),
+      patternProperties: Object.fromEntries(names.map((name) => [name, { type: 'string' }])),
+    });
+    const pointers = traverse([proxied]).map((schema) => schema[s.pointer]);
+
+    assert.deepStrictEqual(pointers, ['', ...['definitions', '$defs', 'patternProperties']
+      .flatMap((map) => names.map((name) => `/${map}/${name}`))]);
+  });
+
   it('Cyclic Schema Traversal generates a list', async () => {
     const one = await fs.readJson(path.resolve(__dirname, 'fixtures', 'cyclic', 'one.schema.json'));
     const two = await fs.readJson(path.resolve(__dirname, 'fixtures', 'cyclic', 'two.schema.json'));
