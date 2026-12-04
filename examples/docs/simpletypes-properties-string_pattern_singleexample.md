@@ -1,4 +1,4 @@
-# Untitled string in Simple Types Schema
+# string\_pattern\_singleexample Schema
 
 ```txt
 https://example.com/schemas/simpletypes#/properties/string_pattern_singleexample

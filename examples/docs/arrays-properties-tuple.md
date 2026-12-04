@@ -1,4 +1,4 @@
-# Untitled array in Arrays Schema
+# tuple Schema
 
 ```txt
 https://example.com/schemas/arrays#/properties/tuple

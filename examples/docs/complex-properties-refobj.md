@@ -1,4 +1,4 @@
-# Untitled object in Complex References Schema
+# refobj Schema
 
 ```txt
 https://example.com/schemas/complex#/properties/refobj

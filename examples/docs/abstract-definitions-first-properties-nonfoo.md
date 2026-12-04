@@ -1,4 +1,4 @@
-# Untitled boolean in Abstract Schema
+# nonfoo Schema
 
 ```txt
 https://example.com/schemas/abstract#/definitions/first/properties/nonfoo

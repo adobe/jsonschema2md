@@ -34,6 +34,10 @@ $ jsonschema2md -d examples/schemas -o examples/docs
 
 By default, `jsonschema2md` looks for schema files ending in `*.schema.json`. You can specify another extension by using the `--schema-extension` or `-e` command line argument.
 
+## Schema titles
+
+Each schema is documented under its `title`. A property (in `properties`) or definition (in `definitions` or `$defs`) without a `title` is documented under its name instead, and so is a `$ref` to it. Other schemas without a `title`, such as `items` or the members of `allOf`, are documented as "Untitled …". Using a name as the title does not change the names of the generated files.
+
 ## Internationalization
 
 The generated documentation can be internationalized. Select the language you want to use for the output using the `-l` parameter.

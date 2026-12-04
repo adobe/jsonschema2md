@@ -1,4 +1,4 @@
-# Untitled string in Arrays Schema
+# bar Schema
 
 ```txt
 https://example.com/schemas/arrays#/properties/JoinTypelist/items/oneOf/1/properties/bar

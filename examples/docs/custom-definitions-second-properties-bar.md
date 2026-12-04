@@ -1,4 +1,4 @@
-# Untitled string in Custom Schema
+# bar Schema
 
 ```txt
 https://example.com/schemas/custom#/definitions/second/properties/bar

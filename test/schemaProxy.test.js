@@ -17,6 +17,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import s from '../lib/symbols.js';
 import loader from '../lib/schemaProxy.js';
+import { gentitle } from '../lib/formattingTools.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -94,6 +95,77 @@ describe('Testing Schema Proxy', () => {
 
     assert.deepStrictEqual(proxied[titles], ['Example Proxy']);
     assert.deepStrictEqual(proxied.properties.zip[titles], ['Example Proxy', undefined, 'An object']);
+  });
+
+  describe('titles of untitled schemas', () => {
+    const load = () => loader()('names.schema.json', {
+      $id: 'https://example.com/schemas/names',
+      title: 'Names',
+      properties: {
+        plain: { type: 'string' },
+        empty: { type: 'string', title: '' },
+        titled: { type: 'string', title: 'Explicit' },
+        properties: { type: 'array', items: { type: 'string' } },
+        definitions: { type: 'object', properties: { nested: { type: 'string' } } },
+        reftitled: { $ref: '#/definitions/titled' },
+        refuntitled: { $ref: '#/definitions/untitled' },
+      },
+      patternProperties: { '^x-': { type: 'string' } },
+      dependentSchemas: { plain: { required: ['titled'] } },
+      definitions: {
+        titled: { type: 'object', title: 'Titled Definition' },
+        untitled: { type: 'object' },
+      },
+      $defs: { other: { type: 'object' } },
+      allOf: [{ $ref: '#/$defs/other' }],
+    });
+    const title = (schema) => gentitle(schema[titles], schema.type);
+
+    it('uses the names of untitled properties and definitions', () => {
+      const proxied = load();
+      assert.equal(title(proxied.properties.plain), 'plain');
+      assert.equal(title(proxied.properties.empty), 'empty');
+      assert.equal(title(proxied.definitions.untitled), 'untitled');
+      assert.equal(title(proxied.$defs.other), 'other');
+    });
+
+    it('prefers explicit titles', () => {
+      const proxied = load();
+      assert.equal(title(proxied), 'Names');
+      assert.equal(title(proxied.properties.titled), 'Explicit');
+      assert.equal(title(proxied.definitions.titled), 'Titled Definition');
+    });
+
+    it('titles references like the schemas they reference', () => {
+      const proxied = load();
+      assert.equal(title(proxied.properties.reftitled), 'Titled Definition');
+      assert.equal(title(proxied.properties.refuntitled), 'untitled');
+      assert.equal(title(proxied.allOf[0]), 'other');
+    });
+
+    it('does not mistake properties named like keywords for keywords', () => {
+      const proxied = load();
+      assert.equal(title(proxied.properties.properties), 'properties');
+      assert.equal(title(proxied.properties.properties.items), 'Untitled string in Names');
+      assert.equal(title(proxied.properties.definitions), 'definitions');
+      assert.equal(title(proxied.properties.definitions.properties.nested), 'nested');
+    });
+
+    it('does not name schemas that are not properties or definitions', () => {
+      const proxied = load();
+      assert.equal(title(proxied.patternProperties['^x-']), 'Untitled string in Names');
+      assert.equal(title(proxied.dependentSchemas.plain), 'Untitled undefined type in Names');
+    });
+
+    it('does not change the slugs of untitled schemas', () => {
+      const proxied = load();
+      assert.equal(proxied.properties.plain[slug], 'names-properties-plain');
+      assert.equal(proxied.properties.properties[slug], 'names-properties-properties');
+      assert.equal(proxied.properties.properties.items[slug], 'names-properties-properties-items');
+      assert.equal(proxied.definitions.untitled[slug], 'names-definitions-untitled');
+      assert.equal(proxied.$defs.other[slug], 'names-defs-other');
+      assert.equal(proxied.properties.plain.title, undefined);
+    });
   });
 
   it('Schema proxy resolves JSON Pointers', () => {

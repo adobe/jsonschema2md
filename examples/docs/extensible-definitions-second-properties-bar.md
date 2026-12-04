@@ -1,4 +1,4 @@
-# Untitled string in Extensible Schema
+# bar Schema
 
 ```txt
 https://example.com/schemas/extensible#/definitions/second/properties/bar

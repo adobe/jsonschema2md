@@ -1,4 +1,4 @@
-# Untitled undefined type in Complex References Schema
+# and Schema
 
 ```txt
 https://example.com/schemas/complex#/properties/and

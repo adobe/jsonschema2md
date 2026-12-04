@@ -1,4 +1,4 @@
-# Untitled undefined type in Type Arrays Schema
+# string-or-number Schema
 
 ```txt
 https://example.com/schemas/typearrays#/properties/string-or-number

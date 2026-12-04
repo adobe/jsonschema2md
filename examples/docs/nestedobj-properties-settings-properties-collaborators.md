@@ -1,4 +1,4 @@
-# Untitled object in Nested Object Schema
+# collaborators Schema
 
 ```txt
 https://example.com/schemas/nestedobject#/properties/settings/properties/collaborators

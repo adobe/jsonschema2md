@@ -1,4 +1,4 @@
-# Untitled string in Stabilizing Schema
+# id Schema
 
 ```txt
 https://example.com/schemas/stabilizing#/properties/id

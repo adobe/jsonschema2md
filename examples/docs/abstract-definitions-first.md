@@ -1,4 +1,4 @@
-# Untitled object in Complex References Schema
+# first Schema
 
 ```txt
 https://example.com/schemas/complex#/properties/refabstract

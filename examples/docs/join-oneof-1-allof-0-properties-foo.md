@@ -1,4 +1,4 @@
-# Untitled string in Join Types Schema
+# foo Schema
 
 ```txt
 https://example.com/schemas/join#/oneOf/1/allOf/0/properties/foo

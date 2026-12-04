@@ -1,4 +1,4 @@
-# Untitled string in Examples Schema
+# bar Schema
 
 ```txt
 https://example.com/schemas/examples#/properties/bar

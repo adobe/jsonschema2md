@@ -1,4 +1,4 @@
-# Untitled string in Deeply Extending Schema
+# hey Schema
 
 ```txt
 https://example.com/schemas/deepextending#/definitions/fourth/properties/hey

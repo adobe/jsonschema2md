@@ -1,4 +1,4 @@
-# Untitled string in Simple Types Schema
+# string\_email Schema
 
 ```txt
 https://example.com/schemas/simpletypes#/properties/string_email

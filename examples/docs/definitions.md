@@ -32,7 +32,7 @@ aks.
 
 all of
 
-* [Untitled undefined type in Definitions](definitions-definitions-myid.md "check type definition")
+* [myid](definitions-definitions-myid.md "check type definition")
 
 # Definitions Definitions
 

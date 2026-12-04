@@ -1,4 +1,4 @@
-# Untitled integer in Simple Types Schema
+# integer\_threes Schema
 
 ```txt
 https://example.com/schemas/simpletypes#/properties/integer_threes

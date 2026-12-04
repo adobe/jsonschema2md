@@ -1,4 +1,4 @@
-# Untitled string in Enumerated  Schema
+# hello Schema
 
 ```txt
 https://example.com/schemas/enums#/properties/hello

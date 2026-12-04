@@ -1,4 +1,4 @@
-# Untitled string in Simple Types Schema
+# string\_ipv6 Schema
 
 ```txt
 https://example.com/schemas/simpletypes#/properties/string_ipv6

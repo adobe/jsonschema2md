@@ -1,4 +1,4 @@
-# Untitled null in Type Arrays Schema
+# null Schema
 
 ```txt
 https://example.com/schemas/typearrays#/properties/null

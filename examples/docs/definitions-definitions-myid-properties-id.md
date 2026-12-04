@@ -1,4 +1,4 @@
-# Untitled string in Definitions Schema
+# id Schema
 
 ```txt
 https://example.com/schemas/definitions#/definitions/myid/properties/id

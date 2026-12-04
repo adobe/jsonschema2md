@@ -1,4 +1,4 @@
-# Untitled object in Complex References Schema
+# refnestedobj Schema
 
 ```txt
 https://example.com/schemas/complex#/properties/refnestedobj

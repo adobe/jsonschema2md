@@ -16,13 +16,13 @@ This is an extending schema. It is extending another extending schema. It pulls 
 
 all of
 
-* [Untitled undefined type in Deeply Extending](deepextending-allof-0.md "check type definition")
+* [second](deepextending-allof-0.md "check type definition")
 
-* [Untitled undefined type in Deeply Extending](deepextending-allof-1.md "check type definition")
+* [myid](deepextending-allof-1.md "check type definition")
 
-* [Untitled object in Deeply Extending](extending-definitions-third.md "check type definition")
+* [third](extending-definitions-third.md "check type definition")
 
-* [Untitled undefined type in Deeply Extending](deepextending-allof-3.md "check type definition")
+* [fourth](deepextending-allof-3.md "check type definition")
 
 # Deeply Extending Definitions
 
