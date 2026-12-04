@@ -1,3 +1,10 @@
+## [8.1.3](https://github.com/adobe/jsonschema2md/compare/v8.1.2...v8.1.3) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps:** update external majors and Node.js 26 ([23b645c](https://github.com/adobe/jsonschema2md/commit/23b645c10145399404deaf05f37904c7803edbcb))
+
 ## [8.1.2](https://github.com/adobe/jsonschema2md/compare/v8.1.1...v8.1.2) (2026-12-04)
 
 
