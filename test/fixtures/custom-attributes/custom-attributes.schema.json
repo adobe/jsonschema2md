@@ -1,0 +1,17 @@
+{
+  "$id": "https://example.com/custom-attributes.schema.json",
+  "title": "Custom Attributes",
+  "type": "object",
+  "properties": {
+    "sample": {
+      "type": "string",
+      "x-false": false,
+      "x-zero": 0,
+      "x-empty": "",
+      "x-null": null,
+      "x-true": true,
+      "x-text": "retained",
+      "x-unselected": "not requested"
+    }
+  }
+}
