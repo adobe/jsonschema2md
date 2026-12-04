@@ -1,3 +1,15 @@
+## [8.2.1](https://github.com/adobe/jsonschema2md/compare/v8.2.0...v8.2.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **markdown:** link referenced schemas in allOf/anyOf/oneOf lists ([e2428e9](https://github.com/adobe/jsonschema2md/commit/e2428e98182c014f59c46e3626df40c9a4b38b52)), closes [#376](https://github.com/adobe/jsonschema2md/issues/376)
+* **schemaProxy:** do not fail on $refs to boolean schemas ([8046668](https://github.com/adobe/jsonschema2md/commit/80466680ad5c5206f7140e8d4baeac1f52e7ace4)), closes [#221](https://github.com/adobe/jsonschema2md/issues/221)
+* **schemaProxy:** don't register $ref sites as the schema for the copied $id ([db4d9ef](https://github.com/adobe/jsonschema2md/commit/db4d9ef82b792cc429c82aee8fd251f5d0611e6a)), closes [#251](https://github.com/adobe/jsonschema2md/issues/251)
+* **schemaProxy:** resolve local references in schemas without $id ([808b3f5](https://github.com/adobe/jsonschema2md/commit/808b3f5ca6cd24e15f34ed612d61ac76c9c9036c)), closes [#392](https://github.com/adobe/jsonschema2md/issues/392)
+* **schemaProxy:** stop at cyclic $refs instead of overflowing the stack ([77fa2c5](https://github.com/adobe/jsonschema2md/commit/77fa2c5c3395ab22840708092b40b5aebc24626d)), closes [#221](https://github.com/adobe/jsonschema2md/issues/221)
+* **schemaProxy:** warn about $refs to non-existent paths in known schemas ([664aed2](https://github.com/adobe/jsonschema2md/commit/664aed218e7b75986cdb9e942b8fd1d4fe7b0818)), closes [#652](https://github.com/adobe/jsonschema2md/issues/652)
+
 # [8.2.0](https://github.com/adobe/jsonschema2md/compare/v8.1.4...v8.2.0) (2026-12-04)
 
 
