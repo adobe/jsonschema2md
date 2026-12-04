@@ -10,29 +10,19 @@
   "type": "module",
   "exports": {
     ".": {
-      "import": {
-        "types": "./types/index.d.ts",
-        "default": "./lib/index.js"
-      }
+      "types": "./types/index.d.ts",
+      "default": "./lib/index.js"
     },
     "./lib/*.js": {
-      "import": {
-        "types": "./types/*.d.ts",
-        "default": "./lib/*.js"
-      }
+      "types": "./types/*.d.ts",
+      "default": "./lib/*.js"
     },
     "./lib/*": {
-      "import": {
-        "types": "./types/*.d.ts",
-        "default": "./lib/*.js"
-      }
+      "types": "./types/*.d.ts",
+      "default": "./lib/*.js"
     },
-    "./lib/index": {
-      "import": {
-        "types": "./types/index.d.ts",
-        "default": "./lib/index.js"
-      }
-    },
+    "./lib/locales/*.json": "./lib/locales/*.json",
+    "./cli.js": "./cli.js",
     "./package.json": "./package.json"
   },
   "scripts": {
