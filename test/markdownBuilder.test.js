@@ -11,9 +11,16 @@
  */
 /* eslint-env mocha */
 /* eslint-disable no-unused-expressions */
+import assert from 'assert';
+import * as yaml from 'js-yaml';
+import { unified } from 'unified';
+import gfm from 'remark-gfm';
+import stringify from 'remark-stringify';
 import { assertMarkdown, traverseSchemas } from './testUtils.js';
 
 import build from '../lib/markdownBuilder.js';
+import loader from '../lib/schemaProxy.js';
+import traverse from '../lib/traverseSchema.js';
 
 describe('Testing Markdown Builder: content', () => {
   let results;
@@ -58,7 +65,7 @@ merged type ([Not true](not.md))
 
 not
 
-*   [True](not-true.md "check type definition")`;
+* [True](not-true.md "check type definition")`;
   });
 });
 
@@ -162,8 +169,20 @@ describe('Testing Markdown Builder: YAML examples', () => {
 \`\`\`yaml
 format: Coolness
 value: Maximum
-
 \`\`\``;
+  });
+
+  it('YAML examples keep trailing newlines of block scalars', () => {
+    const example = { text: 'hello\n\n' };
+    const schema = loader()('yaml-examples.schema.json', {
+      $id: 'https://example.com/yaml-examples',
+      type: 'object',
+      examples: [example],
+    });
+    const markdown = build({ header: false, exampleFormat: 'yaml' })(traverse([schema]));
+    const output = unified().use(gfm).use(stringify).stringify(Object.values(markdown)[0]);
+    const [, block] = output.match(/```yaml\n([\s\S]*?)```/);
+    assert.deepStrictEqual(yaml.load(block), example);
   });
 });
 
@@ -188,6 +207,45 @@ describe('Testing Markdown Builder: enums', () => {
   it('Array Enums Schema looks OK', () => {
     assertMarkdown(results.arrayenums)
       .contains('| `["P","M"]` | Post Meridiem? |');
+  });
+});
+
+describe('Testing Markdown Builder: custom attributes', () => {
+  let schemas;
+  let results;
+
+  before(async () => {
+    schemas = await traverseSchemas('custom-attributes');
+    results = build({
+      includeProperties: ['x-false', 'x-zero', 'x-empty', 'x-null', 'x-true', 'x-text', 'x-missing'],
+    })(schemas);
+  });
+
+  [['x-false', 'false'], ['x-zero', '0'], ['x-empty', ''], ['x-null', 'null']].forEach(([name, value]) => {
+    it(`includes the explicitly selected ${name} attribute`, () => {
+      assertMarkdown(results['custom-attributes'])
+        .contains(`${name}: ${value}`.trimEnd());
+    });
+  });
+
+  it('preserves truthy attributes and omits missing or unselected attributes', () => {
+    assertMarkdown(results['custom-attributes'])
+      .contains('x-true: true')
+      .contains('x-text: retained')
+      .doesNotContain('x-missing:')
+      .doesNotContain('x-unselected:');
+  });
+
+  it('omits custom attributes when none are selected', () => {
+    const defaultResults = build()(schemas);
+    assertMarkdown(defaultResults['custom-attributes'])
+      .doesNotContain('x-false:')
+      .doesNotContain('x-zero:')
+      .doesNotContain('x-empty:')
+      .doesNotContain('x-null:')
+      .doesNotContain('x-true:')
+      .doesNotContain('x-text:')
+      .doesNotContain('x-unselected:');
   });
 });
 
@@ -300,29 +358,29 @@ describe('Testing Markdown Builder: arrays', () => {
   it('Tuple Schema looks OK', () => {
     assertMarkdown(results.tuple)
       .fuzzy`
-*   is optional
+* is optional
 
-*   Type: an array where each item follows the corresponding schema in the following list:
+* Type: an array where each item follows the corresponding schema in the following list:
 
-    1.  [Positive Integer](tuple-properties-tuple-items-positive-integer.md "check type definition")
+  1. [Positive Integer](tuple-properties-tuple-items-positive-integer.md "check type definition")
 
-    2.  [Negative Integer](tuple-properties-tuple-items-negative-integer.md "check type definition")
+  2. [Negative Integer](tuple-properties-tuple-items-negative-integer.md "check type definition")
 
-    3.  and all following items must follow the schema: [Zero](tuple-properties-tuple-zero.md "check type definition")
+  3. and all following items must follow the schema: [Zero](tuple-properties-tuple-zero.md "check type definition")
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Arrays](tuple-properties-tuple.md "https://example.com/schemas/arrays#/properties/tuple")
+* defined in: [Arrays](tuple-properties-tuple.md "https://example.com/schemas/arrays#/properties/tuple")
 
 ### tuple Type
 
 an array where each item follows the corresponding schema in the following list:
 
-1.  [Positive Integer](tuple-properties-tuple-items-positive-integer.md "check type definition")
+1. [Positive Integer](tuple-properties-tuple-items-positive-integer.md "check type definition")
 
-2.  [Negative Integer](tuple-properties-tuple-items-negative-integer.md "check type definition")
+2. [Negative Integer](tuple-properties-tuple-items-negative-integer.md "check type definition")
 
-3.  and all following items must follow the schema: [Zero](tuple-properties-tuple-zero.md "check type definition")`;
+3. and all following items must follow the schema: [Zero](tuple-properties-tuple-zero.md "check type definition")`;
   });
 });
 
@@ -379,13 +437,13 @@ Reference this group by using
       .fuzzy`
 \`bar\`
 
-*   is optional
+* is optional
 
-*   Type: \`string\`
+* Type: \`string\`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Abstract](abstract-defs-second-properties-bar.md "https://example.com/schemas/abstract#/$defs/second/properties/bar")
+* defined in: [Abstract](abstract-defs-second-properties-bar.md "https://example.com/schemas/abstract#/$defs/second/properties/bar")
 
 #### bar Type
 
@@ -426,7 +484,7 @@ describe('Testing Markdown Builder: Skip properties', () => {
     assertMarkdown(results.complete)
       .contains('### bar Type')
       .contains('| Property          | Type      | Required |')
-      .contains('*   defined in: [Complete JSON Schema]');
+      .contains('* defined in: [Complete JSON Schema]');
   });
 
   it('Skips the expected properties', () => {
@@ -437,5 +495,138 @@ describe('Testing Markdown Builder: Skip properties', () => {
       .doesNotContain('### bar Type')
       .doesNotContain('| Property          | Type      | Required |')
       .doesNotContain('-   defined in: [Complete JSON Schema]');
+  });
+});
+
+describe('Testing Markdown Builder: singleFile', () => {
+  it('Single-file mode omits Defined by column and defined in fact', async () => {
+    const schemas = await traverseSchemas('type');
+    const builder = build({ header: false, singleFile: true });
+    const results = builder(schemas);
+
+    assertMarkdown(results.type)
+      .doesNotContain('Defined by')
+      .doesNotContain('defined in:')
+      .doesNotContain('.md');
+  });
+
+  it('Single-file mode strips file links from type references', async () => {
+    const schemas = await traverseSchemas('type');
+    const builder = build({ header: false, singleFile: true });
+    const results = builder(schemas);
+
+    assertMarkdown(results.button)
+      .contains('Properties')
+      .doesNotContain('button-properties-properties.md');
+  });
+
+  it('Single-file mode strips links from tuple item references', async () => {
+    const schemas = await traverseSchemas('arrays');
+    const builder = build({ header: true, singleFile: true });
+    const results = builder(schemas);
+
+    assertMarkdown(results.tuple)
+      .contains('Positive Integer')
+      .contains('Negative Integer')
+      .doesNotContain('tuple-properties-tuple-items-positive-integer.md')
+      .doesNotContain('tuple-properties-tuple-items-negative-integer.md')
+      .doesNotContain('tuple-properties-tuple-zero.md');
+  });
+
+  it('Single-file mode strips links from additionalProperties row', async () => {
+    const schemas = await traverseSchemas('additionalprops');
+    const builder = build({ header: true, singleFile: true });
+    const results = builder(schemas);
+
+    assertMarkdown(results.additionalprops)
+      .doesNotContain('Defined by')
+      .doesNotContain('.md');
+  });
+
+  it('Single-file mode strips links from contains constraints', async () => {
+    const schemas = await traverseSchemas('additionalprops');
+    const builder = build({ header: true, singleFile: true });
+    const results = builder(schemas);
+
+    assertMarkdown(results.arrays)
+      .contains('minimum number of contained items')
+      .contains('maximum number of contained items')
+      .doesNotContain('arrays-contains.md');
+  });
+
+  it('Single-file mode strips links from contentSchema references', async () => {
+    const schemas = await traverseSchemas('content');
+    const builder = build({ header: false, singleFile: true });
+    const results = builder(schemas);
+
+    assertMarkdown(results.jwt)
+      .contains('JSON Web Token')
+      .doesNotContain('jwt-json-web-token.md');
+  });
+
+  it('Single-file mode preserves titled type names but strips their links', async () => {
+    const schemas = await traverseSchemas('type');
+    const builder = build({ header: false, singleFile: true });
+    const results = builder(schemas);
+
+    // Titled type text ("Properties") should remain visible, but
+    // the .md link target should be stripped
+    assertMarkdown(results.button)
+      .contains('Properties')
+      .doesNotContain('button-properties-properties.md');
+  });
+
+  it('Single-file mode omits Details links for untitled object types', async () => {
+    const schemas = await traverseSchemas('readme-1');
+    const builder = build({ header: true, singleFile: true });
+    const results = builder(schemas);
+
+    assertMarkdown(results.complex)
+      .doesNotContain('(Details)')
+      .doesNotContain('Defined by')
+      .doesNotContain('defined in:');
+  });
+
+  it('Single-file mode still renders property tables', async () => {
+    const schemas = await traverseSchemas('readme-1');
+    const builder = build({ header: true, singleFile: true });
+    const results = builder(schemas);
+
+    // Table header should have 4 columns, not 5
+    assertMarkdown(results.abstract)
+      .contains('| Property')
+      .contains('| Type')
+      .contains('| Required')
+      .contains('| Nullable')
+      .doesNotContain('| Defined by');
+  });
+});
+
+describe('Testing Markdown Builder: boolean defaults', () => {
+  let results;
+
+  before(async () => {
+    const schemas = await traverseSchemas('boolean-defaults');
+    const builder = build({ header: false });
+    results = builder(schemas);
+  });
+
+  it('Boolean true default renders correctly', () => {
+    assertMarkdown(results['boolean-defaults'])
+      .contains('enabledByDefault Default Value')
+      .contains('The default value is:')
+      .contains('true');
+  });
+
+  it('Boolean false default renders correctly', () => {
+    assertMarkdown(results['boolean-defaults'])
+      .contains('disabledByDefault Default Value')
+      .contains('The default value is:')
+      .contains('false');
+  });
+
+  it('Boolean with no default does not render default section', () => {
+    assertMarkdown(results['boolean-defaults'])
+      .doesNotContain('noDefault Default Value');
   });
 });

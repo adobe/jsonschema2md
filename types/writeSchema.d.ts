@@ -1,3 +1,5 @@
+export type ExtendedJsonSchema = import("../types/api.js").ExtendedJsonSchema;
+export type SchemaContent = import("../types/api.js").SchemaContent;
 /**
  * @typedef {import("../types/api.js").ExtendedJsonSchema} ExtendedJsonSchema
  */
@@ -15,5 +17,3 @@ export default function writeSchema({ schemadir, origindir }: {
     schemadir?: string;
     origindir?: string;
 }): (schemas: ExtendedJsonSchema[]) => SchemaContent[];
-export type ExtendedJsonSchema = import("../types/api.js").ExtendedJsonSchema;
-export type SchemaContent = import("../types/api.js").SchemaContent;

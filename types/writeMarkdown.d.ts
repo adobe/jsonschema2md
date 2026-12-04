@@ -1,3 +1,9 @@
+export type MarkdownAst = import("../types/api.js").MarkdownAst;
+export type MarkdownContent = import("../types/api.js").MarkdownContent;
+export type ReadmeContent = import("../types/api.js").ReadmeContent;
+export type MarkdownAstFiles = {
+    [name: string]: MarkdownAst;
+};
 /**
  * @typedef {import("../types/api.js").MarkdownAst} MarkdownAst
  */
@@ -20,7 +26,7 @@
  * @param {{ [key: string]: string }} [options.meta] - (optional) Metadata to be added to Markdown
  * @returns {(astFiles: MarkdownAstFiles) => MarkdownContent[]}
  */
-export function writemarkdown({ out, error, meta, }: {
+export declare function writemarkdown({ out, error, meta, }: {
     out?: string;
     error?: Function;
     info?: Function;
@@ -39,7 +45,7 @@ export function writemarkdown({ out, error, meta, }: {
  * @param {{ [key: string]: string }} [options.meta] - (optional) Metadata to be added to Markdown
  * @returns {(markdownAst: MarkdownAst) => ReadmeContent}
  */
-export function writereadme({ out, error, info, meta, }: {
+export declare function writereadme({ out, error, info, meta, }: {
     out?: string;
     error?: Function;
     info?: Function;
@@ -48,9 +54,3 @@ export function writereadme({ out, error, info, meta, }: {
         [key: string]: string;
     };
 }): (markdownAst: MarkdownAst) => ReadmeContent;
-export type MarkdownAst = import("../types/api.js").MarkdownAst;
-export type MarkdownContent = import("../types/api.js").MarkdownContent;
-export type ReadmeContent = import("../types/api.js").ReadmeContent;
-export type MarkdownAstFiles = {
-    [name: string]: import("mdast").Root;
-};

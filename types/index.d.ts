@@ -1,3 +1,8 @@
+export type JsonSchema = import("../types/api.js").JsonSchema;
+export type SchemaList = import("../types/api.js").SchemaList;
+export type SchemaContent = import("../types/api.js").SchemaContent;
+export type SchemaFiles = import("../types/api.js").SchemaFiles;
+export type GeneratedOutput = import("../types/api.js").GeneratedOutput;
 /**
  * @typedef {import("../types/api.js").JsonSchema} JsonSchema
  */
@@ -40,9 +45,11 @@
  * in markdown.
  * @param {string[]} [options.skipProperties=[]] - (optional) Name of a default property to
  * skip in markdown.
+ * @param {boolean} [options.singleFile=false] - (optional) Generate a single Markdown file
+ * per schema, inlining all property documentation instead of creating separate files.
  * @returns {GeneratedOutput} List of raw markdown that were generated from input schema.
  */
-export function jsonschema2md(schema: JsonSchema | import("../types/api.js").SchemaFiles, options: {
+export declare function jsonschema2md(schema: JsonSchema | SchemaFiles, options: {
     schemaPath?: string;
     outDir?: string;
     metadata?: {
@@ -59,17 +66,13 @@ export function jsonschema2md(schema: JsonSchema | import("../types/api.js").Sch
     includeProperties?: string[];
     header?: boolean;
     skipProperties?: string[];
+    singleFile?: boolean;
 }): GeneratedOutput;
 /**
  * Main function used in the CLI.
  * @param {{ [key:string]: unknown }} args CLI arguments from user input
  * @returns The generated Markdown files to the specified output directory
  */
-export function main(args: {
+export declare function main(args: {
     [key: string]: unknown;
 }): Promise<number>;
-export type JsonSchema = import("../types/api.js").JsonSchema;
-export type SchemaList = import("../types/api.js").SchemaList;
-export type SchemaContent = import("../types/api.js").SchemaContent;
-export type SchemaFiles = import("../types/api.js").SchemaFiles;
-export type GeneratedOutput = import("../types/api.js").GeneratedOutput;

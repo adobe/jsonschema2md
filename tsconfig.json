@@ -1,12 +1,15 @@
 {
   "compilerOptions": {
     "target": "es6",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "allowJs": true,
+    "strict": false,
+    "skipLibCheck": true,
     "declaration": true,
     "emitDeclarationOnly": true,
     "removeComments": false,
+    "rootDir": "./lib",
     "outDir": "types"
   },
   "include": ["lib/index.js"],

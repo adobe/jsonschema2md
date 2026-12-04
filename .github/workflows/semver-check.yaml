@@ -5,12 +5,14 @@ on:
 
 jobs:
   ci_trigger:
+    # Dependabot's pushes get a read-only token, so the comment can't be posted.
+    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     name: Comment Semantic Release Status
     steps:
       - name: Comment
         id: comment
-        uses: adobe-rnd/github-semantic-release-comment-action@master
+        uses: adobe-rnd/github-semantic-release-comment-action@main
         with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
