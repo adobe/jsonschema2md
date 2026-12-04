@@ -34,6 +34,22 @@ describe('Testing Schema Traversal', () => {
     assert.equal(schemas[7][filename], 'traverse.schema.json');
   });
 
+  it('Schema Traversal treats keyword-named properties as properties', () => {
+    const names = ['default', 'type', 'enum', 'const', 'examples', 'items', 'properties', 'description', 'title', 'required'];
+    // neither schema declares `type: object`
+    const proxied = loader()('keywords.schema.json', {
+      properties: Object.fromEntries(names.map((name) => [name, {
+        properties: { [name]: { type: 'string' } },
+      }])),
+    });
+    const pointers = traverse([proxied]).map((schema) => schema[s.pointer]);
+
+    assert.deepStrictEqual(pointers, ['', ...names.flatMap((name) => [
+      `/properties/${name}`,
+      `/properties/${name}/properties/${name}`,
+    ])]);
+  });
+
   it('Schema Traversal skips keyword containers and instance data (#223)', () => {
     const schema = {
       $id: 'https://example.com/schemas/containers',
@@ -68,6 +84,19 @@ describe('Testing Schema Traversal', () => {
       '/patternProperties/^x-',
       '/dependentSchemas/a',
     ]);
+  });
+
+  it('Schema Traversal keeps keyword-named entries of other schema maps', () => {
+    const names = ['required', 'examples', 'properties'];
+    const proxied = loader()('maps.schema.json', {
+      definitions: Object.fromEntries(names.map((name) => [name, { type: 'string' }])),
+      $defs: Object.fromEntries(names.map((name) => [name, { type: 'string' }])),
+      patternProperties: Object.fromEntries(names.map((name) => [name, { type: 'string' }])),
+    });
+    const pointers = traverse([proxied]).map((schema) => schema[s.pointer]);
+
+    assert.deepStrictEqual(pointers, ['', ...['definitions', '$defs', 'patternProperties']
+      .flatMap((map) => names.map((name) => `/${map}/${name}`))]);
   });
 
   it('Cyclic Schema Traversal generates a list', async () => {

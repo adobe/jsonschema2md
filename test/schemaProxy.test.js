@@ -329,6 +329,18 @@ describe('Testing Schema Proxy', () => {
     assert.equal(proxied.properties[id], 'https://example.com/schemas/id');
   });
 
+  it('Schema proxy handles a property named $ref', () => {
+    const proxied = loader()('ref.schema.json', {
+      $id: 'https://example.com/schemas/ref',
+      properties: {
+        $ref: { type: 'string' },
+      },
+    });
+
+    assert.equal(proxied.properties.$ref.type, 'string');
+    assert.equal(proxied.properties.$ref[pointer], '/properties/$ref');
+  });
+
   it('Schema proxy handles a $ref to a boolean schema', () => {
     const proxied = loader()('boolean.schema.json', {
       $id: 'https://example.com/schemas/boolean',
