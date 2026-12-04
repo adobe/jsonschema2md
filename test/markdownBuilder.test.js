@@ -681,3 +681,41 @@ describe('Testing Markdown Builder: boolean defaults', () => {
       .doesNotContain('noDefault Default Value');
   });
 });
+
+describe('Testing Markdown Builder: keyword-named properties', () => {
+  it('Property named default in an untyped schema is not mistaken for a default value', () => {
+    // the items schema has no `type: object`, and `default` references a recursive schema
+    const schema = loader()('keywords.schema.json', {
+      $id: 'https://example.org/keywords',
+      type: 'object',
+      properties: {
+        arguments: {
+          type: 'array',
+          items: {
+            properties: {
+              name: { type: 'string' },
+              default: { $ref: '#/definitions/recursive' },
+            },
+          },
+        },
+      },
+      definitions: {
+        recursive: {
+          $id: 'https://example.org/recursive',
+          items: {
+            oneOf: [
+              { type: 'string' },
+              { $ref: 'https://example.org/recursive' },
+            ],
+          },
+        },
+      },
+    });
+    const results = build({ header: false })(traverse([schema]));
+
+    assert.ok(!('keywords-properties-arguments-items-properties' in results));
+    assertMarkdown(results['keywords-properties-arguments-items'])
+      .contains('| [default](#default)')
+      .doesNotContain('Default Value');
+  });
+});

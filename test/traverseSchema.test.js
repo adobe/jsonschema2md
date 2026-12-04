@@ -34,6 +34,22 @@ describe('Testing Schema Traversal', () => {
     assert.equal(schemas[7][filename], 'traverse.schema.json');
   });
 
+  it('Schema Traversal treats keyword-named properties as properties', () => {
+    const names = ['default', 'type', 'enum', 'const', 'examples', 'items', 'properties', 'description', 'title', 'required'];
+    // neither schema declares `type: object`
+    const proxied = loader()('keywords.schema.json', {
+      properties: Object.fromEntries(names.map((name) => [name, {
+        properties: { [name]: { type: 'string' } },
+      }])),
+    });
+    const pointers = traverse([proxied]).map((schema) => schema[s.pointer]);
+
+    assert.deepStrictEqual(pointers, ['', ...names.flatMap((name) => [
+      `/properties/${name}`,
+      `/properties/${name}/properties/${name}`,
+    ])]);
+  });
+
   it('Cyclic Schema Traversal generates a list', async () => {
     const one = await fs.readJson(path.resolve(__dirname, 'fixtures', 'cyclic', 'one.schema.json'));
     const two = await fs.readJson(path.resolve(__dirname, 'fixtures', 'cyclic', 'two.schema.json'));
