@@ -356,4 +356,21 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
     const a = result.markdown.find(({ fileName }) => fileName === 'a.md');
     assert.strictEqual(a.content.match(/Type: `string\[\]\[\]`/g).length, names.length);
   });
+
+  it('generates markdown quickly for long chains of $refs to array schemas (#234)', function test() {
+    // used to take exponential time in the length of the chain
+    this.timeout(2000);
+    const depth = 22;
+    const result = jsonschema2md(Array.from({ length: depth }, (_, i) => ({
+      fileName: `level${i}.schema.json`,
+      content: {
+        $id: `https://example.com/level${i}`,
+        title: `Level ${i}`,
+        type: 'array',
+        items: i + 1 < depth ? { $ref: `https://example.com/level${i + 1}` } : { type: 'string' },
+      },
+    })), { includeReadme: false });
+
+    assert.strictEqual(result.markdown.filter(({ fileName }) => /^level\d+\.md$/.test(fileName)).length, depth);
+  });
 });
