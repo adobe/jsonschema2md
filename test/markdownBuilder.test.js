@@ -490,6 +490,23 @@ an array where each item follows the corresponding schema in the following list:
 
 3. and all following items must follow the schema: [Zero](tuple-properties-tuple-zero.md "check type definition")`;
   });
+
+  it('Tuple Schema falls back to plain array type when arrayfact is skipped', async () => {
+    const schemas = await traverseSchemas('arrays');
+    const skipped = build({ header: true, skipProperties: ['arrayfact'] })(schemas);
+    assertMarkdown(skipped.tuple)
+      .fuzzy`
+* Type: \`array\`
+
+* cannot be null
+
+* defined in: [Arrays](tuple-properties-tuple.md "https://example.com/schemas/arrays#/properties/tuple")
+
+### tuple Type
+
+\`array\``
+      .doesNotContain('an array where each item follows');
+  });
 });
 
 describe('Testing Markdown Builder: stringformats', () => {
