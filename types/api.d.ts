@@ -12,7 +12,6 @@
 
 import { JSONSchema4, JSONSchema6, JSONSchema7 } from "json-schema";
 import { Root } from "mdast";
-import { filename, fullpath } from "./symbols.js";
 
 export type UniqueSymbols = {
     readonly pointer: unique symbol;
@@ -38,8 +37,9 @@ export type SchemaContent = {
 };
 export type SchemaFiles = (SchemaList | SchemaContent)[];
 export type ExtendedJsonSchema = JsonSchema & {
-    [filename]: string;
-    [fullpath]?: string;
+    [K in UniqueSymbols["filename"]]: string;
+} & {
+    [K in UniqueSymbols["fullpath"]]?: string;
 };
 
 export type MarkdownAst = Root;
