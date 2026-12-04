@@ -192,6 +192,44 @@ describe('Testing Schema Proxy', () => {
     assert.deepEqual(schemas[0].properties.foo, { $ref: 'http://unknown-ref' });
   });
 
+  it('Schema proxy warns about references to non-existent paths in known schemas', () => {
+    const warnings = [];
+    const { error } = console;
+    // eslint-disable-next-line no-console
+    console.error = (...args) => warnings.push(args.join(' '));
+    try {
+      const myloader = loader();
+      myloader(path.resolve(__dirname, 'other.schema.json'), {
+        $id: 'https://example.com/schemas/other',
+        definitions: { exists: { type: 'string' } },
+      });
+      const proxied = myloader(path.resolve(__dirname, 'complex.schema.json'), {
+        $id: 'https://example.com/schemas/complex',
+        properties: {
+          refnamed: { type: 'string' },
+          refrefed: { $ref: '#/properties/refnamed' },
+          refbroken: { $ref: '#/properties/refnamed2' },
+          relbroken: { $ref: 'other.schema.json#/definitions/nope' },
+          absbroken: { $ref: 'https://example.com/schemas/other#/definitions/nope' },
+        },
+      });
+
+      assert.equal(proxied.properties.refrefed.type, 'string');
+      assert.deepEqual(proxied.properties.refbroken, { $ref: '#/properties/refnamed2' });
+      assert.deepEqual(proxied.properties.relbroken, { $ref: 'other.schema.json#/definitions/nope' });
+      assert.deepEqual(proxied.properties.absbroken, { $ref: 'https://example.com/schemas/other#/definitions/nope' });
+    } finally {
+      // eslint-disable-next-line no-console
+      console.error = error;
+    }
+
+    assert.deepEqual(warnings, [
+      'cannot resolve https://example.com/schemas/complex#/properties/refnamed2',
+      'cannot resolve other.schema.json#/definitions/nope',
+      'cannot resolve https://example.com/schemas/other#/definitions/nope',
+    ]);
+  });
+
   it('Schema proxy handles a property named $id', () => {
     const proxied = loader()('id.schema.json', {
       $id: 'https://example.com/schemas/id',
