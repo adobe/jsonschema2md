@@ -1,3 +1,20 @@
+# [8.2.0](https://github.com/adobe/jsonschema2md/compare/v8.1.4...v8.2.0) (2026-12-04)
+
+
+### Bug Fixes
+
+* **cli:** clean up --link-titles option ([76919eb](https://github.com/adobe/jsonschema2md/commit/76919eb08c0e91c1bc98f9676afcf698606c0945))
+* **cli:** don't treat --link-titles as a --link-* attribute link ([dd01da4](https://github.com/adobe/jsonschema2md/commit/dd01da48b4f6a1cb8a82c5b9052469d4b8381cd8))
+* **types:** don't make emitted types/symbols.d.ts a tsc input ([b39bd0e](https://github.com/adobe/jsonschema2md/commit/b39bd0eaa9e5412acafef8250bda9c34bea04e6f))
+* **types:** keep require() and deep paths working with the exports map ([5ecfdda](https://github.com/adobe/jsonschema2md/commit/5ecfdda8f07d0ff2a4847ddf3ec04efdc7c07a25))
+* **types:** keep type-only deep imports from types/* working ([7e97df8](https://github.com/adobe/jsonschema2md/commit/7e97df81afde07be2d19ba9fba091ed98222d6a0))
+
+
+### Features
+
+* added flag (--no-titles-in-links) to skip generating titles in links ([e899a7c](https://github.com/adobe/jsonschema2md/commit/e899a7c9453f5fdb45ae7d3bfb7a1450e93cae82))
+* **types:** support Node16 TypeScript resolution ([3037e76](https://github.com/adobe/jsonschema2md/commit/3037e767468e02a07bad08d05142ba01aa49315e))
+
 ## [8.1.4](https://github.com/adobe/jsonschema2md/compare/v8.1.3...v8.1.4) (2026-12-04)
 
 
