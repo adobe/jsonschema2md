@@ -188,15 +188,20 @@ value: Maximum
 
 describe('Testing Markdown Builder: Skip titles', () => {
   let results;
+  let defaults;
 
   before(async () => {
     const schemas = await traverseSchemas('skiptitles');
-    const builder = build({ header: false, linkTitles: false });
-    results = builder(schemas);
+    results = build({ header: false, linkTitles: false })(schemas);
+    defaults = build({ header: false })(schemas);
   });
 
-  it('Format Schema has JSON examples', () => {
-    console.log(results.complete)
+  it('Links have titles by default', () => {
+    assertMarkdown(defaults.complete)
+      .contains('[Complete JSON Schema](complete-properties-foo.md "undefined#/properties/foo")');
+  });
+
+  it('Links have no titles', () => {
     assertMarkdown(results.complete)
       .contains('[Complete JSON Schema](complete-properties-foo.md)')
       .doesNotContain('[Complete JSON Schema](complete-properties-foo.md "undefined#/properties/foo")');

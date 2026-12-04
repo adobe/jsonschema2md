@@ -60,6 +60,13 @@ In some cases you do not need a header because it does not provide any useful in
 $ jsonschema2md -d examples/schemas -o examples/docs -v 06 -h false
 ```
 
+## Disable titles in links
+By default, links in the generated Markdown carry a title (for example `[foo](foo.md "https://example.com/schema#/properties/foo")`), which most renderers show as a tooltip. With `--link-titles false` (or `-t false`) the titles are left out.
+
+```bash
+$ jsonschema2md -d examples/schemas -o examples/docs -t false
+```
+
 ## Examples as YAML
 
 If you are using JSON Schema to validate YAML documents, for instance configuration files, you might wish for examples to be formatted as YAML, not JSON. Using the command line option `-f yaml` or `--example-format yaml` achieves this goal.
