@@ -1,0 +1,35 @@
+name: AI Review
+
+on:
+  pull_request:
+
+concurrency:
+  group: ai-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ai-review:
+    uses: adobe/helix-shared-workflows/.github/workflows/ai-review.yml@5761ca262daf0b661b7796831b7ab8b2fd8fd350 # v1.3.2
+    secrets:
+      AWS_BEARER_TOKEN_BEDROCK: ${{ secrets.AWS_BEARER_TOKEN_BEDROCK }}
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+      statuses: write
+    with:
+      # c8's bundled yargs fails to load on Node 26; match the Node version of main.yaml.
+      node-version: '24'
+      # writes coverage/lcov.info, which the reviewers get.
+      test: npm test
+      review-prompt: >-
+        jsonschema2md is a CLI and Node.js library that turns JSON Schema files into Markdown
+        documentation. `lib/schemaProxy.js` resolves `$id`/`$ref` and assigns the page slugs that
+        `lib/markdownBuilder.js` and `lib/readmeBuilder.js` link to, so a change there can leave
+        generated links pointing at pages that are never written; check that every generated link
+        resolves. Schemas in the wild are messy (properties named like keywords, missing `$id`,
+        cycles), so the tool should degrade with a warning rather than crash. CLI flags and the
+        `jsonschema2md()` options are public API released with semantic-release, and the types in
+        `types/` are emitted from the JSDoc in `lib/index.js` with `npm run emit-types`.
+        `npm run lint` lints it; `npm test` also regenerates `schemasupport.md`, the keyword
+        coverage report, and `lib/locales/en_US.json`.
