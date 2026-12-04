@@ -16,11 +16,11 @@ This is an extensible schema. It has `definitions`, that can be used in other sc
 
 all of
 
-*   [Untitled undefined type in Custom](custom-allof-0.md "check type definition")
+* [Untitled undefined type in Custom](custom-allof-0.md "check type definition")
 
-*   [Untitled undefined type in Custom](custom-allof-1.md "check type definition")
+* [Untitled undefined type in Custom](custom-allof-1.md "check type definition")
 
-*   [Untitled undefined type in Custom](custom-allof-2.md "check type definition")
+* [Untitled undefined type in Custom](custom-allof-2.md "check type definition")
 
 # Custom Definitions
 
@@ -42,13 +42,13 @@ A unique identifier given to every addressable thing.
 
 `foo`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Custom](custom-definitions-first-properties-foo.md "https://example.com/schemas/custom#/definitions/first/properties/foo")
+* defined in: [Custom](custom-definitions-first-properties-foo.md "https://example.com/schemas/custom#/definitions/first/properties/foo")
 
 #### foo Type
 
@@ -72,13 +72,13 @@ A unique identifier given to every addressable thing.
 
 `bar`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Custom](custom-definitions-second-properties-bar.md "https://example.com/schemas/custom#/definitions/second/properties/bar")
+* defined in: [Custom](custom-definitions-second-properties-bar.md "https://example.com/schemas/custom#/definitions/second/properties/bar")
 
 #### bar Type
 

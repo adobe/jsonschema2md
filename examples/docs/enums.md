@@ -27,13 +27,13 @@ A simple string. Pick a value.
 
 `hello`
 
-*   is required
+* is required
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Enumerated ](enums-properties-hello.md "https://example.com/schemas/enums#/properties/hello")
+* defined in: [Enumerated ](enums-properties-hello.md "https://example.com/schemas/enums#/properties/hello")
 
 ### hello Type
 
@@ -54,13 +54,13 @@ This is an example schema with examples for properties of nested objects with en
 
 `nested`
 
-*   is optional
+* is optional
 
-*   Type: `object` ([Enumerated (Nested)](enums-properties-enumerated-nested.md))
+* Type: `object` ([Enumerated (Nested)](enums-properties-enumerated-nested.md))
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Enumerated ](enums-properties-enumerated-nested.md "https://example.com/schemas/enums#/properties/nested")
+* defined in: [Enumerated ](enums-properties-enumerated-nested.md "https://example.com/schemas/enums#/properties/nested")
 
 ### nested Type
 

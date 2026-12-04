@@ -6,9 +6,9 @@ https://example.com/schemas/deepextending#/allOf/0
 
 
 
-| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                                          |
-| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :-------------------------------------------------------------------------------------------------- |
-| Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [deepextending.schema.json*](../generated-schemas/deepextending.schema.json "open original schema") |
+| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                                           |
+| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :--------------------------------------------------------------------------------------------------- |
+| Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [deepextending.schema.json\*](../generated-schemas/deepextending.schema.json "open original schema") |
 
 ## 0 Type
 
@@ -26,13 +26,13 @@ A horse walks into it.
 
 `bar`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Extensible](extensible-definitions-second-properties-bar.md "https://example.com/schemas/extensible#/definitions/second/properties/bar")
+* defined in: [Extensible](extensible-definitions-second-properties-bar.md "https://example.com/schemas/extensible#/definitions/second/properties/bar")
 
 ### bar Type
 

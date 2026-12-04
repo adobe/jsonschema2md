@@ -26,13 +26,13 @@ settings
 
 `settings`
 
-*   is optional
+* is optional
 
-*   Type: `object` ([Details](nestedobj-properties-settings.md))
+* Type: `object` ([Details](nestedobj-properties-settings.md))
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Nested Object](nestedobj-properties-settings.md "https://example.com/schemas/nestedobject#/properties/settings")
+* defined in: [Nested Object](nestedobj-properties-settings.md "https://example.com/schemas/nestedobject#/properties/settings")
 
 ### settings Type
 

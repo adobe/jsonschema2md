@@ -16,13 +16,13 @@ This is an extending schema. It is extending another extending schema. It pulls 
 
 all of
 
-*   [Untitled undefined type in Deeply Extending](deepextending-allof-0.md "check type definition")
+* [Untitled undefined type in Deeply Extending](deepextending-allof-0.md "check type definition")
 
-*   [Untitled undefined type in Deeply Extending](deepextending-allof-1.md "check type definition")
+* [Untitled undefined type in Deeply Extending](deepextending-allof-1.md "check type definition")
 
-*   [Untitled object in Deeply Extending](extending-definitions-third.md "check type definition")
+* [Untitled object in Deeply Extending](extending-definitions-third.md "check type definition")
 
-*   [Untitled undefined type in Deeply Extending](deepextending-allof-3.md "check type definition")
+* [Untitled undefined type in Deeply Extending](deepextending-allof-3.md "check type definition")
 
 # Deeply Extending Definitions
 
@@ -44,13 +44,13 @@ A unique identifier given to every addressable thing.
 
 `hey`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Deeply Extending](deepextending-definitions-fourth-properties-hey.md "https://example.com/schemas/deepextending#/definitions/fourth/properties/hey")
+* defined in: [Deeply Extending](deepextending-definitions-fourth-properties-hey.md "https://example.com/schemas/deepextending#/definitions/fourth/properties/hey")
 
 #### hey Type
 

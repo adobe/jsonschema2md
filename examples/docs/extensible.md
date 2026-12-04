@@ -34,13 +34,13 @@ A unique identifier given to every addressable thing.
 
 `foo`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Extensible](extensible-definitions-first-properties-foo.md "https://example.com/schemas/extensible#/definitions/first/properties/foo")
+* defined in: [Extensible](extensible-definitions-first-properties-foo.md "https://example.com/schemas/extensible#/definitions/first/properties/foo")
 
 #### foo Type
 
@@ -70,13 +70,13 @@ A horse walks into it.
 
 `bar`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Extensible](extensible-definitions-second-properties-bar.md "https://example.com/schemas/extensible#/definitions/second/properties/bar")
+* defined in: [Extensible](extensible-definitions-second-properties-bar.md "https://example.com/schemas/extensible#/definitions/second/properties/bar")
 
 #### bar Type
 

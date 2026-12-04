@@ -6,9 +6,9 @@ https://example.com/schemas/extending#/allOf/2
 
 
 
-| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                                  |
-| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :------------------------------------------------------------------------------------------ |
-| Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [extending.schema.json*](../generated-schemas/extending.schema.json "open original schema") |
+| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                                   |
+| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :------------------------------------------------------------------------------------------- |
+| Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [extending.schema.json\*](../generated-schemas/extending.schema.json "open original schema") |
 
 ## 2 Type
 
@@ -26,13 +26,13 @@ This property has a unique name to demonstrate it's uniqueness.
 
 `baz`
 
-*   is optional
+* is optional
 
-*   Type: `string` ([BAAAZ!](extending-definitions-third-properties-baaaz.md))
+* Type: `string` ([BAAAZ!](extending-definitions-third-properties-baaaz.md))
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Extending](extending-definitions-third-properties-baaaz.md "https://example.com/schemas/extending#/definitions/third/properties/baz")
+* defined in: [Extending](extending-definitions-third-properties-baaaz.md "https://example.com/schemas/extending#/definitions/third/properties/baz")
 
 ### baz Type
 

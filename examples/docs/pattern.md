@@ -16,9 +16,9 @@ unknown ([Pattern Properties](pattern.md))
 
 # Pattern Properties Properties
 
-| Property | Type     | Required | Nullable       | Defined by                                                                                                            |
-| :------- | :------- | :------- | :------------- | :-------------------------------------------------------------------------------------------------------------------- |
-| `[0-9]`  | `string` | Optional | cannot be null | [Pattern Properties](pattern-patternproperties-0-9.md "https://example.com/schemas/pattern#/patternProperties/[0-9]") |
+| Property | Type     | Required | Nullable       | Defined by                                                                                                             |
+| :------- | :------- | :------- | :------------- | :--------------------------------------------------------------------------------------------------------------------- |
+| `[0-9]`  | `string` | Optional | cannot be null | [Pattern Properties](pattern-patternproperties-0-9.md "https://example.com/schemas/pattern#/patternProperties/\[0-9]") |
 
 ## Pattern: `[0-9]`
 
@@ -26,13 +26,13 @@ A simple string.
 
 `[0-9]`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Pattern Properties](pattern-patternproperties-0-9.md "https://example.com/schemas/pattern#/patternProperties/\[0-9]")
+* defined in: [Pattern Properties](pattern-patternproperties-0-9.md "https://example.com/schemas/pattern#/patternProperties/\[0-9]")
 
 ### \[0-9] Type
 

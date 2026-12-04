@@ -43,13 +43,13 @@ A simple string.
 
 `foo`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Examples](examples-properties-foo.md "https://example.com/schemas/examples#/properties/foo")
+* defined in: [Examples](examples-properties-foo.md "https://example.com/schemas/examples#/properties/foo")
 
 ### foo Type
 
@@ -67,13 +67,13 @@ A simple string.
 
 `bar`
 
-*   is required
+* is required
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Examples](examples-properties-bar.md "https://example.com/schemas/examples#/properties/bar")
+* defined in: [Examples](examples-properties-bar.md "https://example.com/schemas/examples#/properties/bar")
 
 ### bar Type
 

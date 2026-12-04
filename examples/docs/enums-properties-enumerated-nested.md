@@ -6,9 +6,9 @@ https://example.com/schemas/enums#/properties/nested
 
 This is an example schema with examples for properties of nested objects with enum values
 
-| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                          |
-| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :---------------------------------------------------------------------------------- |
-| Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [enums.schema.json*](../generated-schemas/enums.schema.json "open original schema") |
+| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                           |
+| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :----------------------------------------------------------------------------------- |
+| Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [enums.schema.json\*](../generated-schemas/enums.schema.json "open original schema") |
 
 ## nested Type
 
@@ -26,13 +26,13 @@ A simple string. Pick a value.
 
 `test`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Enumerated ](enums-properties-enumerated-nested-properties-test.md "https://example.com/schemas/enums#/properties/nested/properties/test")
+* defined in: [Enumerated ](enums-properties-enumerated-nested-properties-test.md "https://example.com/schemas/enums#/properties/nested/properties/test")
 
 ### test Type
 

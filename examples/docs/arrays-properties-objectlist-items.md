@@ -6,9 +6,9 @@ https://example.com/schemas/arrays#/properties/objectlist/items
 
 
 
-| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                            |
-| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :------------------------------------------------------------------------------------ |
-| Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [arrays.schema.json*](../generated-schemas/arrays.schema.json "open original schema") |
+| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                             |
+| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :------------------------------------------------------------------------------------- |
+| Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [arrays.schema.json\*](../generated-schemas/arrays.schema.json "open original schema") |
 
 ## items Type
 
@@ -27,13 +27,13 @@ The a property
 
 `a`
 
-*   is required
+* is required
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Arrays](arrays-properties-objectlist-items-properties-a.md "https://example.com/schemas/arrays#/properties/objectlist/items/properties/a")
+* defined in: [Arrays](arrays-properties-objectlist-items-properties-a.md "https://example.com/schemas/arrays#/properties/objectlist/items/properties/a")
 
 ### a Type
 
@@ -45,13 +45,13 @@ The b property
 
 `b`
 
-*   is optional
+* is optional
 
-*   Type: `integer`
+* Type: `integer`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Arrays](arrays-properties-objectlist-items-properties-b.md "https://example.com/schemas/arrays#/properties/objectlist/items/properties/b")
+* defined in: [Arrays](arrays-properties-objectlist-items-properties-b.md "https://example.com/schemas/arrays#/properties/objectlist/items/properties/b")
 
 ### b Type
 

@@ -26,13 +26,13 @@ A unique identifier given to every addressable thing.
 
 `@id`
 
-*   is optional
+* is optional
 
-*   Type: `string`
+* Type: `string`
 
-*   cannot be null
+* cannot be null
 
-*   defined in: [Identifiable](identifiable-properties-id.md "https://example.com/schemas/identifiable#/properties/@id")
+* defined in: [Identifiable](identifiable-properties-id.md "https://example.com/schemas/identifiable#/properties/@id")
 
 ### @id Type
 
