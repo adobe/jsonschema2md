@@ -69,6 +69,30 @@ not
   });
 });
 
+describe('Testing Markdown Builder: joined references', () => {
+  let results;
+
+  before(async () => {
+    const schemas = await traverseSchemas('joinref');
+    const builder = build({ header: false });
+    results = builder(schemas);
+  });
+
+  it('links to a referenced schema instead of inlining its composition', () => {
+    assertMarkdown(results['joinref-properties-ids-block'])
+      .contains('* [Core identifiers](joinref-properties-ids-block-allof-core-identifiers.md "check type definition")')
+      .doesNotContain('Has alias');
+    assertMarkdown(results['joinref-properties-ids-block-allof-core-identifiers'])
+      .contains('* [Has alias](joinref-definitions-core-identifiers-anyof-has-alias.md "check type definition")');
+  });
+
+  it('still inlines nested compositions that are not references', () => {
+    assertMarkdown(results['joinref-properties-ids-block'])
+      .contains('* any of')
+      .contains('* [Short accession](joinref-properties-ids-block-allof-1-anyof-short-accession.md "check type definition")');
+  });
+});
+
 describe('Testing Markdown Builder: nullable', () => {
   let results;
 
