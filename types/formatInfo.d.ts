@@ -1,10 +1,10 @@
 export default function formatmeta(schema: any): {
-    longcomment: import("mdast").Root;
-    shortcomment: any;
-    comment: string;
     longdescription: import("mdast").Root;
     shortdescription: any;
     description: any;
+    longcomment: import("mdast").Root;
+    shortcomment: any;
+    comment: string;
     abstract: boolean;
     extensible: boolean;
     status: any;

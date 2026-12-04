@@ -24,6 +24,65 @@ const __dirname = path.dirname(__filename);
 const example = fs.readJSONSync(path.resolve(__dirname, './fixtures/example/api.schema.json'));
 
 describe('Testing Public API', () => {
+  for (const keyword of ['oneOf', 'anyOf', 'allOf']) {
+    it(`keeps local reference links stable inside ${keyword}`, () => {
+      const result = jsonschema2md({
+        $id: '/',
+        $defs: {
+          sample: { type: 'object', properties: { value: { type: 'string' } } },
+        },
+        properties: {
+          choice: { [keyword]: [{ $ref: '#/$defs/sample' }, { type: 'object' }] },
+        },
+      }, { includeReadme: false });
+      const names = new Set(result.markdown.map(({ fileName }) => fileName));
+      let checked = 0;
+      function checkLinks(node) {
+        if (node.type === 'link' && node.url.endsWith('.md')) {
+          assert.ok(names.has(node.url.replace(/^\.\//, '')), `Missing page: ${node.url}`);
+          checked += 1;
+        }
+        (node.children || []).forEach(checkLinks);
+      }
+      result.markdown.forEach(({ markdownAst }) => checkLinks(markdownAst));
+
+      assert.ok(checked > 0);
+    });
+  }
+
+  [false, true].forEach((reverse) => {
+    it(`links to generated pages for referenced schema IDs (reverse=${reverse})`, () => {
+      const schemas = [{
+        fileName: 'bar.schema.json',
+        content: {
+          $id: 'https://example.org/bar',
+          type: 'object',
+          properties: { moo: { type: 'string' } },
+        },
+      }, {
+        fileName: 'foo.schema.json',
+        content: {
+          $id: 'https://example.org/foo',
+          type: 'object',
+          properties: { bar: { $ref: 'https://example.org/bar' } },
+        },
+      }];
+      const result = jsonschema2md(reverse ? schemas.reverse() : schemas, {
+        includeReadme: true,
+      });
+      const files = new Set(result.markdown.map(({ fileName }) => fileName));
+      const checkLinks = (node) => {
+        if (node.type === 'link' && node.url.endsWith('.md')) {
+          assert.ok(files.has(node.url.replace(/^\.\//, '')), `Missing page: ${node.url}`);
+        }
+        (node.children || []).forEach(checkLinks);
+      };
+      [...result.markdown, result.readme].forEach(({ markdownAst }) => checkLinks(markdownAst));
+      const foo = result.markdown.find(({ fileName }) => fileName === 'foo.md');
+      assert.match(foo.content, /\[Details\]\(bar\.md\)/);
+    });
+  });
+
   beforeEach(async () => {
     try {
       await fs.rm(path.resolve(__dirname, '..', 'tmp'), { recursive: true });
@@ -53,14 +112,41 @@ describe('Testing Public API', () => {
     assertMarkdown(result.readme.markdownAst)
       .contains('# README')
       .contains('The schemas linked above')
-      .fuzzy`
+      .fuzzy`# README
+
 ## Top-level Schemas
 
-*   [Abstract](./abstract.md "This is an abstract schema") – ${null}
-*   [Complex References](./complex.md "This is an example schema that uses types defined in other schemas") – ${null}
-*   [Simple](./simple.md "This is a very simple example of a JSON schema") – ${null}
+* [Abstract](./abstract.md "This is an abstract schema") – \`https://example.com/schemas/abstract\`
+
+* [Complex References](./complex.md "This is an example schema that uses types defined in other schemas") – \`https://example.com/schemas/complex\`
+
+* [Simple](./simple.md "This is a very simple example of a JSON schema") – \`https://example.com/schemas/simple\`
+
+## Other Schemas
+
+### Objects
+
+* [Untitled object in Abstract](./abstract-defs-first.md) – \`https://example.com/schemas/abstract#/$defs/first\`
+
+* [Untitled object in Abstract](./abstract-defs-second.md) – \`https://example.com/schemas/abstract#/$defs/second\`
+
+* [Untitled object in Complex References](./complex-properties-refobj.md) – \`https://example.com/schemas/complex#/properties/refobj\`
+
+* [Untitled object in Complex References](./complex-properties-refnestedobj.md) – \`https://example.com/schemas/complex#/properties/refnestedobj\`
+
+* [Untitled object in Complex References](./complex-properties-refnestedobj-properties-refobj.md) – \`https://example.com/schemas/complex#/properties/refnestedobj/properties/refobj\`
+
+* [definitionnamed](./complex-definitions-definitionnamed.md) – \`https://example.com/schemas/complex#/definitions/definitionnamed\`
+
+### Arrays
+
+
+
+## Version Note
+
+The schemas linked above follow the JSON Schema Spec version: \`http://json-schema.org/draft-06/schema#\`
 `;
-    assert.strictEqual(result.markdown.length, 31);
+    assert.strictEqual(result.markdown.length, 30);
   });
 
   it('Public API processes multiple schemas with content', async () => {
@@ -85,14 +171,14 @@ describe('Testing Public API', () => {
       .contains('# README')
       .contains('The schemas linked above');
     assert.strictEqual(result.schema.length, 3);
-    assert.strictEqual(result.markdown.length, 31);
+    assert.strictEqual(result.markdown.length, 30);
   });
 
   it('Public API processes from single schema', async () => {
     const result = jsonschema2md(example, {
       includeReadme: true,
-      out: 'tmp',
-      meta: {
+      outDir: 'tmp',
+      metadata: {
         key: 'value',
       },
     });
@@ -113,6 +199,49 @@ describe('Testing Public API', () => {
       .contains('## examples');
   });
 
+  it('Public API with singleFile generates one markdown per top-level schema', async () => {
+    const result = jsonschema2md(example, {
+      includeReadme: false,
+      singleFile: true,
+    });
+    assert.strictEqual(result.markdown.length, 1);
+    assertMarkdown(result.markdown[0].markdownAst)
+      .contains('## foo')
+      .contains('## bar')
+      .doesNotContain('defined in:')
+      .doesNotContain('Defined by');
+  });
+
+  it('Public API with singleFile filters child schemas from multi-schema input', async () => {
+    const schemasFiles = await loadSchemas('readme-1');
+    const result = jsonschema2md(schemasFiles, {
+      includeReadme: false,
+      singleFile: true,
+    });
+    // readme-1 has 3 top-level schemas (abstract, complex, simple)
+    // without singleFile it produces 31 markdown files for all nested properties
+    assert.strictEqual(result.markdown.length, 3);
+    result.markdown.forEach(({ markdownAst }) => {
+      assertMarkdown(markdownAst)
+        .doesNotContain('Defined by')
+        .doesNotContain('defined in:');
+    });
+  });
+
+  it('Public API with singleFile preserves property content', async () => {
+    const result = jsonschema2md(example, {
+      includeReadme: false,
+      singleFile: true,
+    });
+    // All property sections should still be present in the single file
+    assertMarkdown(result.markdown[0].markdownAst)
+      .contains('## foo')
+      .contains('## bar')
+      .contains('## baz')
+      .contains('## examples')
+      .contains('A simple string.');
+  });
+
   it('Public API with invalid schema', async () => {
     try {
       jsonschema2md('test', {
@@ -127,7 +256,7 @@ describe('Testing Public API', () => {
   it('Public API with unsupported output directory', async () => {
     if (process.platform === 'win32') {
       // give up
-      return true;
+      return;
     }
     const outDir = path.resolve(__dirname, '..', 'tmp');
     await fs.ensureDir(outDir);

@@ -10,63 +10,58 @@
   "type": "module",
   "scripts": {
     "semantic-release": "npm run emit-types && npx semantic-release",
-    "commit": "git-cz",
     "lint": "eslint .",
     "lint-fix": "eslint . --fix",
     "start": "node cli.js",
     "examples": "node cli.js  -d examples/schemas/ -o examples/docs/ -x examples/generated-schemas/",
     "test": " c8 --reporter=text --reporter=lcov --check-coverage --branches 80 --statements 95 --lines 95 mocha && node lib/locales/update.js",
     "test-ci": "c8 --reporter=text --reporter=lcov --check-coverage --branches 80 --statements 95 --lines 95 mocha --reporter xunit --reporter-options output=./junit/test-results.xml",
-    "emit-types": "npx -p typescript tsc",
+    "emit-types": "tsc",
     "prepare": "husky install"
   },
   "dependencies": {
-    "@adobe/helix-log": "6.0.0",
     "@types/json-schema": "^7.0.8",
-    "@types/mdast": "^3.0.4",
+    "@types/mdast": "^4.0.0",
+    "@types/unist": "^3.0.3",
     "es2015-i18n-tag": "1.6.1",
     "ferrum": "1.9.4",
-    "fs-extra": "11.1.0",
+    "fs-extra": "11.4.1",
     "github-slugger": "2.0.0",
-    "js-yaml": "4.1.0",
+    "js-yaml": "5.5.0",
     "json-schema": "^0.4.0",
     "mdast-builder": "1.1.1",
-    "mdast-util-to-string": "3.1.0",
-    "readdirp": "3.6.0",
-    "remark-gfm": "^3.0.0",
-    "remark-parse": "10.0.1",
-    "remark-stringify": "10.0.2",
-    "unified": "10.1.2",
-    "unist-util-inspect": "7.0.1",
-    "yargs": "17.6.2"
+    "mdast-util-to-string": "4.0.0",
+    "readdirp": "5.1.1",
+    "remark-gfm": "^4.0.0",
+    "remark-parse": "11.0.0",
+    "remark-stringify": "11.0.0",
+    "unified": "11.0.5",
+    "unist-util-inspect": "8.1.0",
+    "yargs": "18.2.0"
   },
   "devDependencies": {
-    "@adobe/eslint-config-helix": "1.3.2",
-    "@semantic-release/changelog": "6.0.2",
-    "@semantic-release/git": "10.0.1",
-    "@semantic-release/github": "8.0.7",
-    "@types/fs-extra": "9.0.13",
-    "@types/github-slugger": "1.3.0",
-    "@types/js-yaml": "4.0.5",
-    "@types/node": "18.11.18",
-    "@types/yargs": "17.0.18",
-    "c8": "7.12.0",
-    "commitizen": "4.2.6",
-    "cz-conventional-changelog": "3.3.0",
-    "eslint": "8.31.0",
-    "eslint-plugin-header": "3.1.1",
-    "eslint-plugin-import": "2.26.0",
-    "husky": "8.0.2",
+    "@adobe/eslint-config-helix": "3.0.35",
+    "@eslint/config-helpers": "0.7.0",
+    "@semantic-release/changelog": "7.0.0",
+    "@semantic-release/git": "11.0.1",
+    "@semantic-release/github": "12.0.11",
+    "@types/fs-extra": "11.0.4",
+    "@types/github-slugger": "2.0.0",
+    "@types/node": "26.6.6",
+    "@types/yargs": "17.0.35",
+    "c8": "12.0.0",
+    "eslint": "9.39.5",
+    "husky": "9.1.7",
     "i18n-tag-schema": "2.5.0",
     "json-logic-js": "axa-ch/cyclic-schemas-test",
-    "lint-staged": "13.1.0",
-    "mocha": "10.2.0",
-    "semantic-release": "19.0.5",
-    "typescript": "4.9.4",
-    "unist-util-select": "4.0.2"
+    "lint-staged": "17.6.1",
+    "mocha": "12.0.3",
+    "semantic-release": "25.0.9",
+    "typescript": "7.0.2",
+    "unist-util-select": "5.1.0"
   },
   "engines": {
-    "node": ">= 14.0.0"
+    "node": "^18.0.0 || >= 20.0.0"
   },
   "repository": {
     "type": "git",
@@ -81,9 +76,6 @@
     "*.js": "eslint"
   },
   "config": {
-    "commitizen": {
-      "path": "node_modules/cz-conventional-changelog"
-    },
     "ghooks": {
       "pre-commit": "npx lint-staged"
     }
