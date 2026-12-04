@@ -18,8 +18,6 @@ jobs:
       pull-requests: write
       statuses: write
     with:
-      # c8's bundled yargs fails to load on Node 26; match the Node version of main.yaml.
-      node-version: '24'
       # writes coverage/lcov.info, which the reviewers get.
       test: npm test
       review-prompt: >-
