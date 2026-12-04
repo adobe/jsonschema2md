@@ -12,7 +12,7 @@
 /* eslint-env mocha */
 /* eslint-disable no-unused-expressions */
 import assert from 'assert';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { unified } from 'unified';
 import gfm from 'remark-gfm';
 import stringify from 'remark-stringify';
