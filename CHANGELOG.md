@@ -1,3 +1,12 @@
+## [8.1.4](https://github.com/adobe/jsonschema2md/compare/v8.1.3...v8.1.4) (2026-12-04)
+
+
+### Bug Fixes
+
+* 🐛 correct handle yaml example-format for default values ([93a389c](https://github.com/adobe/jsonschema2md/commit/93a389cc16f98e5e7149c72c3788968159a74bfe)), closes [#246](https://github.com/adobe/jsonschema2md/issues/246)
+* **markdownBuilder:** render falsy YAML defaults, keep block-scalar newlines ([9dd17bf](https://github.com/adobe/jsonschema2md/commit/9dd17bf4f79c34ea937b67e1ad82a1da29f71053))
+* support schema content with pathy `fileName` ([7018c70](https://github.com/adobe/jsonschema2md/commit/7018c701479009889cdf0d954b9702b3f1ae0f14))
+
 ## [8.1.3](https://github.com/adobe/jsonschema2md/compare/v8.1.2...v8.1.3) (2026-12-04)
 
 
