@@ -239,6 +239,46 @@ describe('Testing Schema Proxy', () => {
     assert.deepEqual(schemas[0].properties.foo, { $ref: 'http://unknown-ref' });
   });
 
+  describe('references into another schema with local references', () => {
+    const load = () => {
+      const myloader = loader();
+      myloader('a.schema.json', {
+        $id: 'https://example.com/schemas/a',
+        definitions: {
+          list: { type: 'array', items: { $ref: '#/definitions/item' } },
+          alias: { $ref: '#/definitions/item' },
+          item: { title: 'A Item', type: 'string' },
+        },
+      });
+      return myloader('b.schema.json', {
+        $id: 'https://example.com/schemas/b',
+        properties: {
+          list: { $ref: 'https://example.com/schemas/a#/definitions/list' },
+          alias: { $ref: 'https://example.com/schemas/a#/definitions/alias' },
+        },
+        definitions: {
+          item: { title: 'B Item', type: 'integer' },
+        },
+      });
+    };
+
+    it('resolves local references in the referenced subschema against its own schema', () => {
+      const { items } = load().properties.list;
+
+      assert.equal(items.title, 'A Item');
+      assert.equal(items.type, 'string');
+    });
+
+    it('keeps resolving a referenced subschema that is itself a reference against its own schema', () => {
+      const proxied = load();
+
+      assert.equal(proxied.properties.alias.title, 'A Item');
+      // resolving again must not use the local reference copied from the referenced subschema
+      assert.equal(proxied.properties.alias.title, 'A Item');
+      assert.equal(proxied.properties.alias.$ref, 'https://example.com/schemas/a#/definitions/alias');
+    });
+  });
+
   it('Schema proxy warns about references to non-existent paths in known schemas', () => {
     const warnings = [];
     const { error } = console;

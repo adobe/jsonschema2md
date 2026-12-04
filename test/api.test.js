@@ -214,7 +214,7 @@ describe('Testing Public API', () => {
 
 The schemas linked above follow the JSON Schema Spec version: \`http://json-schema.org/draft-06/schema#\`
 `;
-    assert.strictEqual(result.markdown.length, 30);
+    assert.strictEqual(result.markdown.length, 27);
   });
 
   it('Public API processes multiple schemas with content', async () => {
@@ -238,7 +238,7 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
       .contains('# README')
       .contains('The schemas linked above');
     assert.strictEqual(result.schema.length, 3);
-    assert.strictEqual(result.markdown.length, 30);
+    assert.strictEqual(result.markdown.length, 27);
   });
 
   /**
@@ -258,7 +258,7 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
     });
     assert.strictEqual(result.readme, undefined);
     assert.strictEqual(result.schema.length, 3);
-    assert.strictEqual(result.markdown.length, 31);
+    assert.strictEqual(result.markdown.length, 28);
 
     assertMarkdown(result.markdown.find(({ fileName }) => fileName === 'simple.md').markdownAst)
       .contains('[simple.schema.json](/my-custom-path-to-schema/simple.schema.json "open original schema")');

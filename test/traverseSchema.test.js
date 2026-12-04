@@ -34,6 +34,42 @@ describe('Testing Schema Traversal', () => {
     assert.equal(schemas[7][filename], 'traverse.schema.json');
   });
 
+  it('Schema Traversal skips keyword containers and instance data (#223)', () => {
+    const schema = {
+      $id: 'https://example.com/schemas/containers',
+      title: 'Containers',
+      definitions: { thing: { properties: { name: { type: 'string' } } } },
+      $defs: { other: { type: 'string' } },
+      properties: {
+        a: { type: 'string' },
+        properties: { type: 'string' },
+        default: { type: 'object' },
+      },
+      patternProperties: { '^x-': { type: 'string' } },
+      dependentSchemas: { a: { required: ['b'] } },
+      dependencies: { a: ['b'] },
+      dependentRequired: { a: ['b'] },
+      default: { a: 'hello' },
+      const: { a: 'hello' },
+      enum: [{ a: 'hello' }],
+      examples: [{ a: 'world' }],
+    };
+    const proxied = loader()('containers.schema.json', schema);
+    const pointers = traverse([proxied]).map((sch) => sch[s.pointer]);
+
+    assert.deepStrictEqual(pointers, [
+      '',
+      '/definitions/thing',
+      '/definitions/thing/properties/name',
+      '/$defs/other',
+      '/properties/a',
+      '/properties/properties',
+      '/properties/default',
+      '/patternProperties/^x-',
+      '/dependentSchemas/a',
+    ]);
+  });
+
   it('Cyclic Schema Traversal generates a list', async () => {
     const one = await fs.readJson(path.resolve(__dirname, 'fixtures', 'cyclic', 'one.schema.json'));
     const two = await fs.readJson(path.resolve(__dirname, 'fixtures', 'cyclic', 'two.schema.json'));

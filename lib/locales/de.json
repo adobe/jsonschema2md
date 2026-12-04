@@ -177,6 +177,10 @@
     "the string must be a URI template, according to ": "die Zeichenkette muss eine URI-Vorlage sein, entsprechend ",
     "the string must be a regular expression, according to ": "die Zeichenkette muss ein regulärer Ausdruck sein, entsprechend ",
     "the string must be a relative JSON Pointer, according to ": "die Zeichenkette muss ein relativer JSON-Pointer sein, entsprechend ",
-    "Unknown Type": "Unbekannter Typ"
+    "Unknown Type": "Unbekannter Typ",
+    "conditional": "bedingt",
+    "if: ": "wenn: ",
+    "then: ": "dann: ",
+    "else: ": "sonst: "
   }
 }
