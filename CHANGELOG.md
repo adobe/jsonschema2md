@@ -1,3 +1,16 @@
+# [8.3.0](https://github.com/adobe/jsonschema2md/compare/v8.2.1...v8.3.0) (2026-12-04)
+
+
+### Bug Fixes
+
+* **schemaProxy:** resolve $refs in referenced subschemas against their own schema ([73daad0](https://github.com/adobe/jsonschema2md/commit/73daad08a7dc6d6ab21c66c1289ed8e358fe0b61)), closes [#179](https://github.com/adobe/jsonschema2md/issues/179)
+* **traverse:** do not emit pages for keyword containers and instance data ([819b452](https://github.com/adobe/jsonschema2md/commit/819b4523f487d69eaf8d474676c0057cb004d2b2)), closes [#223](https://github.com/adobe/jsonschema2md/issues/223)
+
+
+### Features
+
+* **markdown:** link if/then/else subschemas from the parent page ([65df61e](https://github.com/adobe/jsonschema2md/commit/65df61e49dba8b7fde3b53384de59c2e677bf605)), closes [#222](https://github.com/adobe/jsonschema2md/issues/222)
+
 ## [8.2.1](https://github.com/adobe/jsonschema2md/compare/v8.2.0...v8.2.1) (2026-12-04)
 
 
