@@ -291,4 +291,40 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
     const files = await fs.readdir(outDir);
     assert.strictEqual(files.length, 0);
   });
+
+  it('generates markdown quickly for many $refs to an array schema of $refs (#251)', function test() {
+    // used to hang in "generating markdown"
+    this.timeout(2000);
+    const names = ['extends', 'extends2', 'extends3', 'extends4', 'extends5'];
+    const result = jsonschema2md([{
+      fileName: 'A.json',
+      content: {
+        $id: 'https://foo.bar/A',
+        $schema: 'http://json-schema.org/draft-07/schema#',
+        type: 'object',
+        properties: Object.fromEntries(names.map((name) => [name, {
+          type: 'array',
+          items: { $ref: 'https://foo.bar/B' },
+        }])),
+      },
+    }, {
+      fileName: 'B.json',
+      content: {
+        $id: 'https://foo.bar/B',
+        $schema: 'http://json-schema.org/draft-07/schema#',
+        type: 'array',
+        items: { $ref: 'https://foo.bar/C' },
+      },
+    }, {
+      fileName: 'C.json',
+      content: {
+        $id: 'https://foo.bar/C',
+        $schema: 'http://json-schema.org/draft-07/schema#',
+        type: 'string',
+      },
+    }], { includeReadme: false });
+
+    const a = result.markdown.find(({ fileName }) => fileName === 'a.md');
+    assert.strictEqual(a.content.match(/Type: `string\[\]\[\]`/g).length, names.length);
+  });
 });

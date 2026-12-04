@@ -134,6 +134,32 @@ describe('Testing Schema Proxy', () => {
     assert.equal(proxied3[slug], 'anotherreference');
   });
 
+  it('Schema proxy resolves $refs against the referenced schema, not an earlier $ref site', () => {
+    const myloader = loader();
+    myloader('b.schema.json', { $id: 'https://example.com/b', type: 'array', items: { $ref: 'https://example.com/c' } });
+    myloader('c.schema.json', { $id: 'https://example.com/c', type: 'string' });
+    const proxied = myloader('a.schema.json', {
+      $id: 'https://example.com/a',
+      properties: { x: { type: 'array', items: { $ref: 'https://example.com/b' } } },
+    });
+
+    const nested = proxied.properties.x.items.items;
+    assert.equal(nested.type, 'string');
+    // each access used to wrap the schema in yet another proxy
+    assert.strictEqual(proxied.properties.x.items.items, nested);
+  });
+
+  it('Schema proxy resolves $refs to embedded schemas with their own $id', () => {
+    const proxied = loader()('embedded.schema.json', {
+      $id: 'https://example.com/embedded',
+      definitions: { inner: { $id: 'https://example.com/inner', type: 'string' } },
+      properties: { x: { $ref: 'https://example.com/inner' } },
+    });
+
+    assert.equal(proxied.definitions.inner.type, 'string');
+    assert.equal(proxied.properties.x.type, 'string');
+  });
+
   it('Schema proxy loads actual schemas with meta information', () => {
     const myloader = loader();
 
