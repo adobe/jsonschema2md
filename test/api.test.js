@@ -83,6 +83,35 @@ describe('Testing Public API', () => {
     });
   });
 
+  it('renders local references in schemas without $id like schemas with $id', () => {
+    const createSchema = (extra = {}) => ({
+      ...extra,
+      definitions: {
+        ItemLink: { type: 'object', properties: { class: { type: 'string' } } },
+      },
+      properties: {
+        items: { type: 'array', items: { anyOf: [{ $ref: '#/definitions/ItemLink' }] } },
+      },
+    });
+    const links = ({ markdown }) => markdown.flatMap(({ fileName, markdownAst }) => {
+      const found = [];
+      const collect = (node) => {
+        if (node.type === 'link' && node.url.endsWith('.md')) {
+          found.push(`${fileName} -> ${node.url}`);
+        }
+        (node.children || []).forEach(collect);
+      };
+      collect(markdownAst);
+      return found;
+    }).sort();
+
+    const withoutId = jsonschema2md(createSchema(), { includeReadme: false });
+    const withId = jsonschema2md(createSchema({ $id: 'https://example.com/item' }), { includeReadme: false });
+
+    assert.deepStrictEqual(links(withoutId), links(withId));
+    assert.ok(links(withoutId).includes('definition-properties-items-items.md -> definition-definitions-itemlink.md'));
+  });
+
   beforeEach(async () => {
     try {
       await fs.rm(path.resolve(__dirname, '..', 'tmp'), { recursive: true });
