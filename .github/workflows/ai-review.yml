@@ -9,6 +9,8 @@ concurrency:
 
 jobs:
   ai-review:
+    # Dependabot's runs only get Dependabot secrets, so the Bedrock token is missing there.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     uses: adobe/helix-shared-workflows/.github/workflows/ai-review.yml@5761ca262daf0b661b7796831b7ab8b2fd8fd350 # v1.3.2
     secrets:
       AWS_BEARER_TOKEN_BEDROCK: ${{ secrets.AWS_BEARER_TOKEN_BEDROCK }}
