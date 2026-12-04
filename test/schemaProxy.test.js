@@ -203,4 +203,18 @@ describe('Testing Schema Proxy', () => {
     assert.equal(proxied.properties.$id.type, 'string');
     assert.equal(proxied.properties[id], 'https://example.com/schemas/id');
   });
+
+  it('Schema proxy handles a $ref to a boolean schema', () => {
+    const proxied = loader()('boolean.schema.json', {
+      $id: 'https://example.com/schemas/boolean',
+      properties: {
+        anything: { $ref: '#/definitions/anything' },
+      },
+      definitions: {
+        anything: true,
+      },
+    });
+
+    assert.deepEqual(proxied.properties.anything, { $ref: '#/definitions/anything' });
+  });
 });
