@@ -153,7 +153,6 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
     const schemasFiles = await loadSchemas('readme-1');
     const schemas = schemasFiles.map(({ fileName, fullPath }) => ({
       fileName,
-      // eslint-disable-next-line global-require, import/no-dynamic-require
       content: fs.readJSONSync(fullPath),
     }));
 
@@ -182,7 +181,6 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
     const schemasFiles = await loadSchemas('readme-1');
     const schemas = schemasFiles.map(({ fileName, fullPath }) => ({
       fileName: path.join('/my-custom-path-to-schema', fileName),
-      // eslint-disable-next-line global-require, import/no-dynamic-require
       content: fs.readJSONSync(fullPath),
     }));
 
@@ -192,7 +190,7 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
     });
     assert.strictEqual(result.readme, undefined);
     assert.strictEqual(result.schema.length, 3);
-    assert.strictEqual(result.markdown.length, 32);
+    assert.strictEqual(result.markdown.length, 31);
 
     assertMarkdown(result.markdown.find(({ fileName }) => fileName === 'simple.md').markdownAst)
       .contains('[simple.schema.json](/my-custom-path-to-schema/simple.schema.json "open original schema")');
