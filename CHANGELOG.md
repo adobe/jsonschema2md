@@ -1,3 +1,10 @@
+## [8.3.2](https://github.com/adobe/jsonschema2md/compare/v8.3.1...v8.3.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* **markdown:** do not crash when skipping arrayfact ([c65617c](https://github.com/adobe/jsonschema2md/commit/c65617c89180bb1f973b3b11ae93404943c6f0db)), closes [#375](https://github.com/adobe/jsonschema2md/issues/375)
+
 ## [8.3.1](https://github.com/adobe/jsonschema2md/compare/v8.3.0...v8.3.1) (2026-12-04)
 
 
