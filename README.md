@@ -62,7 +62,7 @@ $ jsonschema2md -d examples/schemas -o examples/docs -v 06 -h false
 
 ## Examples as YAML
 
-If you are using JSON Schema to validate YAML documents, for instance configuration files, you might wish for examples to be formatted as YAML, not JSON. Using the command line option `-f yaml` or `--example-format yaml` achieves this goal.
+If you are using JSON Schema to validate YAML documents, for instance configuration files, you might wish for examples and default values to be formatted as YAML, not JSON. Using the command line option `-f yaml` or `--example-format yaml` achieves this goal.
 
 ## Using JSON Schema Markdown Tools from `npm`
 
