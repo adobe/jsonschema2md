@@ -69,6 +69,39 @@ not
   });
 });
 
+describe('Testing Markdown Builder: conditional', () => {
+  let results;
+
+  before(async () => {
+    const schemas = await traverseSchemas('conditional');
+    const builder = build({ header: false });
+    results = builder(schemas);
+  });
+
+  it('Conditional Schema links to if, then, and else', () => {
+    assertMarkdown(results.conditional)
+      .fuzzy`conditional
+
+* if: [Untitled schema](conditional-if.md "check type definition")
+
+* then: [Untitled schema](conditional-then.md "check type definition")
+
+* else: [Untitled schema](conditional-else.md "check type definition")`;
+  });
+
+  it('Conditional Schema renders boolean branches and omits missing ones', () => {
+    assertMarkdown(results.partial)
+      .contains('* if: [Untitled undefined type in Partial](partial-if.md "check type definition")')
+      .contains('* then: `false`')
+      .doesNotContain('else: ');
+  });
+
+  it('Schema with if but neither then nor else has no conditional', () => {
+    assertMarkdown(results['partial-properties-if-only'])
+      .doesNotContain('conditional');
+  });
+});
+
 describe('Testing Markdown Builder: nullable', () => {
   let results;
 

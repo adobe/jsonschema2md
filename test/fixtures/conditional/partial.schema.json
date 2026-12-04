@@ -1,0 +1,12 @@
+{
+  "title": "Partial",
+  "type": "object",
+  "properties": {
+    "if-only": {
+      "type": "object",
+      "if": { "required": ["a"] }
+    }
+  },
+  "if": { "required": ["b"] },
+  "then": false
+}

@@ -1,6 +1,6 @@
 # JSON Schema Spec Coverage Report
 
-This report lists the keywords of the JSON Schema spec that are covered in the tests. The overall coverage is 84%
+This report lists the keywords of the JSON Schema spec that are covered in the tests. The overall coverage is 88%
 
 ## The JSON Schema Core Vocabulary
 
@@ -20,7 +20,7 @@ Coverage for [The JSON Schema Core Vocabulary](https://json-schema.org/draft/201
 
 ## A Vocabulary for Applying Subschemas
 
-Coverage for [A Vocabulary for Applying Subschemas](https://json-schema.org/draft/2019-09/json-schema-core.html#rfc.section.9) is 58%.
+Coverage for [A Vocabulary for Applying Subschemas](https://json-schema.org/draft/2019-09/json-schema-core.html#rfc.section.9) is 76%.
 
 | Keyword                 | Supported |
 | :---------------------- | :-------- |
@@ -30,15 +30,15 @@ Coverage for [A Vocabulary for Applying Subschemas](https://json-schema.org/draf
 | `anyOf`                 | Yes       |
 | `contains`              | Yes       |
 | `dependentSchemas`      | No        |
-| `else`                  | No        |
-| `if`                    | No        |
+| `else`                  | Yes       |
+| `if`                    | Yes       |
 | `items`                 | Yes       |
 | `not`                   | Yes       |
 | `oneOf`                 | Yes       |
 | `patternProperties`     | Yes       |
 | `properties`            | Yes       |
 | `propertyNames`         | No        |
-| `then`                  | No        |
+| `then`                  | Yes       |
 | `unevaluatedItems`      | No        |
 | `unevaluatedProperties` | No        |
 
