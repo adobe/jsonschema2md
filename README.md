@@ -99,6 +99,14 @@ By default, every property and sub-schema gets its own Markdown page. With `--si
 $ jsonschema2md -d examples/schemas -o examples/docs -S
 ```
 
+## README location
+By default, the README that lists all generated pages is written to `README.md` in the output directory. With `--readme` you can give it another name or location, relative to the current directory like `-o`. The links in the README are relative to its location. With `--no-readme` (or `-n`) no README is written, even if `--readme` is given. In the API, use the `readmePath` option.
+
+```bash
+# write the pages to docs/schemas and the README to docs/index.md, which links to schemas/*.md
+$ jsonschema2md -d schemas -o docs/schemas --readme docs/index.md
+```
+
 ## Examples as YAML
 
 If you are using JSON Schema to validate YAML documents, for instance configuration files, you might wish for examples and default values to be formatted as YAML, not JSON. Using the command line option `-f yaml` or `--example-format yaml` achieves this goal.

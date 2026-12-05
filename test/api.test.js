@@ -289,6 +289,32 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
       .contains('## examples');
   });
 
+  it('Public API writes the README to readmePath, relative to the current directory', async () => {
+    const schemasFiles = await loadSchemas('readme-1');
+    const result = jsonschema2md(schemasFiles, {
+      includeReadme: true,
+      outDir: 'tmp/docs/schemas',
+      readmePath: 'tmp/docs/index.md',
+    });
+    assert.strictEqual(result.readme.fileName, 'index.md');
+    assert.strictEqual(result.readme.fullPath, path.resolve('tmp', 'docs', 'index.md'));
+    assert.strictEqual(await fs.readFile(result.readme.fullPath, 'utf-8'), result.readme.content);
+    assert.ok(!fs.existsSync(path.resolve('tmp', 'docs', 'schemas', 'README.md')));
+    assertMarkdown(result.readme.markdownAst)
+      .contains('[Abstract](schemas/abstract.md "This is an abstract schema")');
+  });
+
+  it('Public API names the README after readmePath without writing it if outDir is missing', async () => {
+    const result = jsonschema2md(example, {
+      includeReadme: true,
+      readmePath: 'tmp/docs/index.md',
+    });
+    assert.strictEqual(result.readme.fileName, 'index.md');
+    assert.strictEqual(result.readme.fullPath, undefined);
+    assert.ok(!fs.existsSync(path.resolve('tmp', 'docs', 'index.md')));
+    assert.match(result.readme.content, /\]\(\.\/definition\.md/);
+  });
+
   it('Public API with singleFile generates one markdown per top-level schema', async () => {
     const result = jsonschema2md(example, {
       includeReadme: false,

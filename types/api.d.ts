@@ -49,9 +49,7 @@ export type MarkdownContent = {
     markdownAst?: MarkdownAst;
     content?: string;
 };
-export type ReadmeContent = MarkdownContent & {
-    fileName: "README.md";
-};
+export type ReadmeContent = MarkdownContent;
 
 /**
  * GeneratedOutput

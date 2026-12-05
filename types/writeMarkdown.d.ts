@@ -39,14 +39,17 @@ export declare function writemarkdown({ out, error, meta, }: {
  * Write the Readme Markdown to filesystem or an object
  * @param {Object} options
  * @param {string} [options.out] - (optional) Directory where the files will be saved
+ * @param {string} [options.readmePath] - (optional) Path of the README file, relative to `out`
+ * (default: README.md)
  * @param {Function} [options.error] - (optional) Error logger
  * @param {Function} [options.info] - (optional) Info logger
  * @param {Function} [options.debug] - (optional) Debug logger
  * @param {{ [key: string]: string }} [options.meta] - (optional) Metadata to be added to Markdown
  * @returns {(markdownAst: MarkdownAst) => ReadmeContent}
  */
-export declare function writereadme({ out, error, info, meta, }: {
+export declare function writereadme({ out, readmePath, error, info, meta, }: {
     out?: string;
+    readmePath?: string;
     error?: Function;
     info?: Function;
     debug?: Function;
