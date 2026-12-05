@@ -72,6 +72,13 @@ describe('Integration Test', () => {
     assert.notStrictEqual(readme.size, 0);
   }));
 
+  it('CLI passes README skip values to the README', async () => {
+    await main('jsonschema2md -d test/fixtures/readme-1 -o tmp -x - -s readmeheading -s readmeother -s readmeversion'.split(' '));
+    const readme = await fs.readFile(path.resolve(__dirname, '..', 'tmp', 'README.md'), 'utf-8');
+    assert.ok(readme.startsWith('## Top-level Schemas\n'));
+    assert.ok(!/^#+ (README|Other Schemas|Objects|Arrays|Version Note)$/m.test(readme));
+  });
+
   ['json-logic-js/schemas'].forEach((dir) => it(`CLI processes ${dir} directory`, async () => {
     const res = await main((`jsonschema2md -d node_modules/${dir} -o tmp -x tmp -e json`).split(' '));
     console.log('done!', res);

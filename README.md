@@ -87,9 +87,18 @@ With the `--skip` (or `-s`) parameter you can leave out parts of the generated M
 - `proptable`: the table of properties of each object
 - `arrayfact`: the list of item schemas of tuple arrays, which are then described as `array`
 
+In the README:
+
+- `readmeheading`: the `# README` title
+- `readmeother`: the "Other Schemas" section with its "Objects" and "Arrays" lists
+- `readmeversion`: the "Version Note" section
+
 ```bash
 # mention the type of each property only once
 $ jsonschema2md -d examples/schemas -o examples/docs -s typesection
+
+# list only the top-level schemas in the README, under "## Top-level Schemas"
+$ jsonschema2md -d examples/schemas -o examples/docs -s readmeheading -s readmeother -s readmeversion
 ```
 
 ## Single file per schema
