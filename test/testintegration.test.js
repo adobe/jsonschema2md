@@ -94,7 +94,7 @@ describe('Integration Test', () => {
       [['drafts/**'], ['README.md', 'keep.md', 'main.md', 'scratch.md']],
       [['**/scratch.schema.json'], ['README.md', 'deep.md', 'draft.md', 'keep.md', 'main.md']],
       [['*.schema.json'], ['README.md', 'deep.md', 'draft.md', 'keep.md', 'scratch.md']],
-      [['drafts/**', 'sub/scratch.schema.json'], ['README.md', 'keep.md', 'main.md']],
+      [['./drafts/**', 'sub/scratch.schema.json'], ['README.md', 'keep.md', 'main.md']],
     ].forEach(([patterns, expected]) => it(`skips the files matching ${JSON.stringify(patterns)}`, async () => {
       assert.deepStrictEqual(Object.keys(await run(patterns)), expected);
     }));

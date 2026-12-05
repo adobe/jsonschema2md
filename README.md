@@ -111,7 +111,7 @@ By default, every file in the `-d` directory and its subfolders that ends in the
 $ jsonschema2md -d schemas -o docs --exclude 'drafts/**' --exclude '**/*.scratch.schema.json'
 ```
 
-Quote the patterns so that your shell does not expand them. Patterns are matched with Node.js' [`path.matchesGlob()`](https://nodejs.org/api/path.html#pathmatchesglobpath-pattern), where `*` and `**` do not match names starting with a dot. Excluded files are not loaded at all, so a `$ref` to an excluded schema cannot be resolved and causes a "cannot resolve" warning.
+Quote the patterns so that your shell does not expand them. A leading `./` is ignored. Patterns are matched with Node.js' [`path.matchesGlob()`](https://nodejs.org/api/path.html#pathmatchesglobpath-pattern), where `*` and `**` do not match names starting with a dot. Excluded files are not loaded at all, so a `$ref` to an excluded schema cannot be resolved and causes a "cannot resolve" warning.
 
 ## Examples as YAML
 
