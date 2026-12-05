@@ -1,3 +1,10 @@
+# [8.9.0](https://github.com/adobe/jsonschema2md/compare/v8.8.0...v8.9.0) (2026-12-05)
+
+
+### Features
+
+* **readme:** add --readme option to choose the README location ([d728e58](https://github.com/adobe/jsonschema2md/commit/d728e586eff27d08dbaff57e932f925a4a29979a)), closes [#592](https://github.com/adobe/jsonschema2md/issues/592)
+
 # [8.8.0](https://github.com/adobe/jsonschema2md/compare/v8.7.0...v8.8.0) (2026-12-05)
 
 
