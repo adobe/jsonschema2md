@@ -13,7 +13,7 @@ These tools have been introduced by Adobe to document Adobe's Experience Data Mo
 ## Requirements
 
 - `npm` version 3.10.8 or up
-- `node` v18 or v20 or up
+- `node` v22.17 or up (the oldest Node.js release line that is still supported)
 
 ## Example Output
 
@@ -87,9 +87,18 @@ With the `--skip` (or `-s`) parameter you can leave out parts of the generated M
 - `proptable`: the table of properties of each object
 - `arrayfact`: the list of item schemas of tuple arrays, which are then described as `array`
 
+In the README:
+
+- `readmeheading`: the `# README` title
+- `readmeother`: the "Other Schemas" section with its "Objects" and "Arrays" lists
+- `readmeversion`: the "Version Note" section
+
 ```bash
 # mention the type of each property only once
 $ jsonschema2md -d examples/schemas -o examples/docs -s typesection
+
+# list only the top-level schemas in the README, under "## Top-level Schemas"
+$ jsonschema2md -d examples/schemas -o examples/docs -s readmeheading -s readmeother -s readmeversion
 ```
 
 ## Single file per schema
@@ -109,6 +118,28 @@ $ jsonschema2md -d schemas/order.schema.json -o docs/order.md
 ```
 
 In the API, use the `outFile` option, which takes precedence over `outDir`.
+
+## Exclude files
+By default, every file in the `-d` directory and its subfolders that ends in the schema extension is documented. With `--exclude` you can skip files, for example drafts or scratch files. Its value is a glob pattern that is matched against the path of each file relative to the `-d` directory, with forward slashes on all platforms. Repeat it for each pattern:
+
+- `drafts/**`: all files in the `drafts` folder and its subfolders
+- `*.draft.schema.json`: matching files directly in the `-d` directory only, as `*` does not match `/`
+- `**/scratch.schema.json`: `scratch.schema.json` in any folder
+
+```bash
+# leave out drafts and scratch files
+$ jsonschema2md -d schemas -o docs --exclude 'drafts/**' --exclude '**/*.scratch.schema.json'
+```
+
+Quote the patterns so that your shell does not expand them. A leading `./` is ignored. Patterns are matched with Node.js' [`path.matchesGlob()`](https://nodejs.org/api/path.html#pathmatchesglobpath-pattern), where `*` and `**` do not match names starting with a dot. Excluded files are not loaded at all, so a `$ref` to an excluded schema cannot be resolved and causes a "cannot resolve" warning.
+
+## YAML schemas
+Schema files whose name ends in `.yaml` or `.yml` are read as YAML, all others as JSON. Repeat `--schema-extension` (or `-e`) to process files with several extensions. Examples in `<name>.example.1.yaml` (or `.yml`) files next to a schema are read as YAML, too. With `--schema-out` (or `-x`), schemas read from YAML are written back as YAML.
+
+```bash
+# document the YAML and JSON schemas in the schemas folder
+$ jsonschema2md -d schemas -e schema.yaml -e schema.json -o docs
+```
 
 ## Examples as YAML
 
