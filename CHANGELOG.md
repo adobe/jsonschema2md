@@ -1,3 +1,10 @@
+# [8.4.0](https://github.com/adobe/jsonschema2md/compare/v8.3.2...v8.4.0) (2026-12-05)
+
+
+### Features
+
+* **markdown:** use property name as title when title is missing ([f8f6c0f](https://github.com/adobe/jsonschema2md/commit/f8f6c0f201fa5666f1d3ef7eff5d6645f9e51bfd)), closes [#371](https://github.com/adobe/jsonschema2md/issues/371)
+
 ## [8.3.2](https://github.com/adobe/jsonschema2md/compare/v8.3.1...v8.3.2) (2026-12-04)
 
 
