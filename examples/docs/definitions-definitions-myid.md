@@ -1,20 +1,20 @@
 # myid Schema
 
 ```txt
-https://example.com/schemas/extending#/allOf/1
+https://example.com/schemas/definitions#/definitions/myid
 ```
 
 
 
-| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                                   |
-| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :------------------------------------------------------------------------------------------- |
-| Can be instantiated | No         | Unknown status | Yes          | Forbidden         | Allowed               | none                | [extending.schema.json\*](../generated-schemas/extending.schema.json "open original schema") |
+| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                                       |
+| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :----------------------------------------------------------------------------------------------- |
+| Can be instantiated | No         | Unknown status | Yes          | Forbidden         | Allowed               | none                | [definitions.schema.json\*](../generated-schemas/definitions.schema.json "open original schema") |
 
-## 1 Type
+## myid Type
 
 unknown
 
-# 1 Properties
+# myid Properties
 
 | Property           | Type     | Required | Nullable       | Defined by                                                                                                                                      |
 | :----------------- | :------- | :------- | :------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -1,7 +1,7 @@
 # third Schema
 
 ```txt
-https://example.com/schemas/extending#/allOf/2
+https://example.com/schemas/extending#/definitions/third
 ```
 
 
@@ -10,11 +10,11 @@ https://example.com/schemas/extending#/allOf/2
 | :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :------------------------------------------------------------------------------------------- |
 | Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [extending.schema.json\*](../generated-schemas/extending.schema.json "open original schema") |
 
-## 2 Type
+## third Type
 
 `object` ([Details](extending-definitions-third.md))
 
-# 2 Properties
+# third Properties
 
 | Property    | Type     | Required | Nullable       | Defined by                                                                                                                             |
 | :---------- | :------- | :------- | :------------- | :------------------------------------------------------------------------------------------------------------------------------------- |

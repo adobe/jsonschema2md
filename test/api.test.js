@@ -258,7 +258,7 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
     });
     assert.strictEqual(result.readme, undefined);
     assert.strictEqual(result.schema.length, 3);
-    assert.strictEqual(result.markdown.length, 28);
+    assert.strictEqual(result.markdown.length, 27);
 
     assertMarkdown(result.markdown.find(({ fileName }) => fileName === 'simple.md').markdownAst)
       .contains('[simple.schema.json](/my-custom-path-to-schema/simple.schema.json "open original schema")');
@@ -411,5 +411,23 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
     })), { includeReadme: false });
 
     assert.strictEqual(result.markdown.filter(({ fileName }) => /^level\d+\.md$/.test(fileName)).length, depth);
+  });
+
+  it('generates the same pages with and without README for local $refs', () => {
+    const schema = () => ({
+      $id: 'https://example.com/extending',
+      definitions: {
+        third: { type: 'object', properties: { c: { type: 'string' } } },
+      },
+      allOf: [{ $ref: '#/definitions/third' }],
+    });
+    const pages = (includeReadme) => jsonschema2md(schema(), { includeReadme }).markdown
+      .filter(({ fileName }) => fileName !== 'README.md')
+      .map(({ fileName, content }) => [fileName, content]);
+
+    const withReadme = pages(true);
+    assert.deepStrictEqual(withReadme, pages(false));
+    const [, third] = withReadme.find(([fileName]) => fileName === 'definition-definitions-third.md');
+    assert.ok(third.includes('https://example.com/extending#/definitions/third'));
   });
 });

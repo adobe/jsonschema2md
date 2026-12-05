@@ -1,20 +1,20 @@
 # first Schema
 
 ```txt
-https://example.com/schemas/complex#/properties/refabstract
+https://example.com/schemas/abstract#/definitions/first
 ```
 
 
 
-| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                               |
-| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :--------------------------------------------------------------------------------------- |
-| Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [complex.schema.json\*](../generated-schemas/complex.schema.json "open original schema") |
+| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                                 |
+| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :----------------------------------------------------------------------------------------- |
+| Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [abstract.schema.json\*](../generated-schemas/abstract.schema.json "open original schema") |
 
-## refabstract Type
+## first Type
 
 `object` ([Details](abstract-definitions-first.md))
 
-# refabstract Properties
+# first Properties
 
 | Property          | Type      | Required | Nullable       | Defined by                                                                                                                              |
 | :---------------- | :-------- | :------- | :------------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
