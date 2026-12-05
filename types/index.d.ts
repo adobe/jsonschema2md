@@ -46,7 +46,8 @@ export type GeneratedOutput = import("../types/api.js").GeneratedOutput;
  * @param {boolean} [options.header=true] - (optional) Whether or not to include the header
  * in markdown.
  * @param {string[]} [options.skipProperties=[]] - (optional) Name of a default property to
- * skip in markdown.
+ * skip in markdown. `readmeheading`, `readmeother` and `readmeversion` leave out the title,
+ * the "Other Schemas" section and the version note of the README.
  * @param {boolean} [options.singleFile=false] - (optional) Generate a single Markdown file
  * per schema, inlining all property documentation instead of creating separate files.
  * @returns {GeneratedOutput} List of raw markdown that were generated from input schema.

@@ -111,6 +111,18 @@ describe('Testing Public API', () => {
       assert.ok(!result.readme.content.includes('simple#/properties/refnamed'));
     });
 
+    it('do not change the pages when parts of the README are skipped', async () => {
+      const files = await readdirpPromise(path.resolve(examplesDir, 'schemas'), {
+        fileFilter: (f) => f.path.endsWith('.schema.json'),
+      });
+      const pages = (skipProperties) => jsonschema2md(
+        files.map(({ basename, fullPath }) => ({ fileName: basename, fullPath })),
+        { includeReadme: true, skipProperties },
+      ).markdown.map(({ fileName, content }) => [fileName, content]);
+
+      assert.deepStrictEqual(pages(['readmeheading', 'readmeother', 'readmeversion']), pages([]));
+    });
+
     it('only link to existing pages in the checked-in docs', async () => {
       const docsDir = path.resolve(examplesDir, 'docs');
       const readme = await fs.readFile(path.resolve(docsDir, 'README.md'), 'utf-8');
