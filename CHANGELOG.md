@@ -1,3 +1,11 @@
+# [8.6.0](https://github.com/adobe/jsonschema2md/compare/v8.5.0...v8.6.0) (2026-12-05)
+
+
+### Features
+
+* **cli:** add --exclude option to skip schema files ([f5bdd93](https://github.com/adobe/jsonschema2md/commit/f5bdd931373937f2732a52f52b78b7d630950fcf)), closes [#310](https://github.com/adobe/jsonschema2md/issues/310)
+* **cli:** ignore a leading ./ in --exclude patterns ([284c5ab](https://github.com/adobe/jsonschema2md/commit/284c5aba68ea31068fabc593c6eae238885f885c)), closes [#310](https://github.com/adobe/jsonschema2md/issues/310)
+
 # [8.5.0](https://github.com/adobe/jsonschema2md/compare/v8.4.0...v8.5.0) (2026-12-05)
 
 
