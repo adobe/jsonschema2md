@@ -1,3 +1,31 @@
+# [8.7.0](https://github.com/adobe/jsonschema2md/compare/v8.6.0...v8.7.0) (2026-12-05)
+
+
+### Features
+
+* **cli:** document a single schema file in a single Markdown file ([fd3f740](https://github.com/adobe/jsonschema2md/commit/fd3f74065cd66bda3684be584537990871ea8166)), closes [#276](https://github.com/adobe/jsonschema2md/issues/276)
+
+# [8.6.0](https://github.com/adobe/jsonschema2md/compare/v8.5.0...v8.6.0) (2026-12-05)
+
+
+### Features
+
+* **cli:** add --exclude option to skip schema files ([f5bdd93](https://github.com/adobe/jsonschema2md/commit/f5bdd931373937f2732a52f52b78b7d630950fcf)), closes [#310](https://github.com/adobe/jsonschema2md/issues/310)
+* **cli:** ignore a leading ./ in --exclude patterns ([284c5ab](https://github.com/adobe/jsonschema2md/commit/284c5aba68ea31068fabc593c6eae238885f885c)), closes [#310](https://github.com/adobe/jsonschema2md/issues/310)
+
+# [8.5.0](https://github.com/adobe/jsonschema2md/compare/v8.4.0...v8.5.0) (2026-12-05)
+
+
+### Bug Fixes
+
+* **schemaProxy:** link local $refs to the referenced page in any order ([aaedfc5](https://github.com/adobe/jsonschema2md/commit/aaedfc508a23669664b971535ce58d2d3c6a2975))
+
+
+### Features
+
+* **cli:** read YAML schemas and allow several schema extensions ([298d3ba](https://github.com/adobe/jsonschema2md/commit/298d3baad59f9792c63eb345cd2df682c95ac872)), closes [#443](https://github.com/adobe/jsonschema2md/issues/443)
+* **readme:** skip the README title, other schemas and version note ([6a31114](https://github.com/adobe/jsonschema2md/commit/6a311147137a350adf95185eb1e429e733173242)), closes [#296](https://github.com/adobe/jsonschema2md/issues/296)
+
 # [8.4.0](https://github.com/adobe/jsonschema2md/compare/v8.3.2...v8.4.0) (2026-12-05)
 
 
