@@ -332,6 +332,55 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
       .contains('A simple string.');
   });
 
+  describe('Public API with headingLevel', () => {
+    const generate = (options) => jsonschema2md(example, { includeReadme: true, ...options });
+    const depths = (node) => [
+      ...(node.type === 'heading' ? [node.depth] : []),
+      ...(node.children || []).flatMap(depths),
+    ];
+
+    it('moves every heading of pages and README down by the same number of levels', () => {
+      const before = generate({});
+      const after = generate({ headingLevel: 2 });
+      assert.deepStrictEqual(generate({ headingLevel: 1 }).markdown, before.markdown);
+      assert.deepStrictEqual(generate({ headingLevel: null }).markdown, before.markdown);
+      [before.readme, ...before.markdown].forEach((page, i) => {
+        const shifted = [after.readme, ...after.markdown][i];
+        assert.deepStrictEqual(
+          depths(shifted.markdownAst),
+          depths(page.markdownAst).map((d) => d + 1),
+        );
+        assert.strictEqual(shifted.content, page.content.replace(/^#+ /gm, '#$&'));
+      });
+      assertMarkdown(after.readme.markdownAst)
+        .matches(/^## README$/m)
+        .matches(/^### Top-level Schemas$/m)
+        .matches(/^#### Objects$/m);
+    });
+
+    it('does not move headings below level 6', () => {
+      const result = generate({ headingLevel: 5 });
+      assert.deepStrictEqual(depths(result.readme.markdownAst), [5, 6, 6, 6, 6, 6]);
+      result.markdown.forEach(({ markdownAst }) => {
+        assert.ok(depths(markdownAst).every((d) => d === 5 || d === 6));
+      });
+    });
+
+    it('applies to single-file pages', () => {
+      const result = generate({ singleFile: true, headingLevel: 2 });
+      assertMarkdown(result.markdown[0].markdownAst)
+        .matches(/^## Example API Properties$/m)
+        .matches(/^### foo$/m)
+        .matches(/^#### foo Type$/m);
+    });
+
+    it('rejects invalid heading levels', () => {
+      [0, 7, 2.5, '2'].forEach((headingLevel) => {
+        assert.throws(() => generate({ headingLevel }), /Invalid heading level/);
+      });
+    });
+  });
+
   it('Public API with invalid schema', async () => {
     try {
       jsonschema2md('test', {

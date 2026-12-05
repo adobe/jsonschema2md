@@ -78,4 +78,33 @@ describe('Integration Test', () => {
     assert.ok(readme.isFile());
     assert.notStrictEqual(readme.size, 0);
   }));
+
+  it('CLI moves headings to --heading-level', async () => {
+    await main('jsonschema2md -d test/fixtures/arrays -o tmp -x - --heading-level 3'.split(' '));
+    const readme = await fs.readFile(path.resolve(__dirname, '..', 'tmp', 'README.md'), 'utf-8');
+    assert.match(readme, /^### README$/m);
+    assert.match(readme, /^#### Top-level Schemas$/m);
+    assert.match(readme, /^##### Objects$/m);
+  });
+
+  it('CLI rejects invalid --heading-level values', async () => {
+    const errors = [];
+    /* eslint-disable no-console */
+    const olderror = console.error;
+    console.error = (...msg) => errors.push(msg.join(' '));
+    process.exit = (code) => {
+      throw new Error(`exit ${code}`);
+    };
+    try {
+      for (const level of ['0', '7', '2.5', 'two']) {
+        const args = `jsonschema2md -d test/fixtures/arrays -o tmp -x - --heading-level ${level}`;
+        // eslint-disable-next-line no-await-in-loop
+        await assert.rejects(main(args.split(' ')), /exit 1/);
+      }
+    } finally {
+      console.error = olderror;
+    }
+    /* eslint-enable no-console */
+    assert.strictEqual(errors.filter((msg) => msg.includes('Argument: heading-level')).length, 4);
+  });
 });

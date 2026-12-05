@@ -49,6 +49,9 @@ export type GeneratedOutput = import("../types/api.js").GeneratedOutput;
  * skip in markdown.
  * @param {boolean} [options.singleFile=false] - (optional) Generate a single Markdown file
  * per schema, inlining all property documentation instead of creating separate files.
+ * @param {number} [options.headingLevel=1] - (optional) Level of the top heading of each
+ * Markdown file, an integer from 1 to 6. All other headings are moved down by the same
+ * number of levels, but not below level 6.
  * @returns {GeneratedOutput} List of raw markdown that were generated from input schema.
  */
 export declare function jsonschema2md(schema: JsonSchema | SchemaFiles, options: {
@@ -70,6 +73,7 @@ export declare function jsonschema2md(schema: JsonSchema | SchemaFiles, options:
     header?: boolean;
     skipProperties?: string[];
     singleFile?: boolean;
+    headingLevel?: number;
 }): GeneratedOutput;
 /**
  * Main function used in the CLI.

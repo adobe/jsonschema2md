@@ -99,6 +99,31 @@ By default, every property and sub-schema gets its own Markdown page. With `--si
 $ jsonschema2md -d examples/schemas -o examples/docs -S
 ```
 
+## Heading level
+By default, the top heading of each generated page and of the README is a level 1 heading (`#`). To embed the pages in a site that already provides the top heading, use `--heading-level` to start them at a lower level, from 1 to 6. All other headings move down by the same number of levels:
+
+```bash
+$ jsonschema2md -d schemas -o docs --heading-level 2
+```
+
+```markdown
+<!-- without --heading-level -->
+# Complex References Schema
+## Complex References Type
+# Complex References Properties
+## refabstract
+### refabstract Type
+
+<!-- with --heading-level 2 -->
+## Complex References Schema
+### Complex References Type
+## Complex References Properties
+### refabstract
+#### refabstract Type
+```
+
+Markdown has no headings below level 6, so headings that would move further stay at level 6: with `--heading-level 6`, for example, every heading is a level 6 heading. Links to headings within a page keep working, as anchors are derived from the heading text, not its level.
+
 ## Examples as YAML
 
 If you are using JSON Schema to validate YAML documents, for instance configuration files, you might wish for examples and default values to be formatted as YAML, not JSON. Using the command line option `-f yaml` or `--example-format yaml` achieves this goal.
