@@ -842,6 +842,7 @@ describe('Testing Markdown Builder: 2020-12 keywords and earlier forms', () => {
       properties: {
         closed: { type: 'array', prefixItems: [{ type: 'string' }, { type: 'number' }], items: false },
         open: { type: 'array', prefixItems: [{ type: 'string' }], items: { type: 'boolean' } },
+        anything: { type: 'array', prefixItems: [true, { type: 'string' }] },
         tags: { type: 'array', items: { type: 'string' }, contains: { title: 'Tag', type: 'string' } },
         rest: { type: 'array', unevaluatedItems: { title: 'Rest', type: 'integer' } },
         strict: { type: 'array', unevaluatedItems: false },
@@ -858,6 +859,7 @@ describe('Testing Markdown Builder: 2020-12 keywords and earlier forms', () => {
       type: 'object',
       properties: {
         closed: { type: 'array', items: [{ type: 'string' }], additionalItems: false },
+        nothing: { type: 'array', items: [false], additionalItems: { type: 'string' } },
         positive: { type: 'number', minimum: 0, exclusiveMinimum: true },
         small: { type: 'number', maximum: 10, exclusiveMaximum: true },
         inclusive: { type: 'number', minimum: 0, exclusiveMinimum: false },
@@ -876,6 +878,16 @@ describe('Testing Markdown Builder: 2020-12 keywords and earlier forms', () => {
       .contains('and all following items must follow the schema:');
     assertMarkdown(results['legacy-properties-closed'])
       .contains('and no further items are allowed');
+  });
+
+  it('renders boolean schemas in tuples inline', () => {
+    assertMarkdown(results['modern-properties-anything'])
+      .contains('1. `true`')
+      .doesNotContain('undefined.md');
+    assertMarkdown(results['legacy-properties-nothing'])
+      .contains('1. `false`')
+      .contains('(legacy-properties-nothing-additionalitems.md "check type definition")')
+      .doesNotContain('undefined.md');
   });
 
   it('renders contains without minContains or maxContains', () => {
