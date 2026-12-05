@@ -829,3 +829,93 @@ describe('Testing Markdown Builder: keyword-named properties', () => {
       .doesNotContain('Default Value');
   });
 });
+
+describe('Testing Markdown Builder: 2020-12 keywords and earlier forms', () => {
+  let results;
+
+  before(() => {
+    const myloader = loader();
+    const modern = myloader('modern.schema.json', {
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      $id: 'https://example.com/schemas/modern',
+      type: 'object',
+      properties: {
+        closed: { type: 'array', prefixItems: [{ type: 'string' }, { type: 'number' }], items: false },
+        open: { type: 'array', prefixItems: [{ type: 'string' }], items: { type: 'boolean' } },
+        tags: { type: 'array', items: { type: 'string' }, contains: { title: 'Tag', type: 'string' } },
+        rest: { type: 'array', unevaluatedItems: { title: 'Rest', type: 'integer' } },
+        strict: { type: 'array', unevaluatedItems: false },
+        extra: { type: 'object', unevaluatedProperties: { title: 'Extra', type: 'string' } },
+        labels: { type: 'object', propertyNames: { title: 'Label Name', type: 'string' } },
+      },
+      dependentRequired: { credit_card: ['billing_address', 'name'] },
+      dependentSchemas: { bank_account: { title: 'Bank', type: 'object' } },
+      unevaluatedProperties: false,
+    });
+    const legacy = myloader('legacy.schema.json', {
+      $schema: 'http://json-schema.org/draft-04/schema#',
+      $id: 'https://example.com/schemas/legacy',
+      type: 'object',
+      properties: {
+        closed: { type: 'array', items: [{ type: 'string' }], additionalItems: false },
+        positive: { type: 'number', minimum: 0, exclusiveMinimum: true },
+        small: { type: 'number', maximum: 10, exclusiveMaximum: true },
+        inclusive: { type: 'number', minimum: 0, exclusiveMinimum: false },
+      },
+      dependencies: { credit_card: ['billing_address'], bank_account: { title: 'Bank', type: 'object' } },
+    });
+    results = build({ header: true })(traverse([modern, legacy]));
+  });
+
+  it('renders prefixItems as a tuple, and items as the schema of the following items', () => {
+    assertMarkdown(results['modern-properties-closed'])
+      .contains('an array where each item follows the corresponding schema in the following list:')
+      .contains('and no further items are allowed')
+      .doesNotContain('[]');
+    assertMarkdown(results['modern-properties-open'])
+      .contains('and all following items must follow the schema:');
+    assertMarkdown(results['legacy-properties-closed'])
+      .contains('and no further items are allowed');
+  });
+
+  it('renders contains without minContains or maxContains', () => {
+    assertMarkdown(results['modern-properties-tags'])
+      .contains('**contains**: this array must contain at least one item that validates against the schema: [Tag](modern-properties-tags-tag.md');
+  });
+
+  it('renders propertyNames and unevaluated keywords', () => {
+    assertMarkdown(results['modern-properties-labels'])
+      .contains('**property names**: the names of all properties of this object must validate against the schema: [Label Name](');
+    assertMarkdown(results['modern-properties-rest'])
+      .contains('**unevaluated items**: all items that no other keyword evaluates, including in subschemas, must validate against the schema: [Rest](');
+    assertMarkdown(results['modern-properties-strict'])
+      .contains('**unevaluated items**: this array may not contain items other than the ones evaluated by other keywords');
+    assertMarkdown(results['modern-properties-extra'])
+      .contains('**unevaluated properties**: all properties that no other keyword evaluates, including in subschemas, must validate against the schema: [Extra](');
+    assertMarkdown(results.modern)
+      .contains('**unevaluated properties**: this object may not have properties other than the ones evaluated by other keywords')
+      .contains('| Can be instantiated | No         | Unknown status | No           | Forbidden         | Forbidden             |');
+  });
+
+  it('renders dependentRequired, dependentSchemas and both forms of dependencies', () => {
+    assertMarkdown(results.modern)
+      .contains('* `credit_card`: `billing_address`, `name`')
+      .contains('* `bank_account`: [Bank](modern-dependentschemas-bank.md "check type definition")');
+    assertMarkdown(results.legacy)
+      .contains('**dependent required**')
+      .contains('* `credit_card`: `billing_address`')
+      .contains('**dependent schemas**')
+      .contains('* `bank_account`: [Bank](legacy-dependencies-bank.md "check type definition")');
+  });
+
+  it('renders boolean exclusiveMinimum and exclusiveMaximum of draft-04', () => {
+    assertMarkdown(results['legacy-properties-positive'])
+      .contains('**minimum (exclusive)**: the value of this number must be greater than: `0`')
+      .doesNotContain('greater than or equal to');
+    assertMarkdown(results['legacy-properties-small'])
+      .contains('**maximum (exclusive)**: the value of this number must be smaller than: `10`')
+      .doesNotContain('smaller than or equal to');
+    assertMarkdown(results['legacy-properties-inclusive'])
+      .contains('**minimum**: the value of this number must greater than or equal to: `0`');
+  });
+});

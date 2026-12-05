@@ -1,0 +1,63 @@
+{
+  "meta:license": [
+    "Copyright 2026 Adobe. All rights reserved.",
+    "This file is licensed to you under the Apache License, Version 2.0 (the 'License');",
+    "you may not use this file except in compliance with the License. You may obtain a copy",
+    "of the License at http://www.apache.org/licenses/LICENSE-2.0"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/modern",
+  "title": "Modern",
+  "type": "object",
+  "description": "This is an example schema that uses keywords introduced in JSON Schema 2019-09 and 2020-12.",
+  "properties": {
+    "point": {
+      "type": "array",
+      "description": "A tuple of two coordinates, without further items.",
+      "prefixItems": [
+        { "title": "x", "type": "number" },
+        { "title": "y", "type": "number" }
+      ],
+      "items": false
+    },
+    "tags": {
+      "type": "array",
+      "description": "A list of tags that contains at least one priority tag.",
+      "items": { "type": "string" },
+      "contains": { "title": "Priority Tag", "type": "string", "pattern": "^priority:" }
+    },
+    "billing": {
+      "$ref": "#/$defs/billing"
+    },
+    "labels": {
+      "type": "object",
+      "description": "Labels with lowercase names.",
+      "propertyNames": { "type": "string", "pattern": "^[a-z]+$" },
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "billing": {
+      "title": "Billing",
+      "type": "object",
+      "description": "A credit card number requires a billing address, and a bank account its details.",
+      "properties": {
+        "name": { "type": "string" },
+        "credit_card": { "type": "string" },
+        "billing_address": { "type": "string" },
+        "bank_account": { "type": "string" }
+      },
+      "dependentRequired": {
+        "credit_card": ["billing_address"]
+      },
+      "dependentSchemas": {
+        "bank_account": {
+          "title": "Bank Account Details",
+          "properties": { "bank_code": { "type": "string" } },
+          "required": ["bank_code"]
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

@@ -181,6 +181,21 @@
     "conditional": "conditional",
     "if: ": "if: ",
     "then: ": "then: ",
-    "else: ": "else: "
+    "else: ": "else: ",
+    "and no further items are allowed": "and no further items are allowed",
+    "contains": "contains",
+    "this array must contain at least one item that validates against the schema: ": "this array must contain at least one item that validates against the schema: ",
+    "property names": "property names",
+    "the names of all properties of this object must validate against the schema: ": "the names of all properties of this object must validate against the schema: ",
+    "dependent required": "dependent required",
+    "if one of the following properties is present, the properties listed with it are required as well:": "if one of the following properties is present, the properties listed with it are required as well:",
+    "dependent schemas": "dependent schemas",
+    "if one of the following properties is present, this object must validate against the schema listed with it as well:": "if one of the following properties is present, this object must validate against the schema listed with it as well:",
+    "unevaluated items": "unevaluated items",
+    "this array may not contain items other than the ones evaluated by other keywords, including in subschemas": "this array may not contain items other than the ones evaluated by other keywords, including in subschemas",
+    "all items that no other keyword evaluates, including in subschemas, must validate against the schema: ": "all items that no other keyword evaluates, including in subschemas, must validate against the schema: ",
+    "unevaluated properties": "unevaluated properties",
+    "this object may not have properties other than the ones evaluated by other keywords, including in subschemas": "this object may not have properties other than the ones evaluated by other keywords, including in subschemas",
+    "all properties that no other keyword evaluates, including in subschemas, must validate against the schema: ": "all properties that no other keyword evaluates, including in subschemas, must validate against the schema: "
   }
 }

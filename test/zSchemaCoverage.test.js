@@ -33,25 +33,18 @@ const expected = [
 ];
 
 const allkeywords = {
-  'The JSON Schema Core Vocabulary, https://json-schema.org/draft/2019-09/json-schema-core.html#rfc.section.8.1': [
+  'The JSON Schema Core Vocabulary, https://json-schema.org/draft/2020-12/json-schema-core.html#section-8': [
     '$schema',
     '$vocabulary',
     '$id',
     '$anchor',
+    '$dynamicAnchor',
     '$ref',
-    '$recursiveRef',
-    '$recursiveAnchor',
+    '$dynamicRef',
     '$defs',
     '$comment',
   ],
-  'A Vocabulary for Applying Subschemas, https://json-schema.org/draft/2019-09/json-schema-core.html#rfc.section.9': [
-    'additionalProperties',
-    'properties',
-    'patternProperties',
-    'unevaluatedProperties',
-    'additionalItems',
-    'items',
-    'unevaluatedItems',
+  'A Vocabulary for Applying Subschemas, https://json-schema.org/draft/2020-12/json-schema-core.html#section-10': [
     'allOf',
     'anyOf',
     'oneOf',
@@ -60,40 +53,49 @@ const allkeywords = {
     'then',
     'else',
     'dependentSchemas',
+    'prefixItems',
+    'items',
     'contains',
+    'properties',
+    'patternProperties',
+    'additionalProperties',
     'propertyNames',
   ],
-  'Validation Keywords for Any Instance Type, https://json-schema.org/draft/2019-09/json-schema-validation.html#rfc.section.6.1': [
+  'A Vocabulary for Unevaluated Locations, https://json-schema.org/draft/2020-12/json-schema-core.html#section-11': [
+    'unevaluatedItems',
+    'unevaluatedProperties',
+  ],
+  'Validation Keywords for Any Instance Type, https://json-schema.org/draft/2020-12/json-schema-validation.html#section-6.1': [
     'type',
     'enum',
     'const',
   ],
-  'Validation Keywords for Numeric Instances, https://json-schema.org/draft/2019-09/json-schema-validation.html#rfc.section.6.2': [
+  'Validation Keywords for Numeric Instances, https://json-schema.org/draft/2020-12/json-schema-validation.html#section-6.2': [
     'multipleOf',
     'maximum',
     'exclusiveMaximum',
     'minimum',
     'exclusiveMinimum',
   ],
-  'Validation Keywords for Strings, https://json-schema.org/draft/2019-09/json-schema-validation.html#rfc.section.6.3': [
+  'Validation Keywords for Strings, https://json-schema.org/draft/2020-12/json-schema-validation.html#section-6.3': [
     'maxLength',
     'minLength',
     'pattern',
   ],
-  'Validation Keywords for Arrays, https://json-schema.org/draft/2019-09/json-schema-validation.html#rfc.section.6.4': [
+  'Validation Keywords for Arrays, https://json-schema.org/draft/2020-12/json-schema-validation.html#section-6.4': [
     'maxItems',
     'minItems',
     'uniqueItems',
     'maxContains',
     'minContains',
   ],
-  'Validation Keywords for Objects, https://json-schema.org/draft/2019-09/json-schema-validation.html#rfc.section.6.5': [
+  'Validation Keywords for Objects, https://json-schema.org/draft/2020-12/json-schema-validation.html#section-6.5': [
     'maxProperties',
     'minProperties',
     'required',
     'dependentRequired',
   ],
-  'Defined Formats, https://json-schema.org/draft/2019-09/json-schema-validation.html#rfc.section.7.3': [
+  'Defined Formats, https://json-schema.org/draft/2020-12/json-schema-validation.html#section-7.3': [
     'date-time',
     'date',
     'time',
@@ -114,12 +116,12 @@ const allkeywords = {
     'relative-json-pointer',
     'regex',
   ],
-  'A Vocabulary for the Contents of String-Encoded Data, https://json-schema.org/draft/2019-09/json-schema-validation.html#rfc.section.8': [
+  'A Vocabulary for the Contents of String-Encoded Data, https://json-schema.org/draft/2020-12/json-schema-validation.html#section-8': [
     'contentEncoding',
     'contentMediaType',
     'contentSchema',
   ],
-  'A Vocabulary for Basic Meta-Data Annotations, https://json-schema.org/draft/2019-09/json-schema-validation.html#rfc.section.9': [
+  'A Vocabulary for Basic Meta-Data Annotations, https://json-schema.org/draft/2020-12/json-schema-validation.html#section-9': [
     'title',
     'description',
     'default',

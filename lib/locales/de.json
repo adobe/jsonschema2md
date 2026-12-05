@@ -181,6 +181,21 @@
     "conditional": "bedingt",
     "if: ": "wenn: ",
     "then: ": "dann: ",
-    "else: ": "sonst: "
+    "else: ": "sonst: ",
+    "and no further items are allowed": "und weitere Bestandteile sind nicht erlaubt",
+    "contains": "enthält",
+    "this array must contain at least one item that validates against the schema: ": "diese Liste muss mindestens einen Bestandteil haben, der diesem Schema entspricht: ",
+    "property names": "Property-Namen",
+    "the names of all properties of this object must validate against the schema: ": "die Namen aller Properties in diesem Objekt müssen diesem Schema entsprechen: ",
+    "dependent required": "abhängig erforderlich",
+    "if one of the following properties is present, the properties listed with it are required as well:": "wenn eine der folgenden Properties vorhanden ist, sind die dazu aufgeführten Properties ebenfalls erforderlich:",
+    "dependent schemas": "abhängige Schemas",
+    "if one of the following properties is present, this object must validate against the schema listed with it as well:": "wenn eine der folgenden Properties vorhanden ist, muss dieses Objekt auch dem dazu aufgeführten Schema entsprechen:",
+    "unevaluated items": "nicht ausgewertete Bestandteile",
+    "this array may not contain items other than the ones evaluated by other keywords, including in subschemas": "diese Liste darf nur Bestandteile haben, die von anderen Schlüsselwörtern ausgewertet werden, auch in Unterschemas",
+    "all items that no other keyword evaluates, including in subschemas, must validate against the schema: ": "alle Bestandteile, die kein anderes Schlüsselwort auswertet, auch in Unterschemas, müssen diesem Schema entsprechen: ",
+    "unevaluated properties": "nicht ausgewertete Properties",
+    "this object may not have properties other than the ones evaluated by other keywords, including in subschemas": "dieses Objekt darf nur Properties haben, die von anderen Schlüsselwörtern ausgewertet werden, auch in Unterschemas",
+    "all properties that no other keyword evaluates, including in subschemas, must validate against the schema: ": "alle Properties, die kein anderes Schlüsselwort auswertet, auch in Unterschemas, müssen diesem Schema entsprechen: "
   }
 }
