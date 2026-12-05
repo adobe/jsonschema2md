@@ -11,6 +11,7 @@
  */
 /* eslint-env mocha */
 import assert from 'assert';
+import { spawnSync } from 'child_process';
 import fs from 'fs-extra';
 import * as yaml from 'js-yaml';
 import path from 'path';
@@ -86,6 +87,62 @@ describe('Integration Test', () => {
     assert.ok(readme.isFile());
     assert.notStrictEqual(readme.size, 0);
   }));
+
+  describe('single schema file', () => {
+    const tmp = path.resolve(__dirname, '..', 'tmp');
+    const simple = path.resolve(__dirname, 'fixtures', 'readme-1', 'simple.schema.json');
+    const cli = (...args) => spawnSync(process.execPath, [path.resolve(__dirname, '..', 'cli.js'), ...args], {
+      cwd: path.resolve(__dirname, '..'),
+      encoding: 'utf-8',
+    });
+
+    it('CLI documents a schema file in an output directory', async () => {
+      await main(['jsonschema2md', '-d', simple, '-o', 'tmp', '-x', '-']);
+      assert.deepStrictEqual((await fs.readdir(tmp)).sort(), [
+        'README.md', 'simple-properties-id.md', 'simple-properties-name.md', 'simple.md',
+      ]);
+    });
+
+    it('CLI writes the documentation of a schema file to an output file', async () => {
+      await fs.ensureDir(tmp);
+      const cwd = process.cwd();
+      process.chdir(tmp);
+      try {
+        await main(['jsonschema2md', '-d', simple, '-o', 'docs/simple.md', '-e', 'none']);
+      } finally {
+        process.chdir(cwd);
+      }
+      // no README, no pages of the properties and no JSON Schemas in ./out
+      assert.deepStrictEqual(await fs.readdir(tmp), ['docs']);
+      assert.deepStrictEqual(await fs.readdir(path.resolve(tmp, 'docs')), ['simple.md']);
+      const page = await fs.readFile(path.resolve(tmp, 'docs', 'simple.md'), 'utf-8');
+      assert.match(page, /^# Simple Schema\n/);
+      assert.match(page, /\n## name\n/);
+    });
+
+    it('CLI writes JSON Schemas with an output file if -x is given', async () => {
+      await main(['jsonschema2md', '-d', simple, '-o', 'tmp/docs/simple.md', '-x', 'tmp/schemas']);
+      assert.ok(fs.existsSync(path.resolve(tmp, 'schemas', 'simple.schema.json')));
+      const page = await fs.readFile(path.resolve(tmp, 'docs', 'simple.md'), 'utf-8');
+      assert.ok(page.includes('[simple.schema.json](../schemas/simple.schema.json "open original schema")'));
+    });
+
+    it('CLI fails to write several schemas to an output file', function test() {
+      this.timeout(10000);
+      const { status, stderr } = cli('-d', 'test/fixtures/readme-1', '-o', 'tmp/readme.md', '-x', '-');
+      assert.strictEqual(status, 1);
+      assert.match(stderr, /Found 3 top-level schemas, but the output file .*readme\.md can only hold one\. Use an output directory instead\./);
+      assert.doesNotMatch(stderr, /\n\s+at /);
+      assert.ok(!fs.existsSync(path.resolve(tmp, 'readme.md')));
+    });
+
+    it('CLI fails for an input path that does not exist', function test() {
+      this.timeout(10000);
+      const { status, stderr } = cli('-d', 'test/fixtures/missing.schema.json', '-x', '-');
+      assert.strictEqual(status, 1);
+      assert.ok(stderr.includes('Input path "test/fixtures/missing.schema.json" does not exist!'));
+    });
+  });
 
   describe('CLI --exclude', () => {
     const out = path.resolve(__dirname, '..', 'tmp');

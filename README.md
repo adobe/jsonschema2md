@@ -108,6 +108,17 @@ By default, every property and sub-schema gets its own Markdown page. With `--si
 $ jsonschema2md -d examples/schemas -o examples/docs -S
 ```
 
+## Single schema file
+`-d` also takes the path to a single schema file. Then only this file is loaded, whatever its extension, and its directory is used as the base for links to the schema.
+
+If `-o` ends in `.md`, the documentation is written to exactly this file, with all properties inlined like with `-S`. No README is written, and neither are JSON Schema files unless `-x` is given. As one file can only hold one schema, this fails if there is more than one schema to document.
+
+```bash
+$ jsonschema2md -d schemas/order.schema.json -o docs/order.md
+```
+
+In the API, use the `outFile` option, which takes precedence over `outDir`.
+
 ## Exclude files
 By default, every file in the `-d` directory and its subfolders that ends in the schema extension is documented. With `--exclude` you can skip files, for example drafts or scratch files. Its value is a glob pattern that is matched against the path of each file relative to the `-d` directory, with forward slashes on all platforms. Repeat it for each pattern:
 
