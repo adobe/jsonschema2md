@@ -108,7 +108,7 @@ If `-o` ends in `.md`, the documentation is written to exactly this file, with a
 $ jsonschema2md -d schemas/order.schema.json -o docs/order.md
 ```
 
-In the API, use the `outFile` option instead of `outDir`.
+In the API, use the `outFile` option, which takes precedence over `outDir`.
 
 ## Examples as YAML
 

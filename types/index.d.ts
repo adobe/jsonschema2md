@@ -29,8 +29,8 @@ export type GeneratedOutput = import("../types/api.js").GeneratedOutput;
  * @param {string} [options.outDir] - (optional) Path to output directory. Generating files will
  * be skipped if directory is not specified.
  * @param {string} [options.outFile] - (optional) Path to a Markdown file to write the
- * documentation of the only top-level schema to, instead of `outDir`. Implies `singleFile` and
- * no README. Throws an error if there is more than one top-level schema.
+ * documentation of the only top-level schema to. Takes precedence over `outDir`. Implies
+ * `singleFile` and no README. Throws an error if there is more than one top-level schema.
  * @param {{ [key:string]: string }} [options.metadata] - (optional) Add metadata elements to
  * .md files.
  * @param {string} [options.schemaOut] - (optional) Output JSON Schema files including
