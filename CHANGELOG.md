@@ -1,3 +1,16 @@
+# [8.5.0](https://github.com/adobe/jsonschema2md/compare/v8.4.0...v8.5.0) (2026-12-05)
+
+
+### Bug Fixes
+
+* **schemaProxy:** link local $refs to the referenced page in any order ([aaedfc5](https://github.com/adobe/jsonschema2md/commit/aaedfc508a23669664b971535ce58d2d3c6a2975))
+
+
+### Features
+
+* **cli:** read YAML schemas and allow several schema extensions ([298d3ba](https://github.com/adobe/jsonschema2md/commit/298d3baad59f9792c63eb345cd2df682c95ac872)), closes [#443](https://github.com/adobe/jsonschema2md/issues/443)
+* **readme:** skip the README title, other schemas and version note ([6a31114](https://github.com/adobe/jsonschema2md/commit/6a311147137a350adf95185eb1e429e733173242)), closes [#296](https://github.com/adobe/jsonschema2md/issues/296)
+
 # [8.4.0](https://github.com/adobe/jsonschema2md/compare/v8.3.2...v8.4.0) (2026-12-05)
 
 
