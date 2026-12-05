@@ -21,16 +21,23 @@ export type GeneratedOutput = import("../types/api.js").GeneratedOutput;
 /**
  * Public API for jsonschema2md that can be used to turn JSON Schema files
  * into readable Markdown documentation.
- * @param {JsonSchema | SchemaFiles} schema JSON Schema input to get data from
+ * @param {JsonSchema | SchemaFiles} schema JSON Schema input to get data from. Entries with
+ * a `fullPath` (and no `content`) are read from that file: as YAML if its name ends in `.yaml`
+ * or `.yml`, as JSON otherwise.
  * @param {Object} options Additional options for generation
  * @param {string} [options.schemaPath] - (optional) Path to directory containing all JSON Schemas
- * or a single JSON Schema file. This will be considered as the baseURL.
+ * or a single JSON Schema file. This directory (or the directory of the file) will be considered
+ * as the baseURL.
  * @param {string} [options.outDir] - (optional) Path to output directory. Generating files will
  * be skipped if directory is not specified.
+ * @param {string} [options.outFile] - (optional) Path to a Markdown file to write the
+ * documentation of the only top-level schema to. Takes precedence over `outDir`. Implies
+ * `singleFile` and no README. Throws an error if there is more than one top-level schema.
  * @param {{ [key:string]: string }} [options.metadata] - (optional) Add metadata elements to
  * .md files.
  * @param {string} [options.schemaOut] - (optional) Output JSON Schema files including
- * description and validated examples in the specified folder.
+ * description and validated examples in the specified folder. Schemas whose file name ends in
+ * `.yaml` or `.yml` are written as YAML.
  * @param {boolean} [options.includeReadme=true] - (optional) Generate a README.md file in the
  * output directory.
  * @param {boolean} [options.linkTitles=true] - (optional) Render titles in Markdown links.
@@ -46,7 +53,8 @@ export type GeneratedOutput = import("../types/api.js").GeneratedOutput;
  * @param {boolean} [options.header=true] - (optional) Whether or not to include the header
  * in markdown.
  * @param {string[]} [options.skipProperties=[]] - (optional) Name of a default property to
- * skip in markdown.
+ * skip in markdown. `readmeheading`, `readmeother` and `readmeversion` leave out the title,
+ * the "Other Schemas" section and the version note of the README.
  * @param {boolean} [options.singleFile=false] - (optional) Generate a single Markdown file
  * per schema, inlining all property documentation instead of creating separate files.
  * @param {number} [options.headingLevel=1] - (optional) Level of the top heading of each
@@ -57,6 +65,7 @@ export type GeneratedOutput = import("../types/api.js").GeneratedOutput;
 export declare function jsonschema2md(schema: JsonSchema | SchemaFiles, options: {
     schemaPath?: string;
     outDir?: string;
+    outFile?: string;
     metadata?: {
         [key: string]: string;
     };

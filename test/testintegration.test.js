@@ -11,7 +11,9 @@
  */
 /* eslint-env mocha */
 import assert from 'assert';
+import { spawnSync } from 'child_process';
 import fs from 'fs-extra';
+import * as yaml from 'js-yaml';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { main } from '../lib/index.js';
@@ -71,6 +73,13 @@ describe('Integration Test', () => {
     assert.notStrictEqual(readme.size, 0);
   }));
 
+  it('CLI passes README skip values to the README', async () => {
+    await main('jsonschema2md -d test/fixtures/readme-1 -o tmp -x - -s readmeheading -s readmeother -s readmeversion'.split(' '));
+    const readme = await fs.readFile(path.resolve(__dirname, '..', 'tmp', 'README.md'), 'utf-8');
+    assert.ok(readme.startsWith('## Top-level Schemas\n'));
+    assert.ok(!/^#+ (README|Other Schemas|Objects|Arrays|Version Note)$/m.test(readme));
+  });
+
   ['json-logic-js/schemas'].forEach((dir) => it(`CLI processes ${dir} directory`, async () => {
     const res = await main((`jsonschema2md -d node_modules/${dir} -o tmp -x tmp -e json`).split(' '));
     console.log('done!', res);
@@ -106,5 +115,152 @@ describe('Integration Test', () => {
     }
     /* eslint-enable no-console */
     assert.strictEqual(errors.filter((msg) => msg.includes('Argument: heading-level')).length, 4);
+  });
+
+  describe('single schema file', () => {
+    const tmp = path.resolve(__dirname, '..', 'tmp');
+    const simple = path.resolve(__dirname, 'fixtures', 'readme-1', 'simple.schema.json');
+    const cli = (...args) => spawnSync(process.execPath, [path.resolve(__dirname, '..', 'cli.js'), ...args], {
+      cwd: path.resolve(__dirname, '..'),
+      encoding: 'utf-8',
+    });
+
+    it('CLI documents a schema file in an output directory', async () => {
+      await main(['jsonschema2md', '-d', simple, '-o', 'tmp', '-x', '-']);
+      assert.deepStrictEqual((await fs.readdir(tmp)).sort(), [
+        'README.md', 'simple-properties-id.md', 'simple-properties-name.md', 'simple.md',
+      ]);
+    });
+
+    it('CLI writes the documentation of a schema file to an output file', async () => {
+      await fs.ensureDir(tmp);
+      const cwd = process.cwd();
+      process.chdir(tmp);
+      try {
+        await main(['jsonschema2md', '-d', simple, '-o', 'docs/simple.md', '-e', 'none']);
+      } finally {
+        process.chdir(cwd);
+      }
+      // no README, no pages of the properties and no JSON Schemas in ./out
+      assert.deepStrictEqual(await fs.readdir(tmp), ['docs']);
+      assert.deepStrictEqual(await fs.readdir(path.resolve(tmp, 'docs')), ['simple.md']);
+      const page = await fs.readFile(path.resolve(tmp, 'docs', 'simple.md'), 'utf-8');
+      assert.match(page, /^# Simple Schema\n/);
+      assert.match(page, /\n## name\n/);
+    });
+
+    it('CLI writes JSON Schemas with an output file if -x is given', async () => {
+      await main(['jsonschema2md', '-d', simple, '-o', 'tmp/docs/simple.md', '-x', 'tmp/schemas']);
+      assert.ok(fs.existsSync(path.resolve(tmp, 'schemas', 'simple.schema.json')));
+      const page = await fs.readFile(path.resolve(tmp, 'docs', 'simple.md'), 'utf-8');
+      assert.ok(page.includes('[simple.schema.json](../schemas/simple.schema.json "open original schema")'));
+    });
+
+    it('CLI fails to write several schemas to an output file', function test() {
+      this.timeout(10000);
+      const { status, stderr } = cli('-d', 'test/fixtures/readme-1', '-o', 'tmp/readme.md', '-x', '-');
+      assert.strictEqual(status, 1);
+      assert.match(stderr, /Found 3 top-level schemas, but the output file .*readme\.md can only hold one\. Use an output directory instead\./);
+      assert.doesNotMatch(stderr, /\n\s+at /);
+      assert.ok(!fs.existsSync(path.resolve(tmp, 'readme.md')));
+    });
+
+    it('CLI fails for an input path that does not exist', function test() {
+      this.timeout(10000);
+      const { status, stderr } = cli('-d', 'test/fixtures/missing.schema.json', '-x', '-');
+      assert.strictEqual(status, 1);
+      assert.ok(stderr.includes('Input path "test/fixtures/missing.schema.json" does not exist!'));
+    });
+  });
+
+  describe('CLI --exclude', () => {
+    const out = path.resolve(__dirname, '..', 'tmp');
+    const run = async (patterns) => {
+      await fs.rm(out, { recursive: true, force: true });
+      await main(['-d', 'test/fixtures/exclude', '-o', 'tmp', '-x', '-',
+        ...patterns.flatMap((pattern) => ['--exclude', pattern])]);
+      const files = (await fs.readdir(out)).sort();
+      return Object.fromEntries(await Promise.all(files.map(async (file) => [file, await fs.readFile(path.resolve(out, file), 'utf-8')])));
+    };
+
+    [
+      [[], ['README.md', 'deep.md', 'draft.md', 'keep.md', 'main.md', 'scratch.md']],
+      [['drafts/**'], ['README.md', 'keep.md', 'main.md', 'scratch.md']],
+      [['**/scratch.schema.json'], ['README.md', 'deep.md', 'draft.md', 'keep.md', 'main.md']],
+      [['*.schema.json'], ['README.md', 'deep.md', 'draft.md', 'keep.md', 'scratch.md']],
+      [['./drafts/**', 'sub/scratch.schema.json'], ['README.md', 'keep.md', 'main.md']],
+    ].forEach(([patterns, expected]) => it(`skips the files matching ${JSON.stringify(patterns)}`, async () => {
+      assert.deepStrictEqual(Object.keys(await run(patterns)), expected);
+    }));
+
+    it('leaves the output unchanged if no file matches', async () => {
+      const unchanged = await run([]);
+      assert.deepStrictEqual(await run(['nomatch/**', '**/*.draft.schema.json']), unchanged);
+    });
+
+    it('logs how many files were excluded', async () => {
+      const { write } = process.stdout;
+      let output = '';
+      process.stdout.write = (chunk) => {
+        output += chunk;
+        return true;
+      };
+      try {
+        await run(['drafts/**']);
+      } finally {
+        process.stdout.write = write;
+      }
+      assert.ok(output.includes('loading 3 schemas (2 excluded)\n'), output);
+    });
+  });
+
+  describe('YAML schemas', () => {
+    const tmp = path.resolve(__dirname, '..', 'tmp');
+
+    // test/fixtures/yaml-json holds the JSON equivalents of the YAML files in test/fixtures/yaml
+    const generate = async () => {
+      await main('jsonschema2md -d test/fixtures/yaml -e schema.yaml -e schema.yml -e schema.json -o tmp/yaml/docs -x tmp/yaml/schemas'.split(' '));
+      await main('jsonschema2md -d test/fixtures/yaml-json -o tmp/json/docs -x tmp/json/schemas'.split(' '));
+    };
+
+    it('CLI documents YAML schemas like their JSON equivalents', async () => {
+      await generate();
+      const read = (format, page) => fs.readFile(path.resolve(tmp, format, 'docs', page), 'utf-8');
+      // links to the schema files differ in their extension, and so do the widths of tables
+      const normalize = (markdown) => markdown
+        .replace(/\.schema\.ya?ml/g, '.schema.json')
+        .replace(/ {2,}/g, ' ')
+        .replace(/-{2,}/g, '-');
+
+      const pages = (await fs.readdir(path.resolve(tmp, 'json', 'docs'))).sort();
+      assert.deepStrictEqual((await fs.readdir(path.resolve(tmp, 'yaml', 'docs'))).sort(), pages);
+      // YAML aliases are documented like copies
+      assert.ok(pages.includes('person-properties-familyname.md'));
+      await Promise.all(pages.map(async (page) => {
+        assert.strictEqual(normalize(await read('yaml', page)), normalize(await read('json', page)), page);
+      }));
+
+      const person = await read('yaml', 'person.md');
+      assert.ok(person.includes('[person.schema.yaml](../schemas/person.schema.yaml "open original schema")'));
+      // from person.example.2.yml
+      assert.ok(person.includes('"familyName": "Hopper"'));
+    });
+
+    it('CLI writes schemas read from YAML back as YAML', async () => {
+      await generate();
+      const readYaml = async (file) => yaml.load(await fs.readFile(path.resolve(tmp, 'yaml', 'schemas', file), 'utf-8'));
+      const readJson = (format, file) => fs.readJSON(path.resolve(tmp, format, 'schemas', file));
+
+      assert.deepStrictEqual(
+        (await fs.readdir(path.resolve(tmp, 'yaml', 'schemas'))).sort(),
+        ['address.schema.json', 'person.schema.yaml', 'pet.schema.yml'],
+      );
+      const person = await readJson('json', 'person.schema.json');
+      person.properties.pet.$ref = 'pet.schema.yml';
+      assert.strictEqual(person.examples.length, 2);
+      assert.deepStrictEqual(await readYaml('person.schema.yaml'), person);
+      assert.deepStrictEqual(await readYaml('pet.schema.yml'), await readJson('json', 'pet.schema.json'));
+      assert.deepStrictEqual(await readJson('yaml', 'address.schema.json'), await readJson('json', 'address.schema.json'));
+    });
   });
 });

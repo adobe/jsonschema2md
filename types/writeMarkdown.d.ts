@@ -20,14 +20,16 @@ export type MarkdownAstFiles = {
  * Write the Markdown to filesystem or an object
  * @param {Object} options
  * @param {string} [options.out] - (optional) Directory where the files will be saved
+ * @param {string} [options.outFile] - (optional) File where the only file will be saved instead
  * @param {Function} [options.error] - (optional) Error logger
  * @param {Function} [options.info] - (optional) Info logger
  * @param {Function} [options.debug] - (optional) Debug logger
  * @param {{ [key: string]: string }} [options.meta] - (optional) Metadata to be added to Markdown
  * @returns {(astFiles: MarkdownAstFiles) => MarkdownContent[]}
  */
-export declare function writemarkdown({ out, error, meta, }: {
+export declare function writemarkdown({ out, outFile, error, meta, }: {
     out?: string;
+    outFile?: string;
     error?: Function;
     info?: Function;
     debug?: Function;

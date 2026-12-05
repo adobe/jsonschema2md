@@ -16,6 +16,7 @@ import { assertMarkdown, traverseSchemas } from './testUtils.js';
 
 import build from '../lib/readmeBuilder.js';
 import loader from '../lib/schemaProxy.js';
+import { writereadme } from '../lib/writeMarkdown.js';
 
 describe('Testing Readme Builder', () => {
   it('Readme Builder is a function', () => {
@@ -133,5 +134,51 @@ describe('Testing Readme Builder', () => {
     assertMarkdown(result)
       .contains('[Test Schema](./example.md)')
       .doesNotContain('[Test Schema](./example.md "Not much")');
+  });
+
+  describe('Readme Builder skips parts of the README', () => {
+    let schemas;
+    const readmeParts = (skipProperties) => build({ readme: true, skipProperties })(schemas)
+      .children;
+
+    before(async () => {
+      schemas = await traverseSchemas('readme-1');
+    });
+
+    it('includes all parts by default', () => {
+      assert.deepStrictEqual(
+        readmeParts().filter(({ type }) => type === 'heading').map(({ children }) => children[0].value),
+        ['README', 'Top-level Schemas', 'Other Schemas', 'Objects', 'Arrays', 'Version Note'],
+      );
+      assert.deepStrictEqual(readmeParts([]), readmeParts());
+    });
+
+    it('readmeheading leaves out only the title', () => {
+      assert.deepStrictEqual(readmeParts(['readmeheading']), readmeParts().slice(1));
+    });
+
+    it('readmeother leaves out only the Other Schemas section', () => {
+      const all = readmeParts();
+      assert.deepStrictEqual(readmeParts(['readmeother']), [...all.slice(0, 3), ...all.slice(8)]);
+    });
+
+    it('readmeversion leaves out only the version note', () => {
+      assert.deepStrictEqual(readmeParts(['readmeversion']), readmeParts().slice(0, 8));
+    });
+
+    it('all README skip values leave only the top-level schemas', () => {
+      const { content } = writereadme({})(build({
+        readme: true,
+        skipProperties: ['readmeheading', 'readmeother', 'readmeversion'],
+      })(schemas));
+      assert.strictEqual(content, `## Top-level Schemas
+
+* [Abstract](./abstract.md "This is an abstract schema") – \`https://example.com/schemas/abstract\`
+
+* [Complex References](./complex.md "This is an example schema that uses types defined in other schemas") – \`https://example.com/schemas/complex\`
+
+* [Simple](./simple.md "This is a very simple example of a JSON schema") – \`https://example.com/schemas/simple\`
+`);
+    });
   });
 });

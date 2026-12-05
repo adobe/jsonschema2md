@@ -1,0 +1,7 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/exclude/main",
+  "title": "Main",
+  "description": "A schema that is always documented.",
+  "type": "object"
+}
