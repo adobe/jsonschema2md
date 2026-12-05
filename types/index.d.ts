@@ -40,6 +40,10 @@ export type GeneratedOutput = import("../types/api.js").GeneratedOutput;
  * `.yaml` or `.yml` are written as YAML.
  * @param {boolean} [options.includeReadme=true] - (optional) Generate a README.md file in the
  * output directory.
+ * @param {string} [options.readmePath] - (optional) Path of the README file generated with
+ * `includeReadme`, absolute or relative to the current directory. Its links to the pages in
+ * `outDir` are relative to its location. Like all files, it is only written if `outDir` is
+ * specified. Defaults to README.md in `outDir`.
  * @param {boolean} [options.linkTitles=true] - (optional) Render titles in Markdown links.
  * @param {{ [key:string]: string }[]} [options.links] - (optional) Add this file as a link
  * explaining the specified attribute.
@@ -71,6 +75,7 @@ export declare function jsonschema2md(schema: JsonSchema | SchemaFiles, options:
     };
     schemaOut?: string;
     includeReadme?: boolean;
+    readmePath?: string;
     linkTitles?: boolean;
     links?: {
         [key: string]: string;

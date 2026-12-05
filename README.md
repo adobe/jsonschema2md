@@ -108,6 +108,14 @@ By default, every property and sub-schema gets its own Markdown page. With `--si
 $ jsonschema2md -d examples/schemas -o examples/docs -S
 ```
 
+## README location
+By default, the README that lists all generated pages is written to `README.md` in the output directory. With `--readme` you can give it another name or location, relative to the current directory like `-o`. The links in the README are relative to its location. With `--no-readme` (or `-n`) no README is written, even if `--readme` is given. In the API, use the `readmePath` option.
+
+```bash
+# write the pages to docs/schemas and the README to docs/index.md, which links to schemas/*.md
+$ jsonschema2md -d schemas -o docs/schemas --readme docs/index.md
+```
+
 ## Heading level
 By default, the top heading of each generated page and of the README is a level 1 heading (`#`). To embed the pages in a site that already provides the top heading, use `--heading-level` to start them at a lower level, from 1 to 6. All other headings move down by the same number of levels:
 
