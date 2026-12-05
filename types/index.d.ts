@@ -49,6 +49,10 @@ export type GeneratedOutput = import("../types/api.js").GeneratedOutput;
  * skip in markdown.
  * @param {boolean} [options.singleFile=false] - (optional) Generate a single Markdown file
  * per schema, inlining all property documentation instead of creating separate files.
+ * @param {"flat" | "nested"} [options.layout="flat"] - (optional) Where to put the Markdown
+ * files: all in the output directory (`flat`), or the files of the sub-schemas of each
+ * top-level schema in a folder named like the top-level schema, e.g. `order/properties-items.md`
+ * instead of `order-properties-items.md` (`nested`). Cannot be combined with `singleFile`.
  * @returns {GeneratedOutput} List of raw markdown that were generated from input schema.
  */
 export declare function jsonschema2md(schema: JsonSchema | SchemaFiles, options: {
@@ -70,6 +74,7 @@ export declare function jsonschema2md(schema: JsonSchema | SchemaFiles, options:
     header?: boolean;
     skipProperties?: string[];
     singleFile?: boolean;
+    layout?: "flat" | "nested";
 }): GeneratedOutput;
 /**
  * Main function used in the CLI.

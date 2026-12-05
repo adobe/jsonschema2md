@@ -332,6 +332,122 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
       .contains('A simple string.');
   });
 
+  describe('nested layout', () => {
+    const schemas = [{
+      fileName: 'order.schema.json',
+      content: {
+        $id: 'https://example.com/order',
+        type: 'object',
+        properties: {
+          items: {
+            type: 'array',
+            items: { type: 'object', properties: { buyer: { $ref: 'https://example.com/customer' } } },
+          },
+          address: { $ref: 'https://example.com/customer#/definitions/address' },
+          first: { title: 'Note', type: 'string' },
+          second: { title: 'Note', type: 'string' },
+        },
+      },
+    }, {
+      fileName: 'customer.schema.json',
+      content: {
+        $id: 'https://example.com/customer',
+        type: 'object',
+        properties: { name: { type: 'string' } },
+        additionalProperties: { type: 'string' },
+        definitions: {
+          address: {
+            $id: 'https://example.com/address',
+            type: 'object',
+            properties: { street: { type: 'string' } },
+          },
+        },
+      },
+    }];
+    const fileNames = ({ markdown }) => markdown.map(({ fileName }) => fileName).sort();
+
+    it('puts the pages of sub-schemas into a folder per top-level schema', () => {
+      const result = jsonschema2md(schemas, { includeReadme: true, layout: 'nested' });
+
+      assert.deepStrictEqual(fileNames(result), [
+        'customer.md',
+        'customer/additionalproperties.md',
+        'customer/definitions-address-properties-street.md',
+        'customer/definitions-address.md',
+        'customer/properties-name.md',
+        'order.md',
+        'order/properties-items-items.md',
+        'order/properties-items.md',
+        'order/properties-note-1.md',
+        'order/properties-note.md',
+      ]);
+      // the same pages as in the flat layout
+      assert.deepStrictEqual(
+        fileNames(jsonschema2md(schemas, { includeReadme: true })),
+        fileNames(result).map((fileName) => fileName.replace('/', '-')).sort(),
+      );
+    });
+
+    it('links pages relative to the folder of the linking page', () => {
+      const result = jsonschema2md(schemas, { includeReadme: true, layout: 'nested' });
+      const pages = result.markdown.map(({ fileName }) => fileName);
+      const content = (name) => result.markdown.find(({ fileName }) => fileName === name).content;
+
+      assert.match(content('order.md'), /\]\(order\/properties-items\.md[ )]/);
+      assert.match(content('order.md'), /\]\(customer\/definitions-address\.md[ )]/);
+      assert.match(content('customer.md'), /\]\(customer\/additionalproperties\.md[ )]/);
+      assert.match(content('order/properties-items.md'), /\]\(properties-items-items\.md[ )]/);
+      assert.match(content('order/properties-items-items.md'), /\]\(\.\.\/customer\.md[ )]/);
+      assert.match(result.readme.content, /\]\(\.\/order\/properties-items\.md[ )]/);
+
+      const links = [result.readme, ...result.markdown].flatMap(({ fileName, markdownAst }) => {
+        const found = [];
+        const collect = (node) => {
+          if (node.type === 'link' && node.url.endsWith('.md')) {
+            found.push(path.posix.join(path.posix.dirname(fileName), node.url));
+          }
+          (node.children || []).forEach(collect);
+        };
+        collect(markdownAst);
+        return found;
+      });
+      assert.ok(links.length > 20);
+      assert.deepStrictEqual(links.filter((link) => !pages.includes(link)), []);
+    });
+
+    it('makes relative --link-* links work from sub-pages', () => {
+      const result = jsonschema2md(schemas, {
+        includeReadme: false,
+        header: true,
+        layout: 'nested',
+        links: { abstract: 'glossary.md#abstract', status: 'https://example.com/status' },
+      });
+      const content = (name) => result.markdown.find(({ fileName }) => fileName === name).content;
+
+      assert.match(content('order.md'), /\| \[Abstract\]\(glossary\.md#abstract /);
+      assert.match(content('order/properties-items.md'), /\| \[Abstract\]\(\.\.\/glossary\.md#abstract /);
+      assert.match(content('order/properties-items.md'), /\[Status\]\(https:\/\/example\.com\/status /);
+    });
+
+    it('keeps a page in the output directory if its name in the folder would be empty', () => {
+      const result = jsonschema2md({
+        type: 'array',
+        items: { title: '???', type: 'object', properties: { a: { type: 'string' } } },
+      }, { includeReadme: false, layout: 'nested' });
+      const items = result.markdown.find(({ fileName }) => fileName === 'definition-.md');
+
+      assert.deepStrictEqual(fileNames(result), ['definition-.md', 'definition.md', 'definition/-properties-a.md']);
+      assert.match(items.content, /\]\(definition\/-properties-a\.md[ )]/);
+    });
+
+    it('cannot be combined with singleFile', () => {
+      assert.throws(
+        () => jsonschema2md(schemas, { layout: 'nested', singleFile: true }),
+        /cannot be combined with single-file mode/,
+      );
+    });
+  });
+
   it('Public API with invalid schema', async () => {
     try {
       jsonschema2md('test', {

@@ -11,10 +11,13 @@
  */
 import assert from 'assert';
 import fs from 'fs-extra';
+import GhSlugger from 'github-slugger';
+import { toString } from 'mdast-util-to-string';
 import { unified } from 'unified';
+import parse from 'remark-parse';
 import stringify from 'remark-stringify';
 import { inspect } from 'unist-util-inspect';
-import { select } from 'unist-util-select';
+import { select, selectAll } from 'unist-util-select';
 import path from 'path';
 import gfm from 'remark-gfm';
 import { readdirpPromise } from 'readdirp';
@@ -92,4 +95,41 @@ export async function traverseSchemas(dir) {
   const schemaloader = loader();
 
   return traverse(schemas.map(({ fullPath }) => schemaloader(fullPath, fs.readJSONSync(fullPath))));
+}
+
+/**
+ * Finds the relative links in the Markdown files of a directory (and its subdirectories)
+ * that point to files that don't exist, or to headings that don't exist.
+ * @param {string} dir directory with Markdown files
+ * @returns {Promise<{ files: string[], links: number, broken: string[] }>} the Markdown files
+ * (relative to `dir`, with forward slashes), the number of relative links, and the broken links
+ */
+export async function findBrokenLinks(dir) {
+  const parser = unified().use(parse).use(gfm);
+  const tree = (file) => parser.parse(fs.readFileSync(file, 'utf-8'));
+  const anchors = (file) => {
+    const slugger = new GhSlugger();
+    return selectAll('heading', tree(file)).map((heading) => slugger.slug(toString(heading)));
+  };
+  const files = await readdirpPromise(dir, { fileFilter: (f) => f.path.endsWith('.md') });
+  const links = files
+    .flatMap(({ fullPath }) => selectAll('link, definition', tree(fullPath))
+      .map(({ url }) => [fullPath, url]))
+    // leave out absolute links like `https://…` and `/…`
+    .filter(([, url]) => !/^([a-z][a-z0-9+.-]*:|\/)/i.test(url));
+  const broken = links
+    .filter(([file, url]) => {
+      const [target, anchor] = url.split('#');
+      const linked = target ? path.resolve(path.dirname(file), decodeURIComponent(target)) : file;
+      if (!fs.existsSync(linked)) {
+        return true;
+      }
+      return anchor !== undefined && linked.endsWith('.md') && !anchors(linked).includes(anchor);
+    })
+    .map(([file, url]) => `${path.relative(dir, file)} -> ${url}`);
+  return {
+    files: files.map((f) => f.path.split(path.sep).join('/')).sort(),
+    links: links.length,
+    broken,
+  };
 }

@@ -99,6 +99,28 @@ By default, every property and sub-schema gets its own Markdown page. With `--si
 $ jsonschema2md -d examples/schemas -o examples/docs -S
 ```
 
+## Nested output folders
+By default, all Markdown pages are written into the output directory, so a large schema can fill it with hundreds of files. With `--layout nested` the page of each schema stays in the output directory, and the pages of its properties and sub-schemas go into a folder named like the schema, without the schema name at the start of their file names. All links between the pages, from the README and to the schema files are relative and work from the new locations. This option cannot be combined with `-S`, which creates no pages for sub-schemas.
+
+```bash
+$ jsonschema2md -d schemas -o docs --layout nested
+```
+
+```text
+docs
+├── README.md
+├── customer.md
+├── customer
+│   ├── definitions-address.md
+│   └── properties-name.md
+├── order.md
+└── order
+    ├── properties-items.md
+    └── properties-items-items.md
+```
+
+Pages that are shared through a `$ref` stay in the folder of the schema that defines them.
+
 ## Examples as YAML
 
 If you are using JSON Schema to validate YAML documents, for instance configuration files, you might wish for examples and default values to be formatted as YAML, not JSON. Using the command line option `-f yaml` or `--example-format yaml` achieves this goal.

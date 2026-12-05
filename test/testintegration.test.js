@@ -15,6 +15,7 @@ import fs from 'fs-extra';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { main } from '../lib/index.js';
+import { findBrokenLinks } from './testUtils.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -78,4 +79,47 @@ describe('Integration Test', () => {
     assert.ok(readme.isFile());
     assert.notStrictEqual(readme.size, 0);
   }));
+
+  describe('--layout nested', () => {
+    const tmp = path.resolve(__dirname, '..', 'tmp');
+
+    it('writes the pages of sub-schemas into folders, with working links', async function test() {
+      this.timeout(20000);
+      await main('jsonschema2md -d examples/schemas -o tmp/flat -x -'.split(' '));
+      await main('jsonschema2md -d examples/schemas -o tmp/nested -x - --layout nested'.split(' '));
+      const flat = await findBrokenLinks(path.resolve(tmp, 'flat'));
+      const nested = await findBrokenLinks(path.resolve(tmp, 'nested'));
+
+      assert.ok(nested.files.includes('README.md'));
+      assert.ok(nested.files.includes('complex.md'));
+      assert.ok(nested.files.includes('complex/properties-and.md'));
+      assert.ok(nested.files.includes('subdir.md'));
+      assert.ok(nested.files.includes('subdir/definitions-content.md'));
+      assert.ok(nested.files.every((file) => file.split('/').length <= 2));
+      // the same pages as in the flat layout: `<schema>/<rest>.md` stands for `<schema>-<rest>.md`
+      assert.deepStrictEqual(nested.files.map((file) => file.replace('/', '-')).sort(), flat.files);
+      // including the links to the schemas in examples/schemas
+      assert.ok(nested.links > 500);
+      assert.deepStrictEqual(nested.broken, []);
+    });
+
+    it('links to the schemas written with -x', async () => {
+      await main('jsonschema2md -d test/fixtures/readme-1 -o tmp/docs -x tmp/schemas --layout nested'.split(' '));
+      const page = await fs.readFile(path.resolve(tmp, 'docs', 'complex', 'properties-and.md'), 'utf-8');
+      const { broken } = await findBrokenLinks(path.resolve(tmp, 'docs'));
+
+      assert.match(page, /\]\(\.\.\/\.\.\/schemas\/complex\.schema\.json /);
+      assert.deepStrictEqual(broken, []);
+    });
+
+    it('cannot be combined with -S', async () => {
+      process.exit = (code) => {
+        throw new Error(`exit ${code}`);
+      };
+      await assert.rejects(
+        main('jsonschema2md -d test/fixtures/readme-1 -o tmp -x - -S --layout nested'.split(' ')),
+        /exit 1/,
+      );
+    });
+  });
 });
