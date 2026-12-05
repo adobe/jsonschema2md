@@ -1,3 +1,10 @@
+# [8.7.0](https://github.com/adobe/jsonschema2md/compare/v8.6.0...v8.7.0) (2026-12-05)
+
+
+### Features
+
+* **cli:** document a single schema file in a single Markdown file ([fd3f740](https://github.com/adobe/jsonschema2md/commit/fd3f74065cd66bda3684be584537990871ea8166)), closes [#276](https://github.com/adobe/jsonschema2md/issues/276)
+
 # [8.6.0](https://github.com/adobe/jsonschema2md/compare/v8.5.0...v8.6.0) (2026-12-05)
 
 
