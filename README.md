@@ -13,7 +13,7 @@ These tools have been introduced by Adobe to document Adobe's Experience Data Mo
 ## Requirements
 
 - `npm` version 3.10.8 or up
-- `node` v18 or v20 or up
+- `node` v22.17 or up (the oldest Node.js release line that is still supported)
 
 ## Example Output
 
@@ -87,9 +87,18 @@ With the `--skip` (or `-s`) parameter you can leave out parts of the generated M
 - `proptable`: the table of properties of each object
 - `arrayfact`: the list of item schemas of tuple arrays, which are then described as `array`
 
+In the README:
+
+- `readmeheading`: the `# README` title
+- `readmeother`: the "Other Schemas" section with its "Objects" and "Arrays" lists
+- `readmeversion`: the "Version Note" section
+
 ```bash
 # mention the type of each property only once
 $ jsonschema2md -d examples/schemas -o examples/docs -s typesection
+
+# list only the top-level schemas in the README, under "## Top-level Schemas"
+$ jsonschema2md -d examples/schemas -o examples/docs -s readmeheading -s readmeother -s readmeversion
 ```
 
 ## Single file per schema
@@ -105,6 +114,64 @@ By default, the README that lists all generated pages is written to `README.md` 
 ```bash
 # write the pages to docs/schemas and the README to docs/index.md, which links to schemas/*.md
 $ jsonschema2md -d schemas -o docs/schemas --readme docs/index.md
+```
+
+## Heading level
+By default, the top heading of each generated page and of the README is a level 1 heading (`#`). To embed the pages in a site that already provides the top heading, use `--heading-level` to start them at a lower level, from 1 to 6. All other headings move down by the same number of levels:
+
+```bash
+$ jsonschema2md -d schemas -o docs --heading-level 2
+```
+
+```markdown
+<!-- without --heading-level -->
+# Complex References Schema
+## Complex References Type
+# Complex References Properties
+## refabstract
+### refabstract Type
+
+<!-- with --heading-level 2 -->
+## Complex References Schema
+### Complex References Type
+## Complex References Properties
+### refabstract
+#### refabstract Type
+```
+
+Markdown has no headings below level 6, so headings that would move further stay at level 6: with `--heading-level 6`, for example, every heading is a level 6 heading. Links to headings within a page keep working, as anchors are derived from the heading text, not its level.
+
+## Single schema file
+`-d` also takes the path to a single schema file. Then only this file is loaded, whatever its extension, and its directory is used as the base for links to the schema.
+
+If `-o` ends in `.md`, the documentation is written to exactly this file, with all properties inlined like with `-S`. No README is written, and neither are JSON Schema files unless `-x` is given. As one file can only hold one schema, this fails if there is more than one schema to document.
+
+```bash
+$ jsonschema2md -d schemas/order.schema.json -o docs/order.md
+```
+
+In the API, use the `outFile` option, which takes precedence over `outDir`.
+
+## Exclude files
+By default, every file in the `-d` directory and its subfolders that ends in the schema extension is documented. With `--exclude` you can skip files, for example drafts or scratch files. Its value is a glob pattern that is matched against the path of each file relative to the `-d` directory, with forward slashes on all platforms. Repeat it for each pattern:
+
+- `drafts/**`: all files in the `drafts` folder and its subfolders
+- `*.draft.schema.json`: matching files directly in the `-d` directory only, as `*` does not match `/`
+- `**/scratch.schema.json`: `scratch.schema.json` in any folder
+
+```bash
+# leave out drafts and scratch files
+$ jsonschema2md -d schemas -o docs --exclude 'drafts/**' --exclude '**/*.scratch.schema.json'
+```
+
+Quote the patterns so that your shell does not expand them. A leading `./` is ignored. Patterns are matched with Node.js' [`path.matchesGlob()`](https://nodejs.org/api/path.html#pathmatchesglobpath-pattern), where `*` and `**` do not match names starting with a dot. Excluded files are not loaded at all, so a `$ref` to an excluded schema cannot be resolved and causes a "cannot resolve" warning.
+
+## YAML schemas
+Schema files whose name ends in `.yaml` or `.yml` are read as YAML, all others as JSON. Repeat `--schema-extension` (or `-e`) to process files with several extensions. Examples in `<name>.example.1.yaml` (or `.yml`) files next to a schema are read as YAML, too. With `--schema-out` (or `-x`), schemas read from YAML are written back as YAML.
+
+```bash
+# document the YAML and JSON schemas in the schemas folder
+$ jsonschema2md -d schemas -e schema.yaml -e schema.json -o docs
 ```
 
 ## Examples as YAML

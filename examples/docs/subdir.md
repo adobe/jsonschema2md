@@ -16,7 +16,7 @@ A schema in a sub directory
 
 all of
 
-* [content](subdir-allof-0.md "check type definition")
+* [content](subdir-definitions-content.md "check type definition")
 
 # Subdir Definitions
 
