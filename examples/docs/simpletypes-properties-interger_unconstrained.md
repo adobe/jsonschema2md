@@ -1,4 +1,4 @@
-# Untitled integer in Simple Types Schema
+# interger\_unconstrained Schema
 
 ```txt
 https://example.com/schemas/simpletypes#/properties/interger_unconstrained

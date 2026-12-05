@@ -1,4 +1,4 @@
-# Untitled undefined type in Extensible Schema
+# second Schema
 
 ```txt
 https://example.com/schemas/extensible#/definitions/second

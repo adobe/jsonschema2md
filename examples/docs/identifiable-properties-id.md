@@ -1,4 +1,4 @@
-# Untitled string in Identifiable Schema
+# @id Schema
 
 ```txt
 https://example.com/schemas/identifiable#/properties/@id

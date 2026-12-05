@@ -756,6 +756,42 @@ describe('Testing Markdown Builder: boolean defaults', () => {
   });
 });
 
+describe('Testing Markdown Builder: untitled properties and definitions', () => {
+  let results;
+
+  before(() => {
+    const schema = loader()('names.schema.json', {
+      $id: 'https://example.com/schemas/names',
+      title: 'Names',
+      type: 'object',
+      properties: {
+        address: { type: 'object', properties: { street: { type: 'string' } } },
+        titled: { type: 'object', title: 'Explicit' },
+      },
+      definitions: { base: { type: 'object' } },
+      allOf: [{ $ref: '#/definitions/base' }],
+    });
+    results = build({ header: true })(traverse([schema]));
+  });
+
+  it('titles untitled properties and definitions by their names', () => {
+    assertMarkdown(results['names-properties-address'])
+      .contains('# address Schema')
+      .doesNotContain('Untitled');
+    assertMarkdown(results['names-properties-address-properties-street'])
+      .contains('# street Schema');
+    assertMarkdown(results['names-definitions-base'])
+      .contains('# base Schema');
+    assertMarkdown(results['names-properties-explicit'])
+      .contains('# Explicit Schema');
+  });
+
+  it('links to references to untitled definitions by their names', () => {
+    assertMarkdown(results.names)
+      .contains('* [base](names-');
+  });
+});
+
 describe('Testing Markdown Builder: keyword-named properties', () => {
   it('Property named default in an untyped schema is not mistaken for a default value', () => {
     // the items schema has no `type: object`, and `default` references a recursive schema

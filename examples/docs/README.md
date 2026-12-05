@@ -50,25 +50,11 @@
 
 * [Enumerated (Nested)](./enums-properties-enumerated-nested.md "This is an example schema with examples for properties of nested objects with enum values") – `https://example.com/schemas/enums#/properties/nested`
 
-* [Untitled object in Abstract](./abstract-definitions-first.md) – `https://example.com/schemas/abstract#/definitions/first`
-
-* [Untitled object in Abstract](./abstract-definitions-second.md) – `https://example.com/schemas/abstract#/definitions/second`
-
 * [Untitled object in Arrays](./arrays-properties-objectlist-items.md) – `https://example.com/schemas/arrays#/properties/objectlist/items`
 
 * [Untitled object in Arrays](./arrays-properties-jointypelist-items-oneof-0.md "A simple string") – `https://example.com/schemas/arrays#/properties/JoinTypelist/items/oneOf/0`
 
 * [Untitled object in Arrays](./arrays-properties-jointypelist-items-oneof-1.md "Another simple string") – `https://example.com/schemas/arrays#/properties/JoinTypelist/items/oneOf/1`
-
-* [Untitled object in Complex References](./complex-properties-refobj.md) – `https://example.com/schemas/complex#/properties/refobj`
-
-* [Untitled object in Complex References](./complex-properties-refnestedobj.md) – `https://example.com/schemas/complex#/properties/refnestedobj`
-
-* [Untitled object in Complex References](./complex-properties-refnestedobj-properties-refobj.md) – `https://example.com/schemas/complex#/properties/refnestedobj/properties/refobj`
-
-* [Untitled object in Complex References](./complex-properties-reflocalfiledef.md) – `https://example.com/schemas/complex#/properties/reflocalfiledef`
-
-* [Untitled object in Extending](./extending-definitions-third.md) – `https://example.com/schemas/extending#/definitions/third`
 
 * [Untitled object in Join Types](./join-oneof-0-not-oneof-0.md "A simple string") – `https://example.com/schemas/join#/oneOf/0/not/oneOf/0`
 
@@ -78,34 +64,48 @@
 
 * [Untitled object in Join Types](./join-oneof-2-anyof-0.md "Another simple string") – `https://example.com/schemas/join#/oneOf/2/anyOf/0`
 
-* [Untitled object in Nested Object](./nestedobj-properties-settings.md "settings") – `https://example.com/schemas/nestedobject#/properties/settings`
+* [collaborators](./nestedobj-properties-settings-properties-collaborators.md "collaborators") – `https://example.com/schemas/nestedobject#/properties/settings/properties/collaborators`
 
-* [Untitled object in Nested Object](./nestedobj-properties-settings-properties-collaborators.md "collaborators") – `https://example.com/schemas/nestedobject#/properties/settings/properties/collaborators`
+* [first](./abstract-definitions-first.md) – `https://example.com/schemas/abstract#/definitions/first`
+
+* [reflocalfiledef](./complex-properties-reflocalfiledef.md) – `https://example.com/schemas/complex#/properties/reflocalfiledef`
+
+* [refnestedobj](./complex-properties-refnestedobj.md) – `https://example.com/schemas/complex#/properties/refnestedobj`
+
+* [refobj](./complex-properties-refobj.md) – `https://example.com/schemas/complex#/properties/refobj`
+
+* [refobj](./complex-properties-refnestedobj-properties-refobj.md) – `https://example.com/schemas/complex#/properties/refnestedobj/properties/refobj`
+
+* [second](./abstract-definitions-second.md) – `https://example.com/schemas/abstract#/definitions/second`
+
+* [settings](./nestedobj-properties-settings.md "settings") – `https://example.com/schemas/nestedobject#/properties/settings`
+
+* [third](./extending-definitions-third.md) – `https://example.com/schemas/extending#/definitions/third`
 
 ### Arrays
 
-* [Untitled array in Arrays](./arrays-properties-tuple.md "This is an array of two values, one positive, one negative") – `https://example.com/schemas/arrays#/properties/tuple`
-
-* [Untitled array in Arrays](./arrays-properties-list.md "This is an array") – `https://example.com/schemas/arrays#/properties/list`
-
-* [Untitled array in Arrays](./arrays-properties-listlist.md "This is an array of arrays") – `https://example.com/schemas/arrays#/properties/listlist`
+* [JoinTypelist](./arrays-properties-jointypelist.md "An array of simple objects") – `https://example.com/schemas/arrays#/properties/JoinTypelist`
 
 * [Untitled array in Arrays](./arrays-properties-listlist-items.md) – `https://example.com/schemas/arrays#/properties/listlist/items`
 
-* [Untitled array in Arrays](./arrays-properties-stringlistlist.md "This is an array of arrays of strings") – `https://example.com/schemas/arrays#/properties/stringlistlist`
-
 * [Untitled array in Arrays](./arrays-properties-stringlistlist-items.md) – `https://example.com/schemas/arrays#/properties/stringlistlist/items`
-
-* [Untitled array in Arrays](./arrays-properties-intlist.md "This is an array") – `https://example.com/schemas/arrays#/properties/intlist`
-
-* [Untitled array in Arrays](./arrays-properties-boollist.md "This is an array") – `https://example.com/schemas/arrays#/properties/boollist`
-
-* [Untitled array in Arrays](./arrays-properties-numlist.md "This is an array") – `https://example.com/schemas/arrays#/properties/numlist`
-
-* [Untitled array in Arrays](./arrays-properties-coordinatelist.md "This is an array of coordinates in three-dimensional space") – `https://example.com/schemas/arrays#/properties/coordinatelist`
 
 * [Untitled array in Arrays](./arrays-properties-coordinatelist-items.md "A coordinate, specified by x, y, and z values") – `https://example.com/schemas/arrays#/properties/coordinatelist/items`
 
-* [Untitled array in Arrays](./arrays-properties-objectlist.md "An array of simple objects") – `https://example.com/schemas/arrays#/properties/objectlist`
+* [boollist](./arrays-properties-boollist.md "This is an array") – `https://example.com/schemas/arrays#/properties/boollist`
 
-* [Untitled array in Arrays](./arrays-properties-jointypelist.md "An array of simple objects") – `https://example.com/schemas/arrays#/properties/JoinTypelist`
+* [coordinatelist](./arrays-properties-coordinatelist.md "This is an array of coordinates in three-dimensional space") – `https://example.com/schemas/arrays#/properties/coordinatelist`
+
+* [intlist](./arrays-properties-intlist.md "This is an array") – `https://example.com/schemas/arrays#/properties/intlist`
+
+* [list](./arrays-properties-list.md "This is an array") – `https://example.com/schemas/arrays#/properties/list`
+
+* [listlist](./arrays-properties-listlist.md "This is an array of arrays") – `https://example.com/schemas/arrays#/properties/listlist`
+
+* [numlist](./arrays-properties-numlist.md "This is an array") – `https://example.com/schemas/arrays#/properties/numlist`
+
+* [objectlist](./arrays-properties-objectlist.md "An array of simple objects") – `https://example.com/schemas/arrays#/properties/objectlist`
+
+* [stringlistlist](./arrays-properties-stringlistlist.md "This is an array of arrays of strings") – `https://example.com/schemas/arrays#/properties/stringlistlist`
+
+* [tuple](./arrays-properties-tuple.md "This is an array of two values, one positive, one negative") – `https://example.com/schemas/arrays#/properties/tuple`

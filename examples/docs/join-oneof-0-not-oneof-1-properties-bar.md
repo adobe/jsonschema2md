@@ -1,4 +1,4 @@
-# Untitled string in Join Types Schema
+# bar Schema
 
 ```txt
 https://example.com/schemas/join#/oneOf/0/not/oneOf/1/properties/bar

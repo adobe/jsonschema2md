@@ -1,4 +1,4 @@
-# Untitled undefined type in Custom Schema
+# second Schema
 
 ```txt
 https://example.com/schemas/custom#/allOf/2

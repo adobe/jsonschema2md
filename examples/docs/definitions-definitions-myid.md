@@ -1,4 +1,4 @@
-# Untitled undefined type in Extending Schema
+# myid Schema
 
 ```txt
 https://example.com/schemas/extending#/allOf/1

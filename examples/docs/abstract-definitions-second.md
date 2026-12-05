@@ -1,4 +1,4 @@
-# Untitled object in Abstract Schema
+# second Schema
 
 ```txt
 https://example.com/schemas/abstract#/definitions/second

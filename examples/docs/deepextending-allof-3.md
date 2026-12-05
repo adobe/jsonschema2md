@@ -1,4 +1,4 @@
-# Untitled undefined type in Deeply Extending Schema
+# fourth Schema
 
 ```txt
 https://example.com/schemas/deepextending#/allOf/3

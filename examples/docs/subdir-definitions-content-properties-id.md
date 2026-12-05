@@ -1,4 +1,4 @@
-# Untitled string in Subdir Schema
+# id Schema
 
 ```txt
 https://example.com/schemas/subdir/subdir#/definitions/content/properties/id

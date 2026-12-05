@@ -1,4 +1,4 @@
-# Untitled string in Extensible Schema
+# foo Schema
 
 ```txt
 https://example.com/schemas/extensible#/definitions/first/properties/foo

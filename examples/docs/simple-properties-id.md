@@ -1,4 +1,4 @@
-# Untitled string in Simple Schema
+# id Schema
 
 ```txt
 https://example.com/schemas/simple#/properties/id

@@ -1,4 +1,4 @@
-# Untitled undefined type in Subdir Schema
+# content Schema
 
 ```txt
 https://example.com/schemas/subdir/subdir#/allOf/0

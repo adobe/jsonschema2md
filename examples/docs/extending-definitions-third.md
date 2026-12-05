@@ -1,4 +1,4 @@
-# Untitled object in Extending Schema
+# third Schema
 
 ```txt
 https://example.com/schemas/extending#/allOf/2

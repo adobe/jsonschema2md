@@ -1,4 +1,4 @@
-# Untitled boolean in Simple Types Schema
+# yesno Schema
 
 ```txt
 https://example.com/schemas/simpletypes#/properties/yesno

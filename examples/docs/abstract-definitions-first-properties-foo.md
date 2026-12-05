@@ -1,4 +1,4 @@
-# Untitled string in Abstract Schema
+# foo Schema
 
 ```txt
 https://example.com/schemas/abstract#/definitions/first/properties/foo

@@ -1,4 +1,4 @@
-# Untitled number in Simple Types Schema
+# number\_unconstrained Schema
 
 ```txt
 https://example.com/schemas/simpletypes#/properties/number_unconstrained

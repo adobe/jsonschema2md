@@ -1,4 +1,4 @@
-# Untitled array in Arrays Schema
+# coordinatelist Schema
 
 ```txt
 https://example.com/schemas/arrays#/properties/coordinatelist

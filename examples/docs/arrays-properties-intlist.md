@@ -1,4 +1,4 @@
-# Untitled array in Arrays Schema
+# intlist Schema
 
 ```txt
 https://example.com/schemas/arrays#/properties/intlist

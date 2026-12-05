@@ -1,4 +1,4 @@
-# Untitled string in Constant Types Schema
+# hello Schema
 
 ```txt
 https://example.com/schemas/constants#/properties/hello

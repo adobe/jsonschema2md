@@ -1,4 +1,4 @@
-# Untitled string in Nested Object Schema
+# id Schema
 
 ```txt
 https://example.com/schemas/nestedobject#/properties/settings/properties/collaborators/properties/id

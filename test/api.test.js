@@ -194,17 +194,17 @@ describe('Testing Public API', () => {
 
 ### Objects
 
-* [Untitled object in Abstract](./abstract-defs-first.md) – \`https://example.com/schemas/abstract#/$defs/first\`
-
-* [Untitled object in Abstract](./abstract-defs-second.md) – \`https://example.com/schemas/abstract#/$defs/second\`
-
-* [Untitled object in Complex References](./complex-properties-refobj.md) – \`https://example.com/schemas/complex#/properties/refobj\`
-
-* [Untitled object in Complex References](./complex-properties-refnestedobj.md) – \`https://example.com/schemas/complex#/properties/refnestedobj\`
-
-* [Untitled object in Complex References](./complex-properties-refnestedobj-properties-refobj.md) – \`https://example.com/schemas/complex#/properties/refnestedobj/properties/refobj\`
-
 * [definitionnamed](./complex-definitions-definitionnamed.md) – \`https://example.com/schemas/complex#/definitions/definitionnamed\`
+
+* [first](./abstract-defs-first.md) – \`https://example.com/schemas/abstract#/$defs/first\`
+
+* [refnestedobj](./complex-properties-refnestedobj.md) – \`https://example.com/schemas/complex#/properties/refnestedobj\`
+
+* [refobj](./complex-properties-refobj.md) – \`https://example.com/schemas/complex#/properties/refobj\`
+
+* [refobj](./complex-properties-refnestedobj-properties-refobj.md) – \`https://example.com/schemas/complex#/properties/refnestedobj/properties/refobj\`
+
+* [second](./abstract-defs-second.md) – \`https://example.com/schemas/abstract#/$defs/second\`
 
 ### Arrays
 
