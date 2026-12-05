@@ -78,4 +78,45 @@ describe('Integration Test', () => {
     assert.ok(readme.isFile());
     assert.notStrictEqual(readme.size, 0);
   }));
+
+  describe('CLI --exclude', () => {
+    const out = path.resolve(__dirname, '..', 'tmp');
+    const run = async (patterns) => {
+      await fs.rm(out, { recursive: true, force: true });
+      await main(['-d', 'test/fixtures/exclude', '-o', 'tmp', '-x', '-',
+        ...patterns.flatMap((pattern) => ['--exclude', pattern])]);
+      const files = (await fs.readdir(out)).sort();
+      return Object.fromEntries(await Promise.all(files.map(async (file) => [file, await fs.readFile(path.resolve(out, file), 'utf-8')])));
+    };
+
+    [
+      [[], ['README.md', 'deep.md', 'draft.md', 'keep.md', 'main.md', 'scratch.md']],
+      [['drafts/**'], ['README.md', 'keep.md', 'main.md', 'scratch.md']],
+      [['**/scratch.schema.json'], ['README.md', 'deep.md', 'draft.md', 'keep.md', 'main.md']],
+      [['*.schema.json'], ['README.md', 'deep.md', 'draft.md', 'keep.md', 'scratch.md']],
+      [['drafts/**', 'sub/scratch.schema.json'], ['README.md', 'keep.md', 'main.md']],
+    ].forEach(([patterns, expected]) => it(`skips the files matching ${JSON.stringify(patterns)}`, async () => {
+      assert.deepStrictEqual(Object.keys(await run(patterns)), expected);
+    }));
+
+    it('leaves the output unchanged if no file matches', async () => {
+      const unchanged = await run([]);
+      assert.deepStrictEqual(await run(['nomatch/**', '**/*.draft.schema.json']), unchanged);
+    });
+
+    it('logs how many files were excluded', async () => {
+      const { write } = process.stdout;
+      let output = '';
+      process.stdout.write = (chunk) => {
+        output += chunk;
+        return true;
+      };
+      try {
+        await run(['drafts/**']);
+      } finally {
+        process.stdout.write = write;
+      }
+      assert.ok(output.includes('loading 3 schemas (2 excluded)\n'), output);
+    });
+  });
 });

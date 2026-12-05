@@ -1,0 +1,7 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/exclude/scratch",
+  "title": "Scratch",
+  "description": "A scratch file in a subfolder.",
+  "type": "object"
+}

@@ -99,6 +99,20 @@ By default, every property and sub-schema gets its own Markdown page. With `--si
 $ jsonschema2md -d examples/schemas -o examples/docs -S
 ```
 
+## Exclude files
+By default, every file in the `-d` directory and its subfolders that ends in the schema extension is documented. With `--exclude` you can skip files, for example drafts or scratch files. Its value is a glob pattern that is matched against the path of each file relative to the `-d` directory, with forward slashes on all platforms. Repeat it for each pattern:
+
+- `drafts/**`: all files in the `drafts` folder and its subfolders
+- `*.draft.schema.json`: matching files directly in the `-d` directory only, as `*` does not match `/`
+- `**/scratch.schema.json`: `scratch.schema.json` in any folder
+
+```bash
+# leave out drafts and scratch files
+$ jsonschema2md -d schemas -o docs --exclude 'drafts/**' --exclude '**/*.scratch.schema.json'
+```
+
+Quote the patterns so that your shell does not expand them. Patterns are matched with Node.js' [`path.matchesGlob()`](https://nodejs.org/api/path.html#pathmatchesglobpath-pattern), where `*` and `**` do not match names starting with a dot. Excluded files are not loaded at all, so a `$ref` to an excluded schema cannot be resolved and causes a "cannot resolve" warning.
+
 ## Examples as YAML
 
 If you are using JSON Schema to validate YAML documents, for instance configuration files, you might wish for examples and default values to be formatted as YAML, not JSON. Using the command line option `-f yaml` or `--example-format yaml` achieves this goal.
