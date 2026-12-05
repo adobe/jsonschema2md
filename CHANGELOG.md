@@ -1,3 +1,10 @@
+# [8.8.0](https://github.com/adobe/jsonschema2md/compare/v8.7.0...v8.8.0) (2026-12-05)
+
+
+### Features
+
+* **markdown:** add --heading-level to start headings at a lower level ([5a61b3b](https://github.com/adobe/jsonschema2md/commit/5a61b3b2399aa0edff0cfc527a6dcf715d6c9244)), closes [#118](https://github.com/adobe/jsonschema2md/issues/118)
+
 # [8.7.0](https://github.com/adobe/jsonschema2md/compare/v8.6.0...v8.7.0) (2026-12-05)
 
 
