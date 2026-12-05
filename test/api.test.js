@@ -332,6 +332,35 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
       .contains('A simple string.');
   });
 
+  it('Public API with outFile writes the page of the only top-level schema to that file', async () => {
+    const outFile = path.resolve(__dirname, '..', 'tmp', 'docs', 'api.md');
+    const result = jsonschema2md(example, {
+      outFile,
+      includeReadme: true,
+    });
+    assert.strictEqual(result.readme, undefined);
+    assert.strictEqual(result.markdown.length, 1);
+    assert.strictEqual(result.markdown[0].fileName, 'api.md');
+    assert.strictEqual(result.markdown[0].fullPath, outFile);
+    assert.deepStrictEqual(await fs.readdir(path.dirname(outFile)), ['api.md']);
+    assert.strictEqual(await fs.readFile(outFile, 'utf-8'), result.markdown[0].content);
+    assertMarkdown(result.markdown[0].markdownAst)
+      .contains('## foo')
+      .contains('## bar');
+  });
+
+  it('Public API with outFile fails for more than one top-level schema', async () => {
+    const schemasFiles = await loadSchemas('readme-1');
+    const outFile = path.resolve(__dirname, '..', 'tmp', 'readme.md');
+    const schemaOut = path.resolve(__dirname, '..', 'tmp', 'schemas');
+    assert.throws(
+      () => jsonschema2md(schemasFiles, { outFile, schemaOut }),
+      { message: `Found 3 top-level schemas, but the output file ${outFile} can only hold one. Use an output directory instead.` },
+    );
+    assert.ok(!fs.existsSync(outFile));
+    assert.ok(!fs.existsSync(schemaOut));
+  });
+
   it('Public API with invalid schema', async () => {
     try {
       jsonschema2md('test', {

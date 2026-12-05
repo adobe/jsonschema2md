@@ -99,6 +99,17 @@ By default, every property and sub-schema gets its own Markdown page. With `--si
 $ jsonschema2md -d examples/schemas -o examples/docs -S
 ```
 
+## Single schema file
+`-d` also takes the path to a single schema file. Then only this file is loaded, whatever its extension, and its directory is used as the base for links to the schema.
+
+If `-o` ends in `.md`, the documentation is written to exactly this file, with all properties inlined like with `-S`. No README is written, and neither are JSON Schema files unless `-x` is given. As one file can only hold one schema, this fails if there is more than one schema to document.
+
+```bash
+$ jsonschema2md -d schemas/order.schema.json -o docs/order.md
+```
+
+In the API, use the `outFile` option instead of `outDir`.
+
 ## Examples as YAML
 
 If you are using JSON Schema to validate YAML documents, for instance configuration files, you might wish for examples and default values to be formatted as YAML, not JSON. Using the command line option `-f yaml` or `--example-format yaml` achieves this goal.

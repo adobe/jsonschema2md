@@ -24,9 +24,13 @@ export type GeneratedOutput = import("../types/api.js").GeneratedOutput;
  * @param {JsonSchema | SchemaFiles} schema JSON Schema input to get data from
  * @param {Object} options Additional options for generation
  * @param {string} [options.schemaPath] - (optional) Path to directory containing all JSON Schemas
- * or a single JSON Schema file. This will be considered as the baseURL.
+ * or a single JSON Schema file. This directory (or the directory of the file) will be considered
+ * as the baseURL.
  * @param {string} [options.outDir] - (optional) Path to output directory. Generating files will
  * be skipped if directory is not specified.
+ * @param {string} [options.outFile] - (optional) Path to a Markdown file to write the
+ * documentation of the only top-level schema to, instead of `outDir`. Implies `singleFile` and
+ * no README. Throws an error if there is more than one top-level schema.
  * @param {{ [key:string]: string }} [options.metadata] - (optional) Add metadata elements to
  * .md files.
  * @param {string} [options.schemaOut] - (optional) Output JSON Schema files including
@@ -54,6 +58,7 @@ export type GeneratedOutput = import("../types/api.js").GeneratedOutput;
 export declare function jsonschema2md(schema: JsonSchema | SchemaFiles, options: {
     schemaPath?: string;
     outDir?: string;
+    outFile?: string;
     metadata?: {
         [key: string]: string;
     };
