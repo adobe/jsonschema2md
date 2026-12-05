@@ -1,0 +1,9 @@
+$schema: http://json-schema.org/draft-07/schema#
+$id: https://example.com/schemas/pet
+title: Pet
+type: object
+properties:
+  species:
+    type: string
+    enum: [cat, dog]
+    default: dog

@@ -18,9 +18,9 @@ all of
 
 * [Untitled undefined type in Custom](custom-allof-0.md "check type definition")
 
-* [first](custom-allof-1.md "check type definition")
+* [first](custom-definitions-first.md "check type definition")
 
-* [second](custom-allof-2.md "check type definition")
+* [second](custom-definitions-second.md "check type definition")
 
 # Custom Definitions
 

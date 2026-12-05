@@ -13,4 +13,8 @@
 
 import { main } from './lib/index.js';
 
-main(process.argv);
+main(process.argv).catch((e) => {
+  // eslint-disable-next-line no-console
+  console.error(e.message);
+  process.exitCode = 1;
+});

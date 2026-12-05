@@ -38,11 +38,24 @@ jobs:
       - run: git config --global user.email "test@project-helix.io" && git config --global user.name "Test Build"
       - run: npm test
 
+  build_min:
+    name: Test (Node.js 22.17)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Use Node.js 22.17.0
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22.17.0'
+      - run: npm install
+      - run: git config --global user.email "test@project-helix.io" && git config --global user.name "Test Build"
+      - run: npm test
+
   release:
     name: Release
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
-    needs: [build, build_win]
+    needs: [build, build_win, build_min]
     permissions:
       contents: write
       issues: write

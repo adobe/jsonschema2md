@@ -111,6 +111,18 @@ describe('Testing Public API', () => {
       assert.ok(!result.readme.content.includes('simple#/properties/refnamed'));
     });
 
+    it('do not change the pages when parts of the README are skipped', async () => {
+      const files = await readdirpPromise(path.resolve(examplesDir, 'schemas'), {
+        fileFilter: (f) => f.path.endsWith('.schema.json'),
+      });
+      const pages = (skipProperties) => jsonschema2md(
+        files.map(({ basename, fullPath }) => ({ fileName: basename, fullPath })),
+        { includeReadme: true, skipProperties },
+      ).markdown.map(({ fileName, content }) => [fileName, content]);
+
+      assert.deepStrictEqual(pages(['readmeheading', 'readmeother', 'readmeversion']), pages([]));
+    });
+
     it('only link to existing pages in the checked-in docs', async () => {
       const docsDir = path.resolve(examplesDir, 'docs');
       const readme = await fs.readFile(path.resolve(docsDir, 'README.md'), 'utf-8');
@@ -258,7 +270,7 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
     });
     assert.strictEqual(result.readme, undefined);
     assert.strictEqual(result.schema.length, 3);
-    assert.strictEqual(result.markdown.length, 28);
+    assert.strictEqual(result.markdown.length, 27);
 
     assertMarkdown(result.markdown.find(({ fileName }) => fileName === 'simple.md').markdownAst)
       .contains('[simple.schema.json](/my-custom-path-to-schema/simple.schema.json "open original schema")');
@@ -287,6 +299,32 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
       .contains('## baz')
       .contains('properties within properties')
       .contains('## examples');
+  });
+
+  it('Public API writes the README to readmePath, relative to the current directory', async () => {
+    const schemasFiles = await loadSchemas('readme-1');
+    const result = jsonschema2md(schemasFiles, {
+      includeReadme: true,
+      outDir: 'tmp/docs/schemas',
+      readmePath: 'tmp/docs/index.md',
+    });
+    assert.strictEqual(result.readme.fileName, 'index.md');
+    assert.strictEqual(result.readme.fullPath, path.resolve('tmp', 'docs', 'index.md'));
+    assert.strictEqual(await fs.readFile(result.readme.fullPath, 'utf-8'), result.readme.content);
+    assert.ok(!fs.existsSync(path.resolve('tmp', 'docs', 'schemas', 'README.md')));
+    assertMarkdown(result.readme.markdownAst)
+      .contains('[Abstract](schemas/abstract.md "This is an abstract schema")');
+  });
+
+  it('Public API names the README after readmePath without writing it if outDir is missing', async () => {
+    const result = jsonschema2md(example, {
+      includeReadme: true,
+      readmePath: 'tmp/docs/index.md',
+    });
+    assert.strictEqual(result.readme.fileName, 'index.md');
+    assert.strictEqual(result.readme.fullPath, undefined);
+    assert.ok(!fs.existsSync(path.resolve('tmp', 'docs', 'index.md')));
+    assert.match(result.readme.content, /\]\(\.\/definition\.md/);
   });
 
   it('Public API with singleFile generates one markdown per top-level schema', async () => {
@@ -446,6 +484,101 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
         /cannot be combined with single-file mode/,
       );
     });
+
+    it('cannot be combined with outFile', () => {
+      assert.throws(
+        () => jsonschema2md(schemas, { layout: 'nested', outFile: 'tmp/one.md' }),
+        /cannot be combined with single-file mode or an output file/,
+      );
+    });
+  });
+
+  describe('Public API with headingLevel', () => {
+    const generate = (options) => jsonschema2md(example, { includeReadme: true, ...options });
+    const depths = (node) => [
+      ...(node.type === 'heading' ? [node.depth] : []),
+      ...(node.children || []).flatMap(depths),
+    ];
+
+    it('moves every heading of pages and README down by the same number of levels', () => {
+      const before = generate({});
+      const after = generate({ headingLevel: 2 });
+      assert.deepStrictEqual(generate({ headingLevel: 1 }).markdown, before.markdown);
+      assert.deepStrictEqual(generate({ headingLevel: null }).markdown, before.markdown);
+      [before.readme, ...before.markdown].forEach((page, i) => {
+        const shifted = [after.readme, ...after.markdown][i];
+        assert.deepStrictEqual(
+          depths(shifted.markdownAst),
+          depths(page.markdownAst).map((d) => d + 1),
+        );
+        assert.strictEqual(shifted.content, page.content.replace(/^#+ /gm, '#$&'));
+      });
+      assertMarkdown(after.readme.markdownAst)
+        .matches(/^## README$/m)
+        .matches(/^### Top-level Schemas$/m)
+        .matches(/^#### Objects$/m);
+    });
+
+    it('does not move headings below level 6', () => {
+      const result = generate({ headingLevel: 5 });
+      assert.deepStrictEqual(depths(result.readme.markdownAst), [5, 6, 6, 6, 6, 6]);
+      result.markdown.forEach(({ markdownAst }) => {
+        assert.ok(depths(markdownAst).every((d) => d === 5 || d === 6));
+      });
+    });
+
+    it('applies to single-file pages', () => {
+      const result = generate({ singleFile: true, headingLevel: 2 });
+      assertMarkdown(result.markdown[0].markdownAst)
+        .matches(/^## Example API Properties$/m)
+        .matches(/^### foo$/m)
+        .matches(/^#### foo Type$/m);
+    });
+
+    it('rejects invalid heading levels', () => {
+      [0, 7, 2.5, '2'].forEach((headingLevel) => {
+        assert.throws(() => generate({ headingLevel }), /Invalid heading level/);
+      });
+    });
+  });
+
+  it('Public API with outFile writes the page of the only top-level schema to that file', async () => {
+    const outFile = path.resolve(__dirname, '..', 'tmp', 'docs', 'api.md');
+    const result = jsonschema2md(example, {
+      outFile,
+      includeReadme: true,
+    });
+    assert.strictEqual(result.readme, undefined);
+    assert.strictEqual(result.markdown.length, 1);
+    assert.strictEqual(result.markdown[0].fileName, 'api.md');
+    assert.strictEqual(result.markdown[0].fullPath, outFile);
+    assert.deepStrictEqual(await fs.readdir(path.dirname(outFile)), ['api.md']);
+    assert.strictEqual(await fs.readFile(outFile, 'utf-8'), result.markdown[0].content);
+    assertMarkdown(result.markdown[0].markdownAst)
+      .contains('## foo')
+      .contains('## bar');
+  });
+
+  it('Public API with outFile fails for more than one top-level schema', async () => {
+    const schemasFiles = await loadSchemas('readme-1');
+    const outFile = path.resolve(__dirname, '..', 'tmp', 'readme.md');
+    const schemaOut = path.resolve(__dirname, '..', 'tmp', 'schemas');
+    assert.throws(
+      () => jsonschema2md(schemasFiles, { outFile, schemaOut }),
+      { message: `Found 3 top-level schemas, but the output file ${outFile} can only hold one. Use an output directory instead.` },
+    );
+    assert.ok(!fs.existsSync(outFile));
+    assert.ok(!fs.existsSync(schemaOut));
+  });
+
+  it('Public API names the YAML file that cannot be parsed', async () => {
+    // .YML: YAML files are recognized regardless of the case of their extension
+    const fullPath = path.resolve(__dirname, '..', 'tmp', 'broken.schema.YML');
+    await fs.outputFile(fullPath, 'title: Broken\ntitle: Twice\n');
+    assert.throws(
+      () => jsonschema2md([{ fileName: 'broken.schema.YML', fullPath }], { includeReadme: false }),
+      (e) => e.message.startsWith(`${fullPath}: duplicated mapping key`),
+    );
   });
 
   it('Public API with invalid schema', async () => {
@@ -527,5 +660,23 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
     })), { includeReadme: false });
 
     assert.strictEqual(result.markdown.filter(({ fileName }) => /^level\d+\.md$/.test(fileName)).length, depth);
+  });
+
+  it('generates the same pages with and without README for local $refs', () => {
+    const schema = () => ({
+      $id: 'https://example.com/extending',
+      definitions: {
+        third: { type: 'object', properties: { c: { type: 'string' } } },
+      },
+      allOf: [{ $ref: '#/definitions/third' }],
+    });
+    const pages = (includeReadme) => jsonschema2md(schema(), { includeReadme }).markdown
+      .filter(({ fileName }) => fileName !== 'README.md')
+      .map(({ fileName, content }) => [fileName, content]);
+
+    const withReadme = pages(true);
+    assert.deepStrictEqual(withReadme, pages(false));
+    const [, third] = withReadme.find(([fileName]) => fileName === 'definition-definitions-third.md');
+    assert.ok(third.includes('https://example.com/extending#/definitions/third'));
   });
 });
