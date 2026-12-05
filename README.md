@@ -99,6 +99,14 @@ By default, every property and sub-schema gets its own Markdown page. With `--si
 $ jsonschema2md -d examples/schemas -o examples/docs -S
 ```
 
+## YAML schemas
+Schema files whose name ends in `.yaml` or `.yml` are read as YAML, all others as JSON. Repeat `--schema-extension` (or `-e`) to process files with several extensions. Examples in `<name>.example.1.yaml` (or `.yml`) files next to a schema are read as YAML, too. With `--schema-out` (or `-x`), schemas read from YAML are written back as YAML.
+
+```bash
+# document the YAML and JSON schemas in the schemas folder
+$ jsonschema2md -d schemas -e schema.yaml -e schema.json -o docs
+```
+
 ## Examples as YAML
 
 If you are using JSON Schema to validate YAML documents, for instance configuration files, you might wish for examples and default values to be formatted as YAML, not JSON. Using the command line option `-f yaml` or `--example-format yaml` achieves this goal.

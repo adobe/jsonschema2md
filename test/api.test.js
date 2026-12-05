@@ -332,6 +332,16 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
       .contains('A simple string.');
   });
 
+  it('Public API names the YAML file that cannot be parsed', async () => {
+    // .YML: YAML files are recognized regardless of the case of their extension
+    const fullPath = path.resolve(__dirname, '..', 'tmp', 'broken.schema.YML');
+    await fs.outputFile(fullPath, 'title: Broken\ntitle: Twice\n');
+    assert.throws(
+      () => jsonschema2md([{ fileName: 'broken.schema.YML', fullPath }], { includeReadme: false }),
+      (e) => e.message.startsWith(`${fullPath}: duplicated mapping key`),
+    );
+  });
+
   it('Public API with invalid schema', async () => {
     try {
       jsonschema2md('test', {

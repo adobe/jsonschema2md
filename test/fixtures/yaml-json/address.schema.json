@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/address",
+  "title": "Address",
+  "description": "A postal address, described in JSON.",
+  "type": "object",
+  "properties": {
+    "city": {
+      "type": "string"
+    },
+    "postalCode": {
+      "type": "string",
+      "pattern": "^[0-9]{5}$"
+    }
+  }
+}

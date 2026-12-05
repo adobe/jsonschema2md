@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/person",
+  "title": "Person",
+  "description": "A person, described in YAML.\n\nThe description spans *multiple* lines.\n",
+  "type": "object",
+  "definitions": {
+    "name": {
+      "type": "string",
+      "description": "A name",
+      "minLength": 1
+    }
+  },
+  "properties": {
+    "givenName": {
+      "type": "string",
+      "description": "A name",
+      "minLength": 1
+    },
+    "familyName": {
+      "type": "string",
+      "description": "A name",
+      "minLength": 1
+    },
+    "birthday": {
+      "type": "string",
+      "format": "date",
+      "examples": [
+        "2001-12-14"
+      ]
+    },
+    "address": {
+      "$ref": "https://example.com/schemas/address"
+    },
+    "pet": {
+      "$ref": "pet.schema.json"
+    }
+  },
+  "required": [
+    "familyName"
+  ],
+  "additionalProperties": false
+}
