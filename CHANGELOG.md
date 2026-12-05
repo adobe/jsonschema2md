@@ -1,3 +1,10 @@
+# [8.10.0](https://github.com/adobe/jsonschema2md/compare/v8.9.0...v8.10.0) (2026-12-05)
+
+
+### Features
+
+* **cli:** add --layout nested to organise pages into folders ([b338cdd](https://github.com/adobe/jsonschema2md/commit/b338cddb064527159d91d19de54ac35aed10cd88)), closes [#668](https://github.com/adobe/jsonschema2md/issues/668)
+
 # [8.9.0](https://github.com/adobe/jsonschema2md/compare/v8.8.0...v8.9.0) (2026-12-05)
 
 
