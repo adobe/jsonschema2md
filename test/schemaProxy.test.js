@@ -531,6 +531,32 @@ describe('Testing Schema Proxy', () => {
     assert.equal(proxied[id], undefined);
   });
 
+  it('Schema proxy tolerates malformed references', () => {
+    const warnings = [];
+    const { error } = console;
+    // eslint-disable-next-line no-console
+    console.error = (...args) => warnings.push(args.join(' '));
+    try {
+      const proxied = loader()('lenient.schema.json', {
+        definitions: { thing: { type: 'string' }, '100%': { type: 'integer' } },
+        properties: {
+          noslash: { $ref: '#definitions/thing' },
+          percent: { $ref: '#/definitions/100%' },
+          invalid: { $ref: 'http://[invalid' },
+        },
+      });
+
+      assert.equal(proxied.properties.noslash.type, 'string');
+      assert.equal(proxied.properties.percent.type, 'integer');
+      assert.deepEqual(proxied.properties.invalid, { $ref: 'http://[invalid' });
+    } finally {
+      // eslint-disable-next-line no-console
+      console.error = error;
+    }
+
+    assert.deepEqual(warnings, ['cannot resolve http://[invalid']);
+  });
+
   it('Schema proxy resolves relative references between schemas loaded without a path', () => {
     const myloader = loader();
     const proxied = myloader('a.schema.json', { properties: { x: { $ref: 'b.schema.json#/$defs/b' } } });
