@@ -426,4 +426,131 @@ describe('Testing Schema Proxy', () => {
 
     assert.deepEqual(proxied.properties.anything, { $ref: '#/definitions/anything' });
   });
+
+  it('Schema proxy resolves $anchor and $dynamicAnchor references', () => {
+    const proxied = loader()('anchors.schema.json', {
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      $id: 'https://example.com/schemas/anchors',
+      $defs: {
+        name: { $anchor: 'name', type: 'string' },
+        node: { $dynamicAnchor: 'node', type: 'object' },
+      },
+      properties: {
+        plain: { $ref: '#name' },
+        absolute: { $ref: 'https://example.com/schemas/anchors#name' },
+        dynamic: { $dynamicRef: '#node' },
+      },
+    });
+
+    assert.equal(proxied.properties.plain.type, 'string');
+    assert.equal(proxied.properties.absolute.type, 'string');
+    assert.equal(proxied.properties.dynamic.type, 'object');
+    assert.equal(proxied.properties.dynamic.$dynamicRef, '#node');
+  });
+
+  it('Schema proxy resolves $recursiveRef to the root of its schema resource', () => {
+    const proxied = loader()('tree.schema.json', {
+      $schema: 'https://json-schema.org/draft/2019-09/schema',
+      $id: 'https://example.com/schemas/tree',
+      $recursiveAnchor: true,
+      type: 'object',
+      properties: { children: { type: 'array', items: { $recursiveRef: '#' } } },
+    });
+
+    assert.equal(proxied.properties.children.items.type, 'object');
+    assert.equal(proxied.properties.children.items.properties.children.type, 'array');
+  });
+
+  it('Schema proxy unescapes JSON Pointers in references', () => {
+    const proxied = loader()('escapes.schema.json', {
+      $id: 'https://example.com/schemas/escapes',
+      $defs: {
+        'a/b': { type: 'string' },
+        'c~d': { type: 'integer' },
+        'e f': { type: 'boolean' },
+      },
+      properties: {
+        slash: { $ref: '#/$defs/a~1b' },
+        tilde: { $ref: '#/$defs/c~0d' },
+        space: { $ref: '#/$defs/e%20f' },
+      },
+    });
+
+    assert.equal(proxied.properties.slash.type, 'string');
+    assert.equal(proxied.properties.tilde.type, 'integer');
+    assert.equal(proxied.properties.space.type, 'boolean');
+  });
+
+  it('Schema proxy resolves references against the base URI of embedded relative $ids', () => {
+    const proxied = loader()('base.schema.json', {
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      $id: 'https://example.com/schemas/base',
+      $defs: {
+        child: {
+          $id: 'nested/child',
+          type: 'object',
+          properties: { sibling: { $ref: 'sibling' } },
+        },
+        sibling: { $id: 'nested/sibling', type: 'string' },
+      },
+      properties: {
+        absolute: { $ref: 'https://example.com/schemas/nested/child' },
+        relative: { $ref: 'nested/child' },
+      },
+    });
+
+    assert.equal(proxied.properties.absolute.type, 'object');
+    assert.equal(proxied.properties.relative.type, 'object');
+    assert.equal(proxied.$defs.child.properties.sibling.type, 'string');
+  });
+
+  it('Schema proxy uses draft-04 `id` as schema ID and anchor', () => {
+    const proxied = loader()('legacy.schema.json', {
+      $schema: 'http://json-schema.org/draft-04/schema#',
+      id: 'https://example.com/schemas/legacy',
+      definitions: { thing: { id: '#thing', type: 'string' } },
+      properties: {
+        anchored: { $ref: '#thing' },
+        pointed: { $ref: 'https://example.com/schemas/legacy#/definitions/thing' },
+      },
+    });
+
+    assert.equal(proxied[id], 'https://example.com/schemas/legacy');
+    assert.equal(proxied.properties.anchored[id], 'https://example.com/schemas/legacy');
+    assert.equal(proxied.properties.anchored.type, 'string');
+    assert.equal(proxied.properties.pointed.type, 'string');
+  });
+
+  it('Schema proxy ignores `id` in drafts that use `$id`', () => {
+    const proxied = loader()('modern.schema.json', {
+      $schema: 'http://json-schema.org/draft-07/schema#',
+      id: 'https://example.com/schemas/ignored',
+      properties: { x: { type: 'string' } },
+    });
+
+    assert.equal(proxied[id], undefined);
+  });
+
+  it('Schema proxy resolves relative references between schemas loaded without a path', () => {
+    const myloader = loader();
+    const proxied = myloader('a.schema.json', { properties: { x: { $ref: 'b.schema.json#/$defs/b' } } });
+    myloader('b.schema.json', { $defs: { b: { type: 'string' } } });
+
+    assert.equal(proxied.properties.x.type, 'string');
+  });
+
+  it('Schema proxy keeps keywords next to $ref in 2019-09 and later', () => {
+    const referenced = { $defs: { a: { type: 'string', description: 'referenced' } } };
+    const local = { $ref: '#/$defs/a', description: 'local' };
+    const modern = loader()('modern.schema.json', {
+      $schema: 'https://json-schema.org/draft/2020-12/schema', ...referenced, properties: { x: local },
+    });
+    const legacy = loader()('legacy.schema.json', {
+      $schema: 'http://json-schema.org/draft-07/schema#', ...structuredClone(referenced), properties: { x: { ...local } },
+    });
+
+    assert.equal(modern.properties.x.description, 'local');
+    assert.equal(modern.properties.x.type, 'string');
+    assert.equal(legacy.properties.x.description, 'referenced');
+  });
 });
