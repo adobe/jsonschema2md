@@ -61,6 +61,10 @@ export type GeneratedOutput = import("../types/api.js").GeneratedOutput;
  * the "Other Schemas" section and the version note of the README.
  * @param {boolean} [options.singleFile=false] - (optional) Generate a single Markdown file
  * per schema, inlining all property documentation instead of creating separate files.
+ * @param {"flat" | "nested"} [options.layout="flat"] - (optional) Where to put the Markdown
+ * files: all in the output directory (`flat`), or the files of the sub-schemas of each
+ * top-level schema in a folder named like the top-level schema, e.g. `order/properties-items.md`
+ * instead of `order-properties-items.md` (`nested`). Cannot be combined with `singleFile`.
  * @param {number} [options.headingLevel=1] - (optional) Level of the top heading of each
  * Markdown file, an integer from 1 to 6. All other headings are moved down by the same
  * number of levels, but not below level 6.
@@ -87,6 +91,7 @@ export declare function jsonschema2md(schema: JsonSchema | SchemaFiles, options:
     header?: boolean;
     skipProperties?: string[];
     singleFile?: boolean;
+    layout?: "flat" | "nested";
     headingLevel?: number;
 }): GeneratedOutput;
 /**
