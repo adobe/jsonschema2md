@@ -87,9 +87,18 @@ With the `--skip` (or `-s`) parameter you can leave out parts of the generated M
 - `proptable`: the table of properties of each object
 - `arrayfact`: the list of item schemas of tuple arrays, which are then described as `array`
 
+In the README:
+
+- `readmeheading`: the `# README` title
+- `readmeother`: the "Other Schemas" section with its "Objects" and "Arrays" lists
+- `readmeversion`: the "Version Note" section
+
 ```bash
 # mention the type of each property only once
 $ jsonschema2md -d examples/schemas -o examples/docs -s typesection
+
+# list only the top-level schemas in the README, under "## Top-level Schemas"
+$ jsonschema2md -d examples/schemas -o examples/docs -s readmeheading -s readmeother -s readmeversion
 ```
 
 ## Single file per schema
@@ -112,6 +121,14 @@ $ jsonschema2md -d schemas -o docs --exclude 'drafts/**' --exclude '**/*.scratch
 ```
 
 Quote the patterns so that your shell does not expand them. A leading `./` is ignored. Patterns are matched with Node.js' [`path.matchesGlob()`](https://nodejs.org/api/path.html#pathmatchesglobpath-pattern), where `*` and `**` do not match names starting with a dot. Excluded files are not loaded at all, so a `$ref` to an excluded schema cannot be resolved and causes a "cannot resolve" warning.
+
+## YAML schemas
+Schema files whose name ends in `.yaml` or `.yml` are read as YAML, all others as JSON. Repeat `--schema-extension` (or `-e`) to process files with several extensions. Examples in `<name>.example.1.yaml` (or `.yml`) files next to a schema are read as YAML, too. With `--schema-out` (or `-x`), schemas read from YAML are written back as YAML.
+
+```bash
+# document the YAML and JSON schemas in the schemas folder
+$ jsonschema2md -d schemas -e schema.yaml -e schema.json -o docs
+```
 
 ## Examples as YAML
 

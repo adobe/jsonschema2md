@@ -1,0 +1,29 @@
+# The same schema as ../yaml-json/person.schema.json, written in YAML
+$schema: http://json-schema.org/draft-07/schema#
+$id: https://example.com/schemas/person
+title: Person
+description: |
+  A person, described in YAML.
+
+  The description spans *multiple* lines.
+type: object
+definitions:
+  name: &name
+    type: string
+    description: A name
+    minLength: 1
+properties:
+  givenName: *name
+  familyName: *name
+  birthday:
+    type: string
+    format: date
+    examples:
+      - 2001-12-14
+  address:
+    $ref: https://example.com/schemas/address
+  pet:
+    $ref: pet.schema.yml
+required:
+  - familyName
+additionalProperties: false

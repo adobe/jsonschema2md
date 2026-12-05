@@ -113,9 +113,9 @@ describe('Testing Markdown Builder: joined references', () => {
 
   it('links to a referenced schema instead of inlining its composition', () => {
     assertMarkdown(results['joinref-properties-ids-block'])
-      .contains('* [Core identifiers](joinref-properties-ids-block-allof-core-identifiers.md "check type definition")')
+      .contains('* [Core identifiers](joinref-definitions-core-identifiers.md "check type definition")')
       .doesNotContain('Has alias');
-    assertMarkdown(results['joinref-properties-ids-block-allof-core-identifiers'])
+    assertMarkdown(results['joinref-definitions-core-identifiers'])
       .contains('* [Has alias](joinref-definitions-core-identifiers-anyof-has-alias.md "check type definition")');
   });
 

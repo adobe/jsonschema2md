@@ -111,6 +111,18 @@ describe('Testing Public API', () => {
       assert.ok(!result.readme.content.includes('simple#/properties/refnamed'));
     });
 
+    it('do not change the pages when parts of the README are skipped', async () => {
+      const files = await readdirpPromise(path.resolve(examplesDir, 'schemas'), {
+        fileFilter: (f) => f.path.endsWith('.schema.json'),
+      });
+      const pages = (skipProperties) => jsonschema2md(
+        files.map(({ basename, fullPath }) => ({ fileName: basename, fullPath })),
+        { includeReadme: true, skipProperties },
+      ).markdown.map(({ fileName, content }) => [fileName, content]);
+
+      assert.deepStrictEqual(pages(['readmeheading', 'readmeother', 'readmeversion']), pages([]));
+    });
+
     it('only link to existing pages in the checked-in docs', async () => {
       const docsDir = path.resolve(examplesDir, 'docs');
       const readme = await fs.readFile(path.resolve(docsDir, 'README.md'), 'utf-8');
@@ -258,7 +270,7 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
     });
     assert.strictEqual(result.readme, undefined);
     assert.strictEqual(result.schema.length, 3);
-    assert.strictEqual(result.markdown.length, 28);
+    assert.strictEqual(result.markdown.length, 27);
 
     assertMarkdown(result.markdown.find(({ fileName }) => fileName === 'simple.md').markdownAst)
       .contains('[simple.schema.json](/my-custom-path-to-schema/simple.schema.json "open original schema")');
@@ -330,6 +342,16 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
       .contains('## baz')
       .contains('## examples')
       .contains('A simple string.');
+  });
+
+  it('Public API names the YAML file that cannot be parsed', async () => {
+    // .YML: YAML files are recognized regardless of the case of their extension
+    const fullPath = path.resolve(__dirname, '..', 'tmp', 'broken.schema.YML');
+    await fs.outputFile(fullPath, 'title: Broken\ntitle: Twice\n');
+    assert.throws(
+      () => jsonschema2md([{ fileName: 'broken.schema.YML', fullPath }], { includeReadme: false }),
+      (e) => e.message.startsWith(`${fullPath}: duplicated mapping key`),
+    );
   });
 
   it('Public API with invalid schema', async () => {
@@ -411,5 +433,23 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
     })), { includeReadme: false });
 
     assert.strictEqual(result.markdown.filter(({ fileName }) => /^level\d+\.md$/.test(fileName)).length, depth);
+  });
+
+  it('generates the same pages with and without README for local $refs', () => {
+    const schema = () => ({
+      $id: 'https://example.com/extending',
+      definitions: {
+        third: { type: 'object', properties: { c: { type: 'string' } } },
+      },
+      allOf: [{ $ref: '#/definitions/third' }],
+    });
+    const pages = (includeReadme) => jsonschema2md(schema(), { includeReadme }).markdown
+      .filter(({ fileName }) => fileName !== 'README.md')
+      .map(({ fileName, content }) => [fileName, content]);
+
+    const withReadme = pages(true);
+    assert.deepStrictEqual(withReadme, pages(false));
+    const [, third] = withReadme.find(([fileName]) => fileName === 'definition-definitions-third.md');
+    assert.ok(third.includes('https://example.com/extending#/definitions/third'));
   });
 });
