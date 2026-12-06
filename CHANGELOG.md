@@ -1,3 +1,15 @@
+# [9.0.0](https://github.com/adobe/jsonschema2md/compare/v8.14.0...v9.0.0) (2026-12-06)
+
+
+* feat(schema)!: read schemas without a published draft as 2020-12 ([b4e5a8c](https://github.com/adobe/jsonschema2md/commit/b4e5a8c343b0479532cbb0943d13d6e180aeb45b))
+
+
+### BREAKING CHANGES
+
+* schemas without `$schema` (or with an unknown one) are read as JSON Schema 2020-12 instead of draft-07. Keywords next to `$ref` are no longer replaced by the referenced schema, and an `$id` next to `$ref` defines a schema resource. Declare `"$schema": "http://json-schema.org/draft-07/schema#"` to keep the previous behavior.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
 # [8.14.0](https://github.com/adobe/jsonschema2md/compare/v8.13.0...v8.14.0) (2026-12-06)
 
 
