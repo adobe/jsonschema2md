@@ -1,15 +1,21 @@
 /**
- * The JSON Schema dialect that a `$schema` URI declares, if it is one of the published drafts.
+ * The dialect of schemas that declare no `$schema`, or one that is not a published draft.
+ */
+export declare const defaultdialect = "2020-12";
+/**
+ * The JSON Schema dialect that a `$schema` URI declares.
  * @param {unknown} uri
- * @returns {string | undefined} `draft-03` to `draft-07`, `2019-09` or `2020-12`
+ * @returns {string | undefined} `draft-03` to `draft-07`, `2019-09` or `2020-12`, which is also
+ * assumed for other URIs, like that of the OpenAPI 3.1 dialect. `undefined` if `uri` is not a
+ * string, as the schema then has the dialect of the schema around it.
  */
 export declare function dialectof(uri: unknown): string | undefined;
 /**
  * From 2019-09, `$ref` applies next to its sibling keywords instead of replacing its schema.
- * Schemas without a known `$schema` keep the earlier behavior.
- * @param {string | undefined} dialect
+ * Only schemas that declare draft-07 or earlier keep the earlier behavior.
+ * @param {string | undefined} dialect `undefined` for schemas without a declared dialect
  */
-export declare function ismodern(dialect: string | undefined): dialect is "2019-09" | "2020-12";
+export declare function ismodern(dialect: string | undefined): boolean;
 /**
  * The URI-reference that a schema declares as its ID: `$id`, or `id` up to draft-04.
  * Many schemas that declare draft-04 use `$id` anyway, so that is the fallback.

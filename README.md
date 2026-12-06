@@ -8,7 +8,7 @@ These tools have been introduced by Adobe to document Adobe's Experience Data Mo
 
 ## JSON Schema Support
 
-`jsonschema2md` is developed against JSON Schema `2020-12`, but not the full vocabulary is supported. Schemas using earlier drafts, back to draft-04, are documented as well. Please check the [detailed list of JSON Schema keywords supported by `jsonschema2md`](schemasupport.md). This list is updated by our tests.
+`jsonschema2md` is developed against JSON Schema `2020-12`, but not the full vocabulary is supported. Schemas using earlier drafts, back to draft-04, are documented as well. Schemas that don't declare one of the published drafts in `$schema`, or declare none at all, are read as `2020-12`. This includes dialects based on it, like that of OpenAPI 3.1. So keywords next to a `$ref` apply as well. For schemas written for draft-07 or earlier, where `$ref` replaces the keywords next to it, declare that draft in `$schema`. Please check the [detailed list of JSON Schema keywords supported by `jsonschema2md`](schemasupport.md). This list is updated by our tests.
 
 ## Requirements
 
