@@ -1,3 +1,15 @@
+# [8.11.0](https://github.com/adobe/jsonschema2md/compare/v8.10.0...v8.11.0) (2026-12-06)
+
+
+### Bug Fixes
+
+* **schema:** let referenced subschemas win over $ref siblings for now ([b07b026](https://github.com/adobe/jsonschema2md/commit/b07b0260c4a1e7e8524107d80c6778c7d48e7a9a)), closes [#824](https://github.com/adobe/jsonschema2md/issues/824) [#825](https://github.com/adobe/jsonschema2md/issues/825)
+
+
+### Features
+
+* **schema:** resolve references like JSON Schema 2020-12 ([3a2009b](https://github.com/adobe/jsonschema2md/commit/3a2009b1d758e884f88ae4c00355021369f67ac0))
+
 # [8.10.0](https://github.com/adobe/jsonschema2md/compare/v8.9.0...v8.10.0) (2026-12-05)
 
 
