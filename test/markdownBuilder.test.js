@@ -848,7 +848,13 @@ describe('Testing Markdown Builder: 2020-12 keywords and earlier forms', () => {
         strict: { type: 'array', unevaluatedItems: false },
         extra: { type: 'object', unevaluatedProperties: { title: 'Extra', type: 'string' } },
         labels: { type: 'object', propertyNames: { title: 'Label Name', type: 'string' } },
+        customer: {
+          $ref: '#/$defs/person',
+          description: 'A customer',
+          properties: { number: { type: 'integer' } },
+        },
       },
+      $defs: { person: { title: 'Person', type: 'object', properties: { name: { type: 'string' } } } },
       dependentRequired: { credit_card: ['billing_address', 'name'] },
       dependentSchemas: { bank_account: { title: 'Bank', type: 'object' } },
       unevaluatedProperties: false,
@@ -890,6 +896,18 @@ describe('Testing Markdown Builder: 2020-12 keywords and earlier forms', () => {
       .doesNotContain('undefined.md');
   });
 
+  it('renders keywords with subschemas next to $ref like allOf, on their own page', () => {
+    assertMarkdown(results.modern)
+      .contains('| [customer](#customer) | Merged ');
+    assertMarkdown(results['modern-properties-customer'])
+      .contains('A customer')
+      .contains('all of\n\n* [Person](modern-defs-person.md "check type definition")')
+      .contains('[number](#number)');
+    assertMarkdown(results['modern-defs-person'])
+      .contains('[name](#name)')
+      .doesNotContain('[number](#number)');
+  });
+
   it('renders contains without minContains or maxContains', () => {
     assertMarkdown(results['modern-properties-tags'])
       .contains('**contains**: this array must contain at least one item that validates against the schema: [Tag](modern-properties-tags-tag.md');
@@ -906,7 +924,7 @@ describe('Testing Markdown Builder: 2020-12 keywords and earlier forms', () => {
       .contains('**unevaluated properties**: all properties that no other keyword evaluates, including in subschemas, must validate against the schema: [Extra](');
     assertMarkdown(results.modern)
       .contains('**unevaluated properties**: this object may not have properties other than the ones evaluated by other keywords')
-      .contains('| Can be instantiated | No         | Unknown status | No           | Forbidden         | Forbidden             |');
+      .contains('| Unknown status | No           | Forbidden         | Forbidden             |');
   });
 
   it('renders dependentRequired, dependentSchemas and both forms of dependencies', () => {

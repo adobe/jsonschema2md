@@ -580,19 +580,34 @@ describe('Testing Schema Proxy', () => {
     assert.equal(legacy.properties.x.description, 'referenced');
   });
 
-  it('Schema proxy keeps the subschemas of the referenced schema next to $ref', () => {
+  it('Schema proxy treats keywords with subschemas next to $ref like allOf in 2019-09 and later', () => {
     const myloader = loader();
     const a = myloader('a.schema.json', {
       $schema: 'https://json-schema.org/draft/2020-12/schema',
       properties: {
         ext: { $ref: 'b.schema.json', description: 'local', properties: { extra: { type: 'number' } } },
+        both: { $ref: 'b.schema.json', allOf: [{ required: ['orig'] }], $defs: { d: { type: 'string' } } },
       },
+    });
+    const legacy = myloader('legacy.schema.json', {
+      $schema: 'http://json-schema.org/draft-07/schema#',
+      properties: { ext: { $ref: 'b.schema.json', properties: { extra: { type: 'number' } } } },
     });
     const b = myloader('b.schema.json', { properties: { orig: { type: 'string' } } });
 
-    assert.equal(a.properties.ext.description, 'local');
-    assert.deepEqual(Object.keys(a.properties.ext.properties), ['orig']);
-    assert.equal(a.properties.ext.properties.orig[slug], 'b-properties-orig');
+    const { ext, both } = a.properties;
+    assert.equal(ext.$ref, undefined);
+    assert.equal(ext.description, 'local');
+    assert.deepEqual(Object.keys(ext.properties), ['extra']);
+    assert.equal(ext.properties.extra[slug], 'a-properties-ext-properties-extra');
+    assert.equal(ext.allOf.length, 1);
+    assert.equal(ext.allOf[0][slug], 'b');
+    assert.deepEqual(Object.keys(ext.allOf[0].properties), ['orig']);
     assert.equal(b.properties.orig[slug], 'b-properties-orig');
+    assert.deepEqual(both.allOf.map((schema) => schema.required), [undefined, ['orig']]);
+    assert.equal(both.$defs.d.type, 'string');
+
+    assert.equal(legacy.properties.ext.$ref, 'b.schema.json');
+    assert.deepEqual(Object.keys(legacy.properties.ext.properties), ['orig']);
   });
 });

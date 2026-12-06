@@ -29,6 +29,14 @@
     "billing": {
       "$ref": "#/$defs/billing"
     },
+    "customer": {
+      "$ref": "#/$defs/person",
+      "description": "A person who also has a customer number.",
+      "properties": {
+        "customer_number": { "type": "integer" }
+      },
+      "required": ["customer_number"]
+    },
     "labels": {
       "type": "object",
       "description": "Labels with lowercase names.",
@@ -37,6 +45,13 @@
     }
   },
   "$defs": {
+    "person": {
+      "title": "Person",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" }
+      }
+    },
     "billing": {
       "title": "Billing",
       "type": "object",
