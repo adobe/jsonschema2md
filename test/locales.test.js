@@ -18,7 +18,8 @@ import i, { i18nConfig } from 'es2015-i18n-tag';
 import { extractKeys, extractTranslationKeys } from '../lib/locales/extract.js';
 
 const { default: i18n } = i;
-const localesDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../lib/locales');
+const testDir = path.dirname(fileURLToPath(import.meta.url));
+const localesDir = path.resolve(testDir, '../lib/locales');
 const translations = (locale) => fs.readJsonSync(path.resolve(localesDir, `${locale}.json`)).translations;
 const placeholders = (s) => (s.match(/\$\{\d+\}/g) || []).sort();
 const missingIn = (translated, keys) => keys.filter((key) => !Object.hasOwn(translated, key));
@@ -36,6 +37,16 @@ describe('Testing translation key extraction', () => {
     i18nConfig({ group: 'extract-test', translations: { [keys[1]]: '${0} Bestandteile, ${1}' } });
     const tag = i18n('extract-test', 'extract-test');
     assert.strictEqual(tag`Has ${3}:n items, ${'nested'}`, '3 Bestandteile, nested');
+  });
+
+  it('names the file that cannot be parsed', async () => {
+    const dir = path.resolve(testDir, '../tmp/locales-test');
+    await fs.outputFile(path.resolve(dir, 'broken.js'), 'const a = i18n`ok`;\nconst b = ;\n');
+    try {
+      await assert.rejects(extractTranslationKeys(dir), { message: /^broken\.js: Unexpected token/ });
+    } finally {
+      await fs.remove(dir);
+    }
   });
 
   it('every key used in lib/ exists in en_US.json', async () => {
