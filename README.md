@@ -70,6 +70,13 @@ In some cases you do not need a header because it does not provide any useful in
 $ jsonschema2md -d examples/schemas -o examples/docs -v 06 -h false
 ```
 
+## Custom properties
+The header of each page tells whether the schema allows custom properties. As in [Adobe XDM](https://github.com/adobe/xdm/blob/master/docs/extensions.md), a schema allows them if it lists `{ "$ref": "https://ns.adobe.com/xdm/common/extensible.schema.json#/definitions/@context" }` in its `allOf`. With `--custom-properties-ref` you can use another `$ref` instead. Repeat it to accept several, or pass an empty value (`--custom-properties-ref ''`) so that no schema allows custom properties. The `$ref` is only a marker, so it causes no "cannot resolve" warning if it cannot be resolved. In the API, use the `customPropertiesRef` option, a string or an array of strings.
+
+```bash
+$ jsonschema2md -d schemas -o docs --custom-properties-ref 'https://example.com/schemas/extensible#/definitions/custom'
+```
+
 ## Disable titles in links
 By default, links in the generated Markdown carry a title (for example `[foo](foo.md "https://example.com/schema#/properties/foo")`), which most renderers show as a tooltip. With `--link-titles false` (or `-t false`) the titles are left out.
 
