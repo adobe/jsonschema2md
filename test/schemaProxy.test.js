@@ -615,6 +615,30 @@ describe('Testing Schema Proxy', () => {
     assert.equal(legacy.properties.x.description, 'referenced');
   });
 
+  it('Schema proxy reads schemas that declare no published draft as 2020-12', () => {
+    const schema = ($schema) => ({
+      $schema,
+      $defs: { a: { type: 'string', description: 'referenced' } },
+      properties: { x: { $ref: '#/$defs/a', description: 'local' } },
+    });
+    const description = ($schema) => loader()('s.schema.json', schema($schema)).properties.x.description;
+
+    assert.equal(description(undefined), 'local');
+    assert.equal(description('https://spec.openapis.org/oas/3.1/dialect/base'), 'local');
+    assert.equal(description('http://json-schema.org/schema#'), 'local');
+    assert.equal(description('http://json-schema.org/draft-07/schema#'), 'referenced');
+
+    // an embedded resource with its own `$schema` does not take the dialect of the one around it
+    const embedded = loader()('embedded.schema.json', {
+      ...schema('http://json-schema.org/draft-07/schema#'),
+      definitions: {
+        resource: { $id: 'https://example.com/resource', ...schema('https://spec.openapis.org/oas/3.1/dialect/base') },
+      },
+    });
+    assert.equal(embedded.properties.x.description, 'referenced');
+    assert.equal(embedded.definitions.resource.properties.x.description, 'local');
+  });
+
   it('Schema proxy treats keywords with subschemas next to $ref like allOf in 2019-09 and later', () => {
     const myloader = loader();
     const a = myloader('a.schema.json', {
