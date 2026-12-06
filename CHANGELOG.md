@@ -1,3 +1,17 @@
+# [8.13.0](https://github.com/adobe/jsonschema2md/compare/v8.12.0...v8.13.0) (2026-12-06)
+
+
+### Bug Fixes
+
+* **markdown:** show schema IDs, JSON Pointers and untitled schemas correctly ([3eb749c](https://github.com/adobe/jsonschema2md/commit/3eb749caa7b19fe594d806646795ad63dba7f1f6))
+* **schema:** append $ref to allOf so anchors in allOf still resolve ([f384e60](https://github.com/adobe/jsonschema2md/commit/f384e60384c8b636aaaf0ff93a4d5abea9c18e9a))
+* **writer:** keep subdirectories when writing schemas with -x ([d046298](https://github.com/adobe/jsonschema2md/commit/d0462985a21371d3b6a0f05f3214bd014c74de8b)), closes [#822](https://github.com/adobe/jsonschema2md/issues/822)
+
+
+### Features
+
+* **schema:** document keywords with subschemas next to $ref like allOf ([0573fe6](https://github.com/adobe/jsonschema2md/commit/0573fe606ccb6be36525e41dff286ef0f335afcd)), closes [#824](https://github.com/adobe/jsonschema2md/issues/824) [#825](https://github.com/adobe/jsonschema2md/issues/825)
+
 # [8.12.0](https://github.com/adobe/jsonschema2md/compare/v8.11.0...v8.12.0) (2026-12-06)
 
 
