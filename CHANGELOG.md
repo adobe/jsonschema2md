@@ -1,3 +1,15 @@
+# [8.12.0](https://github.com/adobe/jsonschema2md/compare/v8.11.0...v8.12.0) (2026-12-06)
+
+
+### Bug Fixes
+
+* **markdown:** render boolean schemas in tuples inline ([6abc00a](https://github.com/adobe/jsonschema2md/commit/6abc00ad64ca260da91f93f9936f8ae05d9e6768)), closes [#827](https://github.com/adobe/jsonschema2md/issues/827) [#828](https://github.com/adobe/jsonschema2md/issues/828)
+
+
+### Features
+
+* **markdown:** document JSON Schema 2020-12 keywords ([b611215](https://github.com/adobe/jsonschema2md/commit/b6112154993e687be64763cb274915266355aca2))
+
 # [8.11.0](https://github.com/adobe/jsonschema2md/compare/v8.10.0...v8.11.0) (2026-12-06)
 
 
