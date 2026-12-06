@@ -19,11 +19,11 @@ This is an example schema that uses types defined in other schemas.
 | Property                            | Type      | Required | Nullable       | Defined by                                                                                                                    |
 | :---------------------------------- | :-------- | :------- | :------------- | :---------------------------------------------------------------------------------------------------------------------------- |
 | [refabstract](#refabstract)         | `object`  | Required | cannot be null | [Complex References](abstract-definitions-first.md "https://example.com/schemas/complex#/properties/refabstract")             |
-| [refnamed](#refnamed)               | `object`  | Optional | cannot be null | [Complex References](simple.md "https://example.com/schemas/simple#/properties/refnamed")                                     |
-| [refrefed](#refrefed)               | `object`  | Optional | cannot be null | [Complex References](simple.md "https://example.com/schemas/simple#/properties/refrefed")                                     |
+| [refnamed](#refnamed)               | `object`  | Optional | cannot be null | [Complex References](simple.md "https://example.com/schemas/simple")                                                          |
+| [refrefed](#refrefed)               | `object`  | Optional | cannot be null | [Complex References](simple.md "https://example.com/schemas/simple")                                                          |
 | [refobj](#refobj)                   | `object`  | Optional | cannot be null | [Complex References](complex-properties-refobj.md "https://example.com/schemas/complex#/properties/refobj")                   |
 | [refnestedobj](#refnestedobj)       | `object`  | Optional | cannot be null | [Complex References](complex-properties-refnestedobj.md "https://example.com/schemas/complex#/properties/refnestedobj")       |
-| [reflocalfile](#reflocalfile)       | `object`  | Optional | cannot be null | [Complex References](simple.md "https://example.com/schemas/simple#/properties/reflocalfile")                                 |
+| [reflocalfile](#reflocalfile)       | `object`  | Optional | cannot be null | [Complex References](simple.md "https://example.com/schemas/simple")                                                          |
 | [reflocalfiledef](#reflocalfiledef) | `object`  | Optional | cannot be null | [Complex References](complex-properties-reflocalfiledef.md "https://example.com/schemas/complex#/properties/reflocalfiledef") |
 | [or](#or)                           | Merged    | Optional | cannot be null | [Complex References](complex-properties-or.md "https://example.com/schemas/complex#/properties/or")                           |
 | [and](#and)                         | Merged    | Optional | cannot be null | [Complex References](complex-properties-and.md "https://example.com/schemas/complex#/properties/and")                         |
@@ -62,7 +62,7 @@ This is a *very* simple example of a JSON schema. There is only one property.
 
 * cannot be null
 
-* defined in: [Complex References](simple.md "https://example.com/schemas/simple#/properties/refnamed")
+* defined in: [Complex References](simple.md "https://example.com/schemas/simple")
 
 ### refnamed Type
 
@@ -80,7 +80,7 @@ This is a *very* simple example of a JSON schema. There is only one property.
 
 * cannot be null
 
-* defined in: [Complex References](simple.md "https://example.com/schemas/simple#/properties/refrefed")
+* defined in: [Complex References](simple.md "https://example.com/schemas/simple")
 
 ### refrefed Type
 
@@ -134,7 +134,7 @@ This is a *very* simple example of a JSON schema. There is only one property.
 
 * cannot be null
 
-* defined in: [Complex References](simple.md "https://example.com/schemas/simple#/properties/reflocalfile")
+* defined in: [Complex References](simple.md "https://example.com/schemas/simple")
 
 ### reflocalfile Type
 

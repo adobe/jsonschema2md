@@ -16,9 +16,9 @@ https://example.com/schemas/complex#/properties/refobj
 
 # refobj Properties
 
-| Property    | Type     | Required | Nullable       | Defined by                                                                                             |
-| :---------- | :------- | :------- | :------------- | :----------------------------------------------------------------------------------------------------- |
-| [foo](#foo) | `object` | Optional | cannot be null | [Complex References](simple.md "https://example.com/schemas/simple#/properties/refobj/properties/foo") |
+| Property    | Type     | Required | Nullable       | Defined by                                                           |
+| :---------- | :------- | :------- | :------------- | :------------------------------------------------------------------- |
+| [foo](#foo) | `object` | Optional | cannot be null | [Complex References](simple.md "https://example.com/schemas/simple") |
 
 ## foo
 
@@ -32,7 +32,7 @@ This is a *very* simple example of a JSON schema. There is only one property.
 
 * cannot be null
 
-* defined in: [Complex References](simple.md "https://example.com/schemas/simple#/properties/refobj/properties/foo")
+* defined in: [Complex References](simple.md "https://example.com/schemas/simple")
 
 ### foo Type
 

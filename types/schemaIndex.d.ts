@@ -19,6 +19,16 @@ export declare function ismodern(dialect: string | undefined): dialect is "2019-
  */
 export declare function idof(schema: any, dialect: string | undefined): string | undefined;
 /**
+ * Escapes a reference token for a JSON Pointer, e.g. `a/b` gives `a~1b`.
+ * @param {string} token
+ */
+export declare function escapetoken(token: string): string;
+/**
+ * Unescapes a reference token of a JSON Pointer, e.g. `a~1b` gives `a/b`.
+ * @param {string} token
+ */
+export declare function unescapetoken(token: string): string;
+/**
  * The tokens of the JSON Pointer in a URI fragment, e.g. `/$defs/a~1b` gives `$defs`, `a/b`.
  * @param {string} fragment percent-encoded, without `#`
  * @returns {string[]}
@@ -46,4 +56,9 @@ export declare function createindex(): {
     base: (schema: object) => any;
     /** @param {object} schema the raw schema */
     dialect: (schema: object) => any;
+    /**
+     * The absolute URI of the schema resource that a schema is the root of, if it declared an ID
+     * @param {object} schema the raw schema
+     */
+    id: (schema: object) => any;
 };

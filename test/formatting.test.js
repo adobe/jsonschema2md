@@ -40,6 +40,20 @@ describe('Testing formatting tools: gettitle', () => {
       'Untitled string in Hello world schema',
     );
   });
+  it('returns type without title if no schema around has one', () => {
+    assert.strictEqual(gentitle([undefined], 'object'), 'Untitled object');
+    assert.strictEqual(gentitle([undefined, undefined], 'string'), 'Untitled string');
+  });
+  it('returns the outermost title if the root schema has none', () => {
+    assert.strictEqual(
+      gentitle([undefined, 'children', undefined], 'object'),
+      'Untitled object in children',
+    );
+    assert.strictEqual(
+      gentitle([undefined, 'children', undefined]),
+      'Untitled undefined type in children',
+    );
+  });
   it('returns title with for undefined type', () => {
     assert.strictEqual(
       gentitle(['Hello world schema', undefined]),

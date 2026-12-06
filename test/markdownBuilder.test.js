@@ -243,6 +243,40 @@ value: Maximum
   });
 });
 
+describe('Testing Markdown Builder: identifiers', () => {
+  let results;
+
+  before(() => {
+    const schema = loader()('ids.schema.json', {
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      $id: 'https://example.com/schemas/ids',
+      type: 'object',
+      properties: {
+        'a/b': { type: 'object', properties: { c: { type: 'string' } } },
+        item: { $ref: 'item' },
+      },
+      $defs: {
+        item: { $id: 'item', type: 'object', properties: { name: { type: 'string' } } },
+      },
+    });
+    results = build({ header: true })(traverse([schema]));
+  });
+
+  it('shows the JSON Pointer to a property with `/` in its name escaped', () => {
+    assertMarkdown(results['ids-properties-ab'])
+      .contains('https://example.com/schemas/ids#/properties/a~1b')
+      .contains('a/b Properties');
+  });
+
+  it('shows relative $ids resolved, and JSON Pointers from the schema resource', () => {
+    assertMarkdown(results.ids)
+      .contains('{"$ref":"https://example.com/schemas/item"}')
+      .contains('[Untitled schema](ids-defs-item.md "https://example.com/schemas/item")');
+    assertMarkdown(results['ids-defs-item-properties-name'])
+      .contains('https://example.com/schemas/item#/properties/name');
+  });
+});
+
 describe('Testing Markdown Builder: Skip titles', () => {
   let results;
   let defaults;
@@ -255,13 +289,13 @@ describe('Testing Markdown Builder: Skip titles', () => {
 
   it('Links have titles by default', () => {
     assertMarkdown(defaults.complete)
-      .contains('[Complete JSON Schema](complete-properties-foo.md "undefined#/properties/foo")');
+      .contains('[Complete JSON Schema](complete-properties-foo.md "complete.schema.json#/properties/foo")');
   });
 
   it('Links have no titles', () => {
     assertMarkdown(results.complete)
       .contains('[Complete JSON Schema](complete-properties-foo.md)')
-      .doesNotContain('[Complete JSON Schema](complete-properties-foo.md "undefined#/properties/foo")');
+      .doesNotContain('[Complete JSON Schema](complete-properties-foo.md "complete.schema.json#/properties/foo")');
   });
 });
 
@@ -392,8 +426,8 @@ describe('Testing Markdown Builder: additionalprops', () => {
 
   it('Arrays Schema looks OK', () => {
     assertMarkdown(results.arrays)
-      .contains('**minimum number of contained items**: this array may not contain fewer than 1 items that validate against the schema: [Untitled boolean in undefined](arrays-contains.md "check type definition")')
-      .contains('**maximum number of contained items**: this array may not contain more than 9 items that validate against the schema: [Untitled boolean in undefined](arrays-contains.md "check type definition")')
+      .contains('**minimum number of contained items**: this array may not contain fewer than 1 items that validate against the schema: [Untitled boolean](arrays-contains.md "check type definition")')
+      .contains('**maximum number of contained items**: this array may not contain more than 9 items that validate against the schema: [Untitled boolean](arrays-contains.md "check type definition")')
       .contains('**unique items**: all items in this array must be unique. Duplicates are not allowed.');
   });
 });

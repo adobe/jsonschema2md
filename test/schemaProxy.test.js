@@ -17,7 +17,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import s from '../lib/symbols.js';
 import loader from '../lib/schemaProxy.js';
-import { gentitle } from '../lib/formattingTools.js';
+import { gentitle, schemaref } from '../lib/formattingTools.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -502,6 +502,41 @@ describe('Testing Schema Proxy', () => {
     assert.equal(proxied.properties.absolute.type, 'object');
     assert.equal(proxied.properties.relative.type, 'object');
     assert.equal(proxied.$defs.child.properties.sibling.type, 'string');
+  });
+
+  it('Schema proxy shows relative $ids resolved against the base URI', () => {
+    const load = loader();
+    const proxied = load('base.schema.json', {
+      $id: 'https://example.com/schemas/base',
+      definitions: {
+        child: { $id: 'nested/child', type: 'object', properties: { name: { type: 'string' } } },
+      },
+      properties: { child: { $ref: 'nested/child' } },
+    });
+    const local = load('local.schema.json', { $id: 'local', type: 'object' });
+
+    const childid = 'https://example.com/schemas/nested/child';
+    assert.equal(proxied.definitions.child[id], childid);
+    assert.equal(proxied.properties.child[id], childid);
+    assert.equal(schemaref(proxied.definitions.child), childid);
+    assert.equal(schemaref(proxied.definitions.child.properties.name), `${childid}#/properties/name`);
+    assert.equal(schemaref(proxied.properties.child), childid);
+    // resolved against where the schema was loaded from only, so shown as declared
+    assert.equal(local[id], 'local');
+    assert.equal(schemaref(load('anonymous.schema.json', { type: 'object' })), 'anonymous.schema.json');
+  });
+
+  it('Schema proxy escapes `/` and `~` in JSON Pointers', () => {
+    const proxied = loader()('escaped.schema.json', {
+      properties: { 'a/b': { type: 'string' }, 'c~d': { type: 'integer' } },
+    });
+
+    const slash = proxied.properties['a/b'];
+    assert.equal(slash[pointer], '/properties/a~1b');
+    assert.equal(proxied.properties['c~d'][pointer], '/properties/c~0d');
+    assert.equal(proxied[resolve](slash[pointer]), slash);
+    assert.equal(slash[slug], 'escaped-properties-ab');
+    assert.equal(schemaref(slash), 'escaped.schema.json#/properties/a~1b');
   });
 
   it('Schema proxy uses draft-04 `id` as schema ID and anchor', () => {
