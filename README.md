@@ -49,7 +49,7 @@ Supported languages are:
 
 If you want to provide or improve a translation, please open a pull request. Translations are JSON files in [`lib/locales`](lib/locales), one per language, mapping each English source string to its translation:
 
-- [`lib/locales/en_US.json`](lib/locales/en_US.json) is the reference file that contains all translatable strings. It is updated by `node lib/locales/update.js`, which runs as part of `npm test` and adds any new strings found in `lib/`.
+- [`lib/locales/en_US.json`](lib/locales/en_US.json) is the reference file that contains all translatable strings. It is updated by `npm run update-locales`, which also runs as part of `npm test`, adds any new strings found in `lib/` and lists the ones that are no longer used. The tests check that every other language file translates all of these strings, so when you add a string to the code, add its translations as well.
 - To improve an existing translation, edit the values in its file, e.g. [`lib/locales/de.json`](lib/locales/de.json).
 - To add a new language, copy `en_US.json` to `lib/locales/<language>.json`, set `"locales"` to the language tag and translate the values. Keep the keys and placeholders such as `${0}` unchanged. Then add `<language>` to the choices of the `-l` option in [`lib/index.js`](lib/index.js) and to the list above.
 - Check the result with `node cli.js -d examples/schemas -o <outdir> -x - -l <language>`.
