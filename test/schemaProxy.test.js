@@ -580,19 +580,60 @@ describe('Testing Schema Proxy', () => {
     assert.equal(legacy.properties.x.description, 'referenced');
   });
 
-  it('Schema proxy keeps the subschemas of the referenced schema next to $ref', () => {
+  it('Schema proxy treats keywords with subschemas next to $ref like allOf in 2019-09 and later', () => {
     const myloader = loader();
     const a = myloader('a.schema.json', {
       $schema: 'https://json-schema.org/draft/2020-12/schema',
       properties: {
         ext: { $ref: 'b.schema.json', description: 'local', properties: { extra: { type: 'number' } } },
+        both: { $ref: 'b.schema.json', allOf: [{ required: ['orig'] }], $defs: { d: { type: 'string' } } },
       },
+    });
+    const legacy = myloader('legacy.schema.json', {
+      $schema: 'http://json-schema.org/draft-07/schema#',
+      properties: { ext: { $ref: 'b.schema.json', properties: { extra: { type: 'number' } } } },
     });
     const b = myloader('b.schema.json', { properties: { orig: { type: 'string' } } });
 
-    assert.equal(a.properties.ext.description, 'local');
-    assert.deepEqual(Object.keys(a.properties.ext.properties), ['orig']);
-    assert.equal(a.properties.ext.properties.orig[slug], 'b-properties-orig');
+    const { ext, both } = a.properties;
+    assert.equal(ext.$ref, undefined);
+    assert.equal(ext.description, 'local');
+    assert.deepEqual(Object.keys(ext.properties), ['extra']);
+    assert.equal(ext.properties.extra[slug], 'a-properties-ext-properties-extra');
+    assert.equal(ext.allOf.length, 1);
+    assert.equal(ext.allOf[0][slug], 'b');
+    assert.deepEqual(Object.keys(ext.allOf[0].properties), ['orig']);
+    assert.equal(both.allOf[1][slug], 'b');
     assert.equal(b.properties.orig[slug], 'b-properties-orig');
+    assert.deepEqual(both.allOf.map((schema) => schema.required), [['orig'], undefined]);
+    assert.equal(both.$defs.d.type, 'string');
+
+    assert.equal(legacy.properties.ext.$ref, 'b.schema.json');
+    assert.deepEqual(Object.keys(legacy.properties.ext.properties), ['orig']);
+  });
+
+  it('Schema proxy keeps the locations of allOf next to $ref in 2019-09 and later', () => {
+    const { error } = console;
+    const warnings = [];
+    console.error = (...args) => warnings.push(args.join(' '));
+    try {
+      const proxied = loader()('anchored.schema.json', {
+        $schema: 'https://json-schema.org/draft/2020-12/schema',
+        $defs: { base: { type: 'number' } },
+        properties: {
+          x: { $ref: '#/$defs/base', allOf: [{ $anchor: 'extra', type: 'integer' }] },
+          y: { $ref: '#extra' },
+          z: { $ref: '#/$defs/base', allOf: { type: 'integer' } },
+        },
+      });
+
+      const { x, y, z } = proxied.properties;
+      assert.deepEqual(x.allOf.map((schema) => schema.type), ['integer', 'number']);
+      assert.equal(y.type, 'integer');
+      assert.deepEqual(z.allOf.map((schema) => schema.type), ['number']);
+      assert.deepEqual(warnings, ['ignoring allOf that is not an array next to #/$defs/base']);
+    } finally {
+      console.error = error;
+    }
   });
 });

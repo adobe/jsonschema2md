@@ -16,12 +16,13 @@ This is an example schema that uses keywords introduced in JSON Schema 2019-09 a
 
 # Modern Properties
 
-| Property            | Type     | Required | Nullable       | Defined by                                                                                    |
-| :------------------ | :------- | :------- | :------------- | :-------------------------------------------------------------------------------------------- |
-| [point](#point)     | `array`  | Optional | cannot be null | [Modern](modern-properties-point.md "https://example.com/schemas/modern#/properties/point")   |
-| [tags](#tags)       | `array`  | Optional | cannot be null | [Modern](modern-properties-tags.md "https://example.com/schemas/modern#/properties/tags")     |
-| [billing](#billing) | `object` | Optional | cannot be null | [Modern](modern-defs-billing.md "https://example.com/schemas/modern#/properties/billing")     |
-| [labels](#labels)   | `object` | Optional | cannot be null | [Modern](modern-properties-labels.md "https://example.com/schemas/modern#/properties/labels") |
+| Property              | Type     | Required | Nullable       | Defined by                                                                                        |
+| :-------------------- | :------- | :------- | :------------- | :------------------------------------------------------------------------------------------------ |
+| [point](#point)       | `array`  | Optional | cannot be null | [Modern](modern-properties-point.md "https://example.com/schemas/modern#/properties/point")       |
+| [tags](#tags)         | `array`  | Optional | cannot be null | [Modern](modern-properties-tags.md "https://example.com/schemas/modern#/properties/tags")         |
+| [billing](#billing)   | `object` | Optional | cannot be null | [Modern](modern-defs-billing.md "https://example.com/schemas/modern#/properties/billing")         |
+| [customer](#customer) | Merged   | Optional | cannot be null | [Modern](modern-properties-customer.md "https://example.com/schemas/modern#/properties/customer") |
+| [labels](#labels)     | `object` | Optional | cannot be null | [Modern](modern-properties-labels.md "https://example.com/schemas/modern#/properties/labels")     |
 
 ## point
 
@@ -105,6 +106,28 @@ A credit card number requires a billing address, and a bank account its details.
 
 **unevaluated properties**: this object may not have properties other than the ones evaluated by other keywords, including in subschemas
 
+## customer
+
+A person who also has a customer number.
+
+`customer`
+
+* is optional
+
+* Type: merged type ([Details](modern-properties-customer.md))
+
+* cannot be null
+
+* defined in: [Modern](modern-properties-customer.md "https://example.com/schemas/modern#/properties/customer")
+
+### customer Type
+
+merged type ([Details](modern-properties-customer.md))
+
+all of
+
+* [Person](modern-defs-person.md "check type definition")
+
 ## labels
 
 Labels with lowercase names.
@@ -129,6 +152,36 @@ Labels with lowercase names.
 
 # Modern Definitions
 
+## Definitions group person
+
+Reference this group by using
+
+```json
+{"$ref":"https://example.com/schemas/modern#/$defs/person"}
+```
+
+| Property      | Type     | Required | Nullable       | Defined by                                                                                                         |
+| :------------ | :------- | :------- | :------------- | :----------------------------------------------------------------------------------------------------------------- |
+| [name](#name) | `string` | Optional | cannot be null | [Modern](modern-defs-person-properties-name.md "https://example.com/schemas/modern#/$defs/person/properties/name") |
+
+### name
+
+
+
+`name`
+
+* is optional
+
+* Type: `string`
+
+* cannot be null
+
+* defined in: [Modern](modern-defs-person-properties-name.md "https://example.com/schemas/modern#/$defs/person/properties/name")
+
+#### name Type
+
+`string`
+
 ## Definitions group billing
 
 Reference this group by using
@@ -139,7 +192,7 @@ Reference this group by using
 
 | Property                             | Type     | Required | Nullable       | Defined by                                                                                                                                 |
 | :----------------------------------- | :------- | :------- | :------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
-| [name](#name)                        | `string` | Optional | cannot be null | [Modern](modern-defs-billing-properties-name.md "https://example.com/schemas/modern#/$defs/billing/properties/name")                       |
+| [name](#name-1)                      | `string` | Optional | cannot be null | [Modern](modern-defs-billing-properties-name.md "https://example.com/schemas/modern#/$defs/billing/properties/name")                       |
 | [credit\_card](#credit_card)         | `string` | Optional | cannot be null | [Modern](modern-defs-billing-properties-credit_card.md "https://example.com/schemas/modern#/$defs/billing/properties/credit_card")         |
 | [billing\_address](#billing_address) | `string` | Optional | cannot be null | [Modern](modern-defs-billing-properties-billing_address.md "https://example.com/schemas/modern#/$defs/billing/properties/billing_address") |
 | [bank\_account](#bank_account)       | `string` | Optional | cannot be null | [Modern](modern-defs-billing-properties-bank_account.md "https://example.com/schemas/modern#/$defs/billing/properties/bank_account")       |
