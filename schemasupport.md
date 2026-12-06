@@ -1,18 +1,18 @@
 # JSON Schema Spec Coverage Report
 
-This report lists the keywords of the JSON Schema spec that are covered in the tests. The overall coverage is 94%
+This report lists the keywords of the JSON Schema spec that are covered in the tests. The overall coverage is 98%
 
 ## The JSON Schema Core Vocabulary
 
-Coverage for [The JSON Schema Core Vocabulary](https://json-schema.org/draft/2020-12/json-schema-core.html#section-8) is 55%.
+Coverage for [The JSON Schema Core Vocabulary](https://json-schema.org/draft/2020-12/json-schema-core.html#section-8) is 88%.
 
 | Keyword          | Supported |
 | :--------------- | :-------- |
-| `$anchor`        | No        |
+| `$anchor`        | Yes       |
 | `$comment`       | Yes       |
 | `$defs`          | Yes       |
-| `$dynamicAnchor` | No        |
-| `$dynamicRef`    | No        |
+| `$dynamicAnchor` | Yes       |
+| `$dynamicRef`    | Yes       |
 | `$id`            | Yes       |
 | `$ref`           | Yes       |
 | `$schema`        | Yes       |
