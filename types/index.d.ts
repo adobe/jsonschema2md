@@ -68,6 +68,12 @@ export type GeneratedOutput = import("../types/api.js").GeneratedOutput;
  * @param {number} [options.headingLevel=1] - (optional) Level of the top heading of each
  * Markdown file, an integer from 1 to 6. All other headings are moved down by the same
  * number of levels, but not below level 6.
+ * @param {string | string[]} [options.customPropertiesRef] - (optional) `$ref`, or list of
+ * `$ref`s, that allows custom properties when a schema lists it in its `allOf`, shown as
+ * "Custom Properties: Allowed" in the header. It is a marker that need not resolve, so it
+ * causes no "cannot resolve" warning. Defaults to the one of Adobe XDM,
+ * `https://ns.adobe.com/xdm/common/extensible.schema.json#/definitions/@context`. An empty
+ * string or list allows custom properties in no schema.
  * @returns {GeneratedOutput} List of raw markdown that were generated from input schema.
  */
 export declare function jsonschema2md(schema: JsonSchema | SchemaFiles, options: {
@@ -93,6 +99,7 @@ export declare function jsonschema2md(schema: JsonSchema | SchemaFiles, options:
     singleFile?: boolean;
     layout?: "flat" | "nested";
     headingLevel?: number;
+    customPropertiesRef?: string | string[];
 }): GeneratedOutput;
 /**
  * Main function used in the CLI.

@@ -292,6 +292,23 @@ describe('Integration Test', () => {
     });
   });
 
+  describe('CLI --custom-properties-ref', () => {
+    // examples/schemas/custom.schema.json lists the $ref of Adobe XDM in its allOf
+    const custom = async (...args) => {
+      await main(['-d', 'examples/schemas/custom.schema.json', '-o', 'tmp/custom.md', ...args]);
+      const page = await fs.readFile(path.resolve(__dirname, '..', 'tmp', 'custom.md'), 'utf-8');
+      const [titles, , values] = page.split('\n').filter((line) => line.startsWith('|'))
+        .map((row) => row.split('|').map((cell) => cell.trim()));
+      return values[titles.indexOf('Custom Properties')];
+    };
+
+    it('passes the $refs that allow custom properties', async () => {
+      assert.strictEqual(await custom(), 'Allowed');
+      assert.strictEqual(await custom('--custom-properties-ref', 'https://example.com/custom'), 'Forbidden');
+      assert.strictEqual(await custom('--custom-properties-ref', ''), 'Forbidden');
+    });
+  });
+
   describe('YAML schemas', () => {
     const tmp = path.resolve(__dirname, '..', 'tmp');
 

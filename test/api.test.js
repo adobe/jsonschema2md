@@ -542,6 +542,62 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
     });
   });
 
+  describe('Public API with customPropertiesRef', () => {
+    const xdm = 'https://ns.adobe.com/xdm/common/extensible.schema.json#/definitions/@context';
+    const marker = 'https://example.com/schemas/extensible#/definitions/custom';
+    const missing = 'https://example.com/schemas/missing';
+
+    // the "Custom Properties" fact of a schema that lists `ref` in its `allOf`
+    const generate = (ref, options) => {
+      const warnings = [];
+      /* eslint-disable no-console */
+      const { error } = console;
+      console.error = (...args) => warnings.push(args.join(' '));
+      try {
+        const { markdown } = jsonschema2md({
+          $id: 'https://example.com/schemas/custom',
+          type: 'object',
+          allOf: [{ $ref: ref }, { $ref: missing }],
+        }, { header: true, ...options });
+        const rows = markdown[0].content.split('\n').filter((line) => line.startsWith('|'));
+        const [titles, , values] = rows.map((row) => row.split('|').map((cell) => cell.trim()));
+        return { custom: values[titles.indexOf('Custom Properties')], warnings };
+      } finally {
+        console.error = error;
+      }
+      /* eslint-enable no-console */
+    };
+
+    it('allows custom properties with the $ref of Adobe XDM by default', () => {
+      const { custom, warnings } = generate(xdm, {});
+      assert.strictEqual(custom, 'Allowed');
+      assert.ok(!warnings.some((warning) => warning.includes(xdm)), warnings.join('\n'));
+      assert.ok(warnings.includes(`cannot resolve ${missing}`), warnings.join('\n'));
+    });
+
+    it('allows custom properties with the configured $refs only', () => {
+      assert.strictEqual(generate(marker, { customPropertiesRef: marker }).custom, 'Allowed');
+      assert.strictEqual(generate(marker, { customPropertiesRef: [xdm, marker] }).custom, 'Allowed');
+      const { custom, warnings } = generate(xdm, { customPropertiesRef: marker });
+      assert.strictEqual(custom, 'Forbidden');
+      assert.ok(warnings.includes(`cannot resolve ${xdm}`), warnings.join('\n'));
+    });
+
+    it('does not report the configured $ref if it cannot be resolved', () => {
+      const { warnings } = generate(marker, { customPropertiesRef: [marker] });
+      assert.ok(!warnings.some((warning) => warning.includes(marker)), warnings.join('\n'));
+      assert.ok(warnings.includes(`cannot resolve ${missing}`), warnings.join('\n'));
+    });
+
+    it('allows custom properties in no schema if empty', () => {
+      ['', [], ['']].forEach((customPropertiesRef) => {
+        const { custom, warnings } = generate(xdm, { customPropertiesRef });
+        assert.strictEqual(custom, 'Forbidden');
+        assert.ok(warnings.includes(`cannot resolve ${xdm}`), warnings.join('\n'));
+      });
+    });
+  });
+
   it('Public API with outFile writes the page of the only top-level schema to that file', async () => {
     const outFile = path.resolve(__dirname, '..', 'tmp', 'docs', 'api.md');
     const result = jsonschema2md(example, {
