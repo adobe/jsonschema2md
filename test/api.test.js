@@ -16,7 +16,7 @@ import fs from 'fs-extra';
 import path from 'path';
 import { readdirpPromise } from 'readdirp';
 import { fileURLToPath } from 'url';
-import { assertMarkdown, loadSchemas } from './testUtils.js';
+import { assertMarkdown, findBrokenLinks, loadSchemas } from './testUtils.js';
 import { jsonschema2md } from '../lib/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -252,6 +252,29 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
     assert.strictEqual(result.schema.length, 3);
     assert.strictEqual(result.markdown.length, 27);
   });
+
+  [
+    ['another', path.resolve(__dirname, 'fixtures', 'arrays')],
+    ['no', undefined],
+  ].forEach(([name, schemaPath]) => it(`Public API with ${name} schemaPath links to the schemas written to schemaOut`, async () => {
+    const schemas = await loadSchemas('readme-1');
+    // the schemas are not in schemaPath, so they are written to schemaOut itself
+    jsonschema2md(schemas, {
+      schemaPath,
+      outDir: 'tmp/docs',
+      schemaOut: 'tmp/schemas',
+      includeReadme: false,
+      header: true,
+    });
+    const { broken } = await findBrokenLinks(path.resolve('tmp', 'docs'));
+    const simple = await fs.readFile(path.resolve('tmp', 'docs', 'simple.md'), 'utf-8');
+
+    assert.deepStrictEqual((await fs.readdir(path.resolve('tmp', 'schemas'))).sort(), [
+      'abstract.schema.json', 'complex.schema.json', 'simple.schema.json',
+    ]);
+    assert.ok(simple.includes('](../schemas/simple.schema.json "open original schema")'));
+    assert.deepStrictEqual(broken, []);
+  }));
 
   /**
    * When running with no `outDir` and no `schemaOut`, links to JSON Schema

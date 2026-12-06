@@ -195,6 +195,26 @@ describe('Integration Test', () => {
     assert.strictEqual(errors.filter((msg) => msg.includes('Argument: heading-level')).length, 4);
   });
 
+  ['flat', 'nested'].forEach((layout) => it(`CLI keeps the subdirectories of the schemas in -x (--layout ${layout})`, async () => {
+    const tmp = path.resolve(__dirname, '..', 'tmp');
+    await main(`jsonschema2md -d test/fixtures/exclude -o tmp/docs -x tmp/schemas --layout ${layout}`.split(' '));
+    const schemas = fs.readdirSync(path.resolve(tmp, 'schemas'), { recursive: true })
+      .filter((file) => file.endsWith('.json'))
+      .map((file) => file.split(path.sep).join('/'))
+      .sort();
+    const { links, broken } = await findBrokenLinks(path.resolve(tmp, 'docs'));
+
+    assert.deepStrictEqual(schemas, [
+      'drafts/draft.schema.json',
+      'drafts/nested/deep.schema.json',
+      'main.schema.json',
+      'sub/keep.schema.json',
+      'sub/scratch.schema.json',
+    ]);
+    assert.ok(links > 0);
+    assert.deepStrictEqual(broken, []);
+  }));
+
   describe('single schema file', () => {
     const tmp = path.resolve(__dirname, '..', 'tmp');
     const simple = path.resolve(__dirname, 'fixtures', 'readme-1', 'simple.schema.json');

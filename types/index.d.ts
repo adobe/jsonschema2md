@@ -37,7 +37,8 @@ export type GeneratedOutput = import("../types/api.js").GeneratedOutput;
  * .md files.
  * @param {string} [options.schemaOut] - (optional) Output JSON Schema files including
  * description and validated examples in the specified folder. Schemas whose file name ends in
- * `.yaml` or `.yml` are written as YAML.
+ * `.yaml` or `.yml` are written as YAML. Schemas in subdirectories of `schemaPath` are written
+ * to the same subdirectories of this folder.
  * @param {boolean} [options.includeReadme=true] - (optional) Generate a README.md file in the
  * output directory.
  * @param {string} [options.readmePath] - (optional) Path of the README file generated with
