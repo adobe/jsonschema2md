@@ -1,3 +1,10 @@
+# [8.14.0](https://github.com/adobe/jsonschema2md/compare/v8.13.0...v8.14.0) (2026-12-06)
+
+
+### Features
+
+* **cli:** make the custom properties reference configurable ([66a886c](https://github.com/adobe/jsonschema2md/commit/66a886c5fbb5809bb6aac724043d83a083c6211a)), closes [#114](https://github.com/adobe/jsonschema2md/issues/114)
+
 # [8.13.0](https://github.com/adobe/jsonschema2md/compare/v8.12.0...v8.13.0) (2026-12-06)
 
 
