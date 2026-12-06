@@ -37,9 +37,10 @@
     "lint-fix": "eslint . --fix",
     "start": "node cli.js",
     "examples": "node cli.js  -d examples/schemas/ -o examples/docs/ -x examples/generated-schemas/",
-    "test": " c8 --reporter=text --reporter=lcov --check-coverage --branches 80 --statements 95 --lines 95 mocha && node lib/locales/update.js",
+    "test": "npm run update-locales && c8 --reporter=text --reporter=lcov --check-coverage --branches 80 --statements 95 --lines 95 mocha",
     "test-ci": "c8 --reporter=text --reporter=lcov --check-coverage --branches 80 --statements 95 --lines 95 mocha --reporter xunit --reporter-options output=./junit/test-results.xml",
     "emit-types": "tsc",
+    "update-locales": "node lib/locales/update.js",
     "prepare": "husky install"
   },
   "dependencies": {
@@ -72,10 +73,10 @@
     "@types/github-slugger": "2.0.0",
     "@types/node": "26.6.6",
     "@types/yargs": "17.0.35",
+    "acorn": "8.15.0",
     "c8": "12.0.0",
     "eslint": "9.39.5",
     "husky": "9.1.7",
-    "i18n-tag-schema": "2.5.0",
     "json-logic-js": "axa-ch/cyclic-schemas-test",
     "lint-staged": "17.6.1",
     "mocha": "12.0.3",
