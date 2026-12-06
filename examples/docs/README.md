@@ -30,6 +30,8 @@
 
 * [Join Types](./join.md "This is an example of a JSON schema with only a join type key") – `https://example.com/schemas/join`
 
+* [Modern](./modern.md "This is an example schema that uses keywords introduced in JSON Schema 2019-09 and 2020-12") – `https://example.com/schemas/modern`
+
 * [Nested Object](./nestedobj.md) – `https://example.com/schemas/nestedobject`
 
 * [Pattern Properties](./pattern.md "This is an example of a JSON schema with only a patternProperties key") – `https://example.com/schemas/pattern`
@@ -47,6 +49,8 @@
 ## Other Schemas
 
 ### Objects
+
+* [Billing](./modern-defs-billing.md "A credit card number requires a billing address, and a bank account its details") – `https://example.com/schemas/modern#/$defs/billing`
 
 * [Enumerated (Nested)](./enums-properties-enumerated-nested.md "This is an example schema with examples for properties of nested objects with enum values") – `https://example.com/schemas/enums#/properties/nested`
 
@@ -67,6 +71,8 @@
 * [collaborators](./nestedobj-properties-settings-properties-collaborators.md "collaborators") – `https://example.com/schemas/nestedobject#/properties/settings/properties/collaborators`
 
 * [first](./abstract-definitions-first.md) – `https://example.com/schemas/abstract#/definitions/first`
+
+* [labels](./modern-properties-labels.md "Labels with lowercase names") – `https://example.com/schemas/modern#/properties/labels`
 
 * [reflocalfiledef](./complex-properties-reflocalfiledef.md) – `https://example.com/schemas/complex#/properties/reflocalfiledef`
 
@@ -106,6 +112,10 @@
 
 * [objectlist](./arrays-properties-objectlist.md "An array of simple objects") – `https://example.com/schemas/arrays#/properties/objectlist`
 
+* [point](./modern-properties-point.md "A tuple of two coordinates, without further items") – `https://example.com/schemas/modern#/properties/point`
+
 * [stringlistlist](./arrays-properties-stringlistlist.md "This is an array of arrays of strings") – `https://example.com/schemas/arrays#/properties/stringlistlist`
+
+* [tags](./modern-properties-tags.md "A list of tags that contains at least one priority tag") – `https://example.com/schemas/modern#/properties/tags`
 
 * [tuple](./arrays-properties-tuple.md "This is an array of two values, one positive, one negative") – `https://example.com/schemas/arrays#/properties/tuple`

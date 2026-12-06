@@ -181,6 +181,21 @@
     "conditional": "voorwaardelijk",
     "if: ": "als: ",
     "then: ": "dan: ",
-    "else: ": "anders: "
+    "else: ": "anders: ",
+    "and no further items are allowed": "en verdere items zijn niet toegestaan",
+    "contains": "bevat",
+    "this array must contain at least one item that validates against the schema: ": "deze reeks moet ten minste één item bevatten dat valide is ten opzichte van het schema: ",
+    "property names": "eigenschapsnamen",
+    "the names of all properties of this object must validate against the schema: ": "de namen van alle eigenschappen van dit object moeten valide zijn ten opzichte van het schema: ",
+    "dependent required": "afhankelijk vereist",
+    "if one of the following properties is present, the properties listed with it are required as well:": "als een van de volgende eigenschappen aanwezig is, zijn de erbij vermelde eigenschappen ook vereist:",
+    "dependent schemas": "afhankelijke schema's",
+    "if one of the following properties is present, this object must validate against the schema listed with it as well:": "als een van de volgende eigenschappen aanwezig is, moet dit object ook valide zijn ten opzichte van het erbij vermelde schema:",
+    "unevaluated items": "niet-geëvalueerde items",
+    "this array may not contain items other than the ones evaluated by other keywords, including in subschemas": "deze reeks mag alleen items bevatten die door andere sleutelwoorden geëvalueerd worden, ook in subschema's",
+    "all items that no other keyword evaluates, including in subschemas, must validate against the schema: ": "alle items die door geen ander sleutelwoord geëvalueerd worden, ook in subschema's, moeten valide zijn ten opzichte van het schema: ",
+    "unevaluated properties": "niet-geëvalueerde eigenschappen",
+    "this object may not have properties other than the ones evaluated by other keywords, including in subschemas": "dit object mag alleen eigenschappen hebben die door andere sleutelwoorden geëvalueerd worden, ook in subschema's",
+    "all properties that no other keyword evaluates, including in subschemas, must validate against the schema: ": "alle eigenschappen die door geen ander sleutelwoord geëvalueerd worden, ook in subschema's, moeten valide zijn ten opzichte van het schema: "
   }
 }

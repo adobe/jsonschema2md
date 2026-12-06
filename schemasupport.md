@@ -1,50 +1,57 @@
 # JSON Schema Spec Coverage Report
 
-This report lists the keywords of the JSON Schema spec that are covered in the tests. The overall coverage is 90%
+This report lists the keywords of the JSON Schema spec that are covered in the tests. The overall coverage is 98%
 
 ## The JSON Schema Core Vocabulary
 
-Coverage for [The JSON Schema Core Vocabulary](https://json-schema.org/draft/2019-09/json-schema-core.html#rfc.section.8.1) is 77%.
+Coverage for [The JSON Schema Core Vocabulary](https://json-schema.org/draft/2020-12/json-schema-core.html#section-8) is 88%.
 
-| Keyword            | Supported |
-| :----------------- | :-------- |
-| `$anchor`          | Yes       |
-| `$comment`         | Yes       |
-| `$defs`            | Yes       |
-| `$id`              | Yes       |
-| `$recursiveAnchor` | No        |
-| `$recursiveRef`    | Yes       |
-| `$ref`             | Yes       |
-| `$schema`          | Yes       |
-| `$vocabulary`      | No        |
+| Keyword          | Supported |
+| :--------------- | :-------- |
+| `$anchor`        | Yes       |
+| `$comment`       | Yes       |
+| `$defs`          | Yes       |
+| `$dynamicAnchor` | Yes       |
+| `$dynamicRef`    | Yes       |
+| `$id`            | Yes       |
+| `$ref`           | Yes       |
+| `$schema`        | Yes       |
+| `$vocabulary`    | No        |
 
 ## A Vocabulary for Applying Subschemas
 
-Coverage for [A Vocabulary for Applying Subschemas](https://json-schema.org/draft/2019-09/json-schema-core.html#rfc.section.9) is 76%.
+Coverage for [A Vocabulary for Applying Subschemas](https://json-schema.org/draft/2020-12/json-schema-core.html#section-10) is 100%.
+
+| Keyword                | Supported |
+| :--------------------- | :-------- |
+| `additionalProperties` | Yes       |
+| `allOf`                | Yes       |
+| `anyOf`                | Yes       |
+| `contains`             | Yes       |
+| `dependentSchemas`     | Yes       |
+| `else`                 | Yes       |
+| `if`                   | Yes       |
+| `items`                | Yes       |
+| `not`                  | Yes       |
+| `oneOf`                | Yes       |
+| `patternProperties`    | Yes       |
+| `prefixItems`          | Yes       |
+| `properties`           | Yes       |
+| `propertyNames`        | Yes       |
+| `then`                 | Yes       |
+
+## A Vocabulary for Unevaluated Locations
+
+Coverage for [A Vocabulary for Unevaluated Locations](https://json-schema.org/draft/2020-12/json-schema-core.html#section-11) is 100%.
 
 | Keyword                 | Supported |
 | :---------------------- | :-------- |
-| `additionalItems`       | Yes       |
-| `additionalProperties`  | Yes       |
-| `allOf`                 | Yes       |
-| `anyOf`                 | Yes       |
-| `contains`              | Yes       |
-| `dependentSchemas`      | No        |
-| `else`                  | Yes       |
-| `if`                    | Yes       |
-| `items`                 | Yes       |
-| `not`                   | Yes       |
-| `oneOf`                 | Yes       |
-| `patternProperties`     | Yes       |
-| `properties`            | Yes       |
-| `propertyNames`         | No        |
-| `then`                  | Yes       |
-| `unevaluatedItems`      | No        |
-| `unevaluatedProperties` | No        |
+| `unevaluatedItems`      | Yes       |
+| `unevaluatedProperties` | Yes       |
 
 ## Validation Keywords for Any Instance Type
 
-Coverage for [Validation Keywords for Any Instance Type](https://json-schema.org/draft/2019-09/json-schema-validation.html#rfc.section.6.1) is 100%.
+Coverage for [Validation Keywords for Any Instance Type](https://json-schema.org/draft/2020-12/json-schema-validation.html#section-6.1) is 100%.
 
 | Keyword | Supported |
 | :------ | :-------- |
@@ -54,7 +61,7 @@ Coverage for [Validation Keywords for Any Instance Type](https://json-schema.org
 
 ## Validation Keywords for Numeric Instances
 
-Coverage for [Validation Keywords for Numeric Instances](https://json-schema.org/draft/2019-09/json-schema-validation.html#rfc.section.6.2) is 100%.
+Coverage for [Validation Keywords for Numeric Instances](https://json-schema.org/draft/2020-12/json-schema-validation.html#section-6.2) is 100%.
 
 | Keyword            | Supported |
 | :----------------- | :-------- |
@@ -66,7 +73,7 @@ Coverage for [Validation Keywords for Numeric Instances](https://json-schema.org
 
 ## Validation Keywords for Strings
 
-Coverage for [Validation Keywords for Strings](https://json-schema.org/draft/2019-09/json-schema-validation.html#rfc.section.6.3) is 100%.
+Coverage for [Validation Keywords for Strings](https://json-schema.org/draft/2020-12/json-schema-validation.html#section-6.3) is 100%.
 
 | Keyword     | Supported |
 | :---------- | :-------- |
@@ -76,7 +83,7 @@ Coverage for [Validation Keywords for Strings](https://json-schema.org/draft/201
 
 ## Validation Keywords for Arrays
 
-Coverage for [Validation Keywords for Arrays](https://json-schema.org/draft/2019-09/json-schema-validation.html#rfc.section.6.4) is 100%.
+Coverage for [Validation Keywords for Arrays](https://json-schema.org/draft/2020-12/json-schema-validation.html#section-6.4) is 100%.
 
 | Keyword       | Supported |
 | :------------ | :-------- |
@@ -88,18 +95,18 @@ Coverage for [Validation Keywords for Arrays](https://json-schema.org/draft/2019
 
 ## Validation Keywords for Objects
 
-Coverage for [Validation Keywords for Objects](https://json-schema.org/draft/2019-09/json-schema-validation.html#rfc.section.6.5) is 75%.
+Coverage for [Validation Keywords for Objects](https://json-schema.org/draft/2020-12/json-schema-validation.html#section-6.5) is 100%.
 
 | Keyword             | Supported |
 | :------------------ | :-------- |
-| `dependentRequired` | No        |
+| `dependentRequired` | Yes       |
 | `maxProperties`     | Yes       |
 | `minProperties`     | Yes       |
 | `required`          | Yes       |
 
 ## Defined Formats
 
-Coverage for [Defined Formats](https://json-schema.org/draft/2019-09/json-schema-validation.html#rfc.section.7.3) is 100%.
+Coverage for [Defined Formats](https://json-schema.org/draft/2020-12/json-schema-validation.html#section-7.3) is 100%.
 
 | Keyword                 | Supported |
 | :---------------------- | :-------- |
@@ -125,7 +132,7 @@ Coverage for [Defined Formats](https://json-schema.org/draft/2019-09/json-schema
 
 ## A Vocabulary for the Contents of String-Encoded Data
 
-Coverage for [A Vocabulary for the Contents of String-Encoded Data](https://json-schema.org/draft/2019-09/json-schema-validation.html#rfc.section.8) is 100%.
+Coverage for [A Vocabulary for the Contents of String-Encoded Data](https://json-schema.org/draft/2020-12/json-schema-validation.html#section-8) is 100%.
 
 | Keyword            | Supported |
 | :----------------- | :-------- |
@@ -135,7 +142,7 @@ Coverage for [A Vocabulary for the Contents of String-Encoded Data](https://json
 
 ## A Vocabulary for Basic Meta-Data Annotations
 
-Coverage for [A Vocabulary for Basic Meta-Data Annotations](https://json-schema.org/draft/2019-09/json-schema-validation.html#rfc.section.9) is 100%.
+Coverage for [A Vocabulary for Basic Meta-Data Annotations](https://json-schema.org/draft/2020-12/json-schema-validation.html#section-9) is 100%.
 
 | Keyword       | Supported |
 | :------------ | :-------- |
