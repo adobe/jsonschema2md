@@ -1,0 +1,49 @@
+/**
+ * The JSON Schema dialect that a `$schema` URI declares, if it is one of the published drafts.
+ * @param {unknown} uri
+ * @returns {string | undefined} `draft-03` to `draft-07`, `2019-09` or `2020-12`
+ */
+export declare function dialectof(uri: unknown): string | undefined;
+/**
+ * From 2019-09, `$ref` applies next to its sibling keywords instead of replacing its schema.
+ * Schemas without a known `$schema` keep the earlier behavior.
+ * @param {string | undefined} dialect
+ */
+export declare function ismodern(dialect: string | undefined): dialect is "2019-09" | "2020-12";
+/**
+ * The URI-reference that a schema declares as its ID: `$id`, or `id` up to draft-04.
+ * Many schemas that declare draft-04 use `$id` anyway, so that is the fallback.
+ * @param {any} schema
+ * @param {string | undefined} dialect
+ * @returns {string | undefined}
+ */
+export declare function idof(schema: any, dialect: string | undefined): string | undefined;
+/**
+ * The tokens of the JSON Pointer in a URI fragment, e.g. `/$defs/a~1b` gives `$defs`, `a/b`.
+ * @param {string} fragment percent-encoded, without `#`
+ * @returns {string[]}
+ */
+export declare function pointertokens(fragment: string): string[];
+/**
+ * The URI a schema document was retrieved from, its initial base URI. Schemas that were
+ * not read from a file are placed in a common directory, so they can refer to each other.
+ * @param {string | undefined} fullpath
+ * @param {string} filename
+ */
+export declare function retrievaluri(fullpath: string | undefined, filename: string): string;
+/**
+ * Indexes the base URIs, dialects, schema resources and anchors of schema documents, so
+ * that references resolve like RFC 3986 and JSON Schema specify, regardless of which
+ * parts of the documents have been read before.
+ */
+export declare function createindex(): {
+    add: (file: string, document: any, retrieval: string) => void;
+    locate: (reference: string, base: string) => {
+        file: string;
+        tokens: string[];
+    } | undefined;
+    /** @param {object} schema the raw schema */
+    base: (schema: object) => any;
+    /** @param {object} schema the raw schema */
+    dialect: (schema: object) => any;
+};
