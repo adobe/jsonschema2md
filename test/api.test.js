@@ -778,6 +778,9 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
           '/target.json': [200, json, JSON.stringify({ title: 'Target', type: 'string' })],
           '/list.json': [200, json, '[1, 2]'],
           '/broken.json': [200, json, '{ "title": '],
+          '/names/a%20b.json': [200, json, JSON.stringify({ title: 'Spaced', type: 'string' })],
+          '/names/c%zz.json': [200, json, JSON.stringify({ title: 'Escaped', type: 'string' })],
+          '/': [200, json, JSON.stringify({ title: 'Root', type: 'string' })],
         }));
         ({ base } = server);
       });
@@ -900,6 +903,25 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
         assert.deepStrictEqual(server.requests.sort(), ['/draft/meta/data', '/draft/schema']);
         const { pages } = generate(schemas, { resolve: [base], fetched });
         contains(pages['schema.md'], '* [Local Core](core.md "check type definition")');
+      });
+
+      it('names fetched schemas after the last segment of their URL, or the host', async () => {
+        const schema = {
+          $id: 'https://example.com/main.schema.json',
+          type: 'object',
+          properties: {
+            spaced: { $ref: `${base}/names/a%20b.json` },
+            escaped: { $ref: `${base}/names/c%zz.json` },
+            root: { $ref: `${base}/` },
+          },
+        };
+        const options = { resolve: [base] };
+        const { fetched } = await fetching(schema, options);
+        const { pages } = generate(schema, { ...options, fetched, header: true });
+        assert.deepStrictEqual(Object.keys(pages).sort(), ['127.md', 'a-b.md', 'czz.md', 'definition.md']);
+        contains(pages['a-b.md'], `[a b.json](${base}/names/a%20b.json "open original schema")`);
+        contains(pages['czz.md'], `[c%zz.json](${base}/names/c%zz.json "open original schema")`);
+        contains(pages['127.md'], `[127.0.0.1](${base}/ "open original schema")`);
       });
 
       it('reports schemas it cannot fetch, once each', async () => {
