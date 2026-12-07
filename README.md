@@ -66,9 +66,10 @@ $ jsonschema2md -d examples/schemas -o examples/docs -p version -p test
 In some cases you do not need a header because it does not provide any useful information. With the `--header` (or `-h`) parameter you can disable the inclusion of headers.
 
 ```bash
-# run against JSON Schema Draft 06
-$ jsonschema2md -d examples/schemas -o examples/docs -v 06 -h false
+$ jsonschema2md -d examples/schemas -o examples/docs -h false
 ```
+
+In the API, the `header` option defaults to `false`, so pass `header: true` to include the headers.
 
 ## Custom properties
 The header of each page tells whether the schema allows custom properties. As in [Adobe XDM](https://github.com/adobe/xdm/blob/master/docs/extensions.md), a schema allows them if it lists `{ "$ref": "https://ns.adobe.com/xdm/common/extensible.schema.json#/definitions/@context" }` in its `allOf`. With `--custom-properties-ref` you can use another `$ref` instead. Repeat it to accept several, or pass an empty value (`--custom-properties-ref ''`) so that no schema allows custom properties. The `$ref` is only a marker, so it causes no "cannot resolve" warning if it cannot be resolved. In the API, use the `customPropertiesRef` option, a string or an array of strings.
