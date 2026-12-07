@@ -695,4 +695,33 @@ describe('Testing Schema Proxy', () => {
       console.error = error;
     }
   });
+
+  it('Schema proxy documents a reference at the top level like allOf', () => {
+    const myloader = loader();
+    const extended = myloader('extended.schema.json', {
+      $id: 'https://example.com/extended',
+      title: 'Extended',
+      $ref: 'base',
+      allOf: [{ required: ['name'] }],
+      unevaluatedProperties: false,
+    });
+    const alias = myloader('alias.schema.json', {
+      $schema: 'http://json-schema.org/draft-07/schema#',
+      $ref: '#/definitions/inner',
+      definitions: { inner: { type: 'string' } },
+    });
+    myloader('base.schema.json', {
+      $id: 'https://example.com/base',
+      title: 'Base',
+      properties: { name: { type: 'string' } },
+    });
+
+    assert.equal(extended.$ref, undefined);
+    assert.equal(extended.title, 'Extended');
+    assert.equal(extended.unevaluatedProperties, false);
+    assert.deepEqual(extended.allOf.map((schema) => schema.title), [undefined, 'Base']);
+    assert.equal(extended.allOf[1][slug], 'base');
+    assert.equal(extended.allOf[1].properties.name.type, 'string');
+    assert.equal(alias.allOf[0].type, 'string');
+  });
 });
