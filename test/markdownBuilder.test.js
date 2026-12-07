@@ -994,6 +994,7 @@ describe('Testing Markdown Builder: vocabularies', () => {
         'https://json-schema.org/draft/2020-12/vocab/core': true,
         'https://example.com/vocab/extension': false,
         'urn:example:vocab': true,
+        'https://example.com/vocab/a|b': false,
         'https://example.com/vocab/invalid': 'yes',
       },
     });
@@ -1004,6 +1005,19 @@ describe('Testing Markdown Builder: vocabularies', () => {
       .matches(/\| <https:\/\/json-schema\.org\/draft\/2020-12\/vocab\/core> +\| required +\|/)
       .matches(/\| <https:\/\/example\.com\/vocab\/extension> +\| optional +\|/)
       .matches(/\| `urn:example:vocab` +\| required +\|/)
+      .matches(/\| `https:\/\/example\.com\/vocab\/a\\\|b` +\| optional +\|/)
       .doesNotContain('invalid');
+  });
+
+  it('renders no vocabularies section for values that are not objects of booleans', () => {
+    const myloader = loader();
+    const values = { list: [true], uri: 'https://example.com/vocab', flags: { 'https://example.com/vocab': 'yes' } };
+    const schemas = Object.entries(values).map(([name, $vocabulary]) => myloader(`${name}.schema.json`, {
+      $id: `https://example.com/schemas/${name}`,
+      $vocabulary,
+    }));
+    const results = build({ header: false })(traverse(schemas));
+
+    Object.keys(values).forEach((name) => assertMarkdown(results[name]).doesNotContain('Vocabularies'));
   });
 });
