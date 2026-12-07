@@ -713,6 +713,15 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
       assert.ok(warnings.includes('cannot resolve missing.schema.json'), warnings.join('\n'));
     });
 
+    it('reports documents that are not schema objects', () => {
+      const { warnings } = generate({
+        $id: 'https://example.com/schemas/main.schema.json',
+        properties: { list: { $ref: 'list.json' } },
+      }, { resolve });
+      assert.ok(warnings.includes('cannot load https://example.com/schemas/list.json: not a JSON Schema object'), warnings.join('\n'));
+      assert.ok(warnings.includes('cannot resolve list.json'), warnings.join('\n'));
+    });
+
     it('does not load the meta-schema of $schema', () => {
       const { pages, warnings } = generate({
         $schema: 'http://json-schema.org/draft-07/schema#',
