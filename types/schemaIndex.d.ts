@@ -51,10 +51,32 @@ export declare function retrievaluri(fullpath: string | undefined, filename: str
  * Indexes the base URIs, dialects, schema resources and anchors of schema documents, so
  * that references resolve like RFC 3986 and JSON Schema specify, regardless of which
  * parts of the documents have been read before.
+ *
+ * A dynamic scope, the schema resources entered on the way to a schema, is a Map from the names
+ * of the `$dynamicAnchor`s declared in it, and `#` for `$recursiveAnchor: true`, to the URI of
+ * the outermost resource that declares it.
  */
 export declare function createindex(): {
     add: (file: string, document: any, retrieval: string) => void;
     locate: (reference: string, base: string) => {
+        file: string;
+        tokens: string[];
+    } | undefined;
+    target: (name: string, reference: string, base: string, scope?: Map<string, string>) => {
+        file: string;
+        tokens: string[];
+    } | undefined;
+    resourceof: ({ file, tokens }: {
+        file: string;
+        tokens: string[];
+    }) => any;
+    uses: (location: {
+        file: string;
+        tokens: string[];
+    }) => Set<string>;
+    enter: (scope: Map<string, string>, uri: string) => Map<string, string>;
+    copy: (uri: string) => {
+        schema: object;
         file: string;
         tokens: string[];
     } | undefined;

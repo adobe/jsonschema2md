@@ -724,4 +724,222 @@ describe('Testing Schema Proxy', () => {
     assert.equal(extended.allOf[1].properties.name.type, 'string');
     assert.equal(alias.allOf[0].type, 'string');
   });
+
+  describe('dynamic scope', () => {
+    const modern = 'https://json-schema.org/draft/2020-12/schema';
+    const tree = (extra = {}) => ({
+      $schema: modern,
+      $id: 'https://example.com/tree',
+      $dynamicAnchor: 'node',
+      title: 'Tree',
+      type: 'object',
+      properties: { data: true, children: { type: 'array', items: { $dynamicRef: '#node' } } },
+      ...extra,
+    });
+    const stricttree = (extra = {}) => ({
+      $schema: modern,
+      $id: 'https://example.com/strict-tree',
+      $dynamicAnchor: 'node',
+      title: 'Strict Tree',
+      $ref: 'tree',
+      unevaluatedProperties: false,
+      ...extra,
+    });
+
+    it('resolves $dynamicRef to the outermost $dynamicAnchor in the dynamic scope', () => {
+      const myloader = loader();
+      const base = myloader('tree.schema.json', tree());
+      const strict = myloader('strict-tree.schema.json', stricttree());
+
+      const [extended] = strict.allOf;
+      assert.equal(extended.title, 'Tree');
+      assert.equal(extended[slug], 'strict-tree-allof-tree');
+      assert.equal(extended[filename], 'tree.schema.json');
+      assert.equal(extended.properties.children.items[slug], 'strict-tree');
+      assert.equal(extended.properties.children.items.unevaluatedProperties, false);
+      // the referenced schema is documented in its own dynamic scope, too
+      assert.equal(base.properties.children.items[slug], 'tree');
+      assert.equal(base.properties.children.items.unevaluatedProperties, undefined);
+      // reading the reference again sees the same copy
+      assert.equal(strict.allOf[0], extended);
+      assert.equal(strict.allOf[0].properties.children, extended.properties.children);
+    });
+
+    it('resolves $dynamicRef through schemas that extend each other', () => {
+      const myloader = loader();
+      myloader('tree.schema.json', tree());
+      myloader('strict-tree.schema.json', stricttree());
+      const strictest = myloader('strictest-tree.schema.json', stricttree({
+        $id: 'https://example.com/strictest-tree',
+        title: 'Strictest Tree',
+        $ref: 'strict-tree',
+        required: ['data'],
+      }));
+
+      const [strict] = strictest.allOf;
+      assert.equal(strict[slug], 'strictest-tree-allof-strict-tree');
+      assert.equal(strict.allOf[0][slug], 'strictest-tree-allof-strict-tree-allof-tree');
+      assert.equal(strict.allOf[0].properties.children.items[slug], 'strictest-tree');
+    });
+
+    it('resolves $dynamicRef again in schemas loaded after it was read', () => {
+      const myloader = loader();
+      myloader('base.schema.json', {
+        $schema: modern,
+        $dynamicAnchor: 'n',
+        properties: { child: { $dynamicRef: 'late.schema.json#n' } },
+      });
+      const ext = myloader('ext.schema.json', {
+        $schema: modern, title: 'Ext', $dynamicAnchor: 'n', $ref: 'base.schema.json',
+      });
+      assert.equal(ext.allOf[0][slug], 'base');
+      myloader('late.schema.json', { $schema: modern, $dynamicAnchor: 'n', type: 'number' });
+
+      // the copy gets a page of its own instead of overwriting the page of the original
+      assert.equal(ext.allOf[0][slug], 'ext-allof-0');
+      assert.equal(ext.allOf[0].properties.child[slug], 'ext');
+    });
+
+    it('keeps the dynamic scope of copies when more schemas are loaded', () => {
+      const myloader = loader();
+      myloader('base.schema.json', {
+        $schema: modern,
+        $id: 'https://example.com/base',
+        $dynamicAnchor: 'x',
+        properties: { x: { $dynamicRef: '#x' }, y: { $dynamicRef: 'late#y' } },
+      });
+      const ext = myloader('ext.schema.json', {
+        $schema: modern,
+        $id: 'https://example.com/ext',
+        $dynamicAnchor: 'x',
+        $ref: 'base',
+        $defs: { y: { $dynamicAnchor: 'y', type: 'string' } },
+      });
+      const [extended] = ext.allOf;
+      myloader('late.schema.json', {
+        $schema: modern, $id: 'https://example.com/late', $dynamicAnchor: 'y', type: 'integer',
+      });
+
+      assert.equal(extended.properties.y.type, 'string');
+      assert.equal(ext.allOf[0].properties.y.type, 'string');
+    });
+
+    it('ignores $dynamicAnchor in schemas before 2019-09', () => {
+      const myloader = loader();
+      myloader('tree.schema.json', tree());
+      const wrapper = myloader('wrapper.schema.json', {
+        $schema: 'http://json-schema.org/draft-07/schema#',
+        $id: 'https://example.com/wrapper',
+        $dynamicAnchor: 'node',
+        properties: { tree: { $ref: 'tree' } },
+      });
+
+      assert.equal(wrapper.properties.tree[slug], 'tree');
+      assert.equal(wrapper.properties.tree.properties.children.items[slug], 'tree');
+    });
+
+    it('resolves $dynamicRef statically in documents that cannot be copied', () => {
+      const myloader = loader();
+      const cyclic = tree();
+      cyclic.$defs = { self: cyclic };
+      myloader('tree.schema.json', cyclic);
+      const strict = myloader('strict-tree.schema.json', stricttree());
+
+      assert.equal(strict.allOf[0][slug], 'tree');
+      assert.equal(strict.allOf[0].properties.children.items[slug], 'tree');
+    });
+
+    it('resolves $dynamicRef in generic schemas to the anchor of the extending schema', () => {
+      const myloader = loader();
+      const list = myloader('list.schema.json', {
+        $schema: modern,
+        $id: 'https://example.com/list',
+        type: 'array',
+        items: { $dynamicRef: '#itemType' },
+        $defs: { anything: { $dynamicAnchor: 'itemType', description: 'anything' } },
+      });
+      const strings = myloader('strings.schema.json', {
+        $schema: modern,
+        $id: 'https://example.com/strings',
+        $ref: 'list',
+        $defs: { string: { $dynamicAnchor: 'itemType', type: 'string' } },
+      });
+      const unrelated = myloader('unrelated.schema.json', {
+        $schema: modern,
+        properties: { list: { $ref: 'https://example.com/list' } },
+      });
+
+      assert.equal(list.items.description, 'anything');
+      assert.equal(strings.allOf[0].items.type, 'string');
+      assert.equal(strings.allOf[0].items[slug], 'strings-defs-string');
+      // a dynamic scope without the anchor documents the referenced schema itself
+      assert.equal(unrelated.properties.list[slug], 'list');
+      assert.equal(unrelated.properties.list.items.description, 'anything');
+    });
+
+    it('resolves $dynamicRef to an $anchor like $ref', () => {
+      const myloader = loader();
+      myloader('tree.schema.json', tree({
+        $dynamicAnchor: undefined,
+        $anchor: 'node',
+      }));
+      const strict = myloader('strict-tree.schema.json', stricttree({
+        // not a URI-reference
+        $defs: { broken: { $dynamicRef: 'https://[' } },
+      }));
+
+      assert.equal(strict.allOf[0][slug], 'tree');
+      assert.equal(strict.allOf[0].properties.children.items[slug], 'tree');
+    });
+
+    it('resolves $recursiveRef to the outermost resource with $recursiveAnchor', () => {
+      const recursive = (anchors) => {
+        const myloader = loader();
+        myloader('tree.schema.json', {
+          $schema: 'https://json-schema.org/draft/2019-09/schema',
+          $id: 'https://example.com/tree',
+          $recursiveAnchor: anchors.tree,
+          type: 'object',
+          properties: { children: { type: 'array', items: { $recursiveRef: '#' } } },
+        });
+        const strict = myloader('strict-tree.schema.json', {
+          $schema: 'https://json-schema.org/draft/2019-09/schema',
+          $id: 'https://example.com/strict-tree',
+          $recursiveAnchor: anchors.strict,
+          $ref: 'tree',
+          unevaluatedProperties: false,
+        });
+        return strict.allOf[0].properties.children.items[slug];
+      };
+
+      assert.equal(recursive({ tree: true, strict: true }), 'strict-tree');
+      assert.equal(recursive({ tree: true }), 'tree');
+      assert.equal(recursive({ strict: true }), 'tree');
+      assert.equal(recursive({ tree: true, strict: false }), 'tree');
+    });
+
+    it('resolves cyclic dynamic references in finitely many copies', () => {
+      const myloader = loader();
+      const a = myloader('a.schema.json', {
+        $schema: modern,
+        $id: 'https://example.com/a',
+        $dynamicAnchor: 'node',
+        title: 'A',
+        properties: { self: { $ref: '#' }, b: { $ref: 'b' } },
+      });
+      myloader('b.schema.json', {
+        $schema: modern,
+        $id: 'https://example.com/b',
+        $dynamicAnchor: 'node',
+        title: 'B',
+        properties: { back: { $dynamicRef: '#node' }, a: { $ref: 'a' } },
+      });
+
+      const { b } = a.properties;
+      assert.equal(b[slug], 'a-properties-b');
+      assert.equal(b.properties.back[slug], 'a');
+      assert.equal(b.properties.a.properties.b, b);
+      assert.equal(a.properties.self.properties.b.properties.back[slug], 'a');
+    });
+  });
 });

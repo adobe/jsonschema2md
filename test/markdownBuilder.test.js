@@ -1021,3 +1021,35 @@ describe('Testing Markdown Builder: vocabularies', () => {
     Object.keys(values).forEach((name) => assertMarkdown(results[name]).doesNotContain('Vocabularies'));
   });
 });
+
+describe('Testing Markdown Builder: dynamic references', () => {
+  it('documents a schema extended with $dynamicRef on a page of its own', () => {
+    const myloader = loader();
+    const schemas = traverse([
+      myloader('tree.schema.json', {
+        $schema: 'https://json-schema.org/draft/2020-12/schema',
+        $id: 'https://example.com/tree',
+        $dynamicAnchor: 'node',
+        title: 'Tree',
+        type: 'object',
+        properties: { children: { type: 'array', items: { $dynamicRef: '#node' } } },
+      }),
+      myloader('strict-tree.schema.json', {
+        $schema: 'https://json-schema.org/draft/2020-12/schema',
+        $id: 'https://example.com/strict-tree',
+        $dynamicAnchor: 'node',
+        title: 'Strict Tree',
+        $ref: 'tree',
+        unevaluatedProperties: false,
+      }),
+    ]);
+    const results = build({ header: false })(schemas);
+
+    assertMarkdown(results['strict-tree'])
+      .contains('[Tree](strict-tree-allof-tree.md "check type definition")');
+    assertMarkdown(results['strict-tree-allof-tree-properties-children'])
+      .contains('an array of merged types ([Strict Tree](strict-tree.md))');
+    assertMarkdown(results['tree-properties-children'])
+      .contains('`object[]` ([Tree](tree.md))');
+  });
+});
