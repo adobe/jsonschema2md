@@ -1,0 +1,6 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/known.schema.json",
+  "title": "Known",
+  "type": "string"
+}

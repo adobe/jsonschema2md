@@ -75,6 +75,14 @@ export type GeneratedOutput = import("../types/api.js").GeneratedOutput;
  * causes no "cannot resolve" warning. Defaults to the one of Adobe XDM,
  * `https://ns.adobe.com/xdm/common/extensible.schema.json#/definitions/@context`. An empty
  * string or list allows custom properties in no schema.
+ * @param {{ [prefix: string]: string } | string[]} [options.resolve] - (optional) Where to load
+ * schemas from that `$ref`s point to, but that are not loaded: an object from URI prefixes to
+ * the paths of folders or files, relative to the current directory, or a list of
+ * `<prefix>=<path>` strings. The longest prefix of the URI of the referenced document is
+ * replaced by its path, e.g. with `{ 'https://example.com/schemas/': 'schemas/' }`,
+ * `https://example.com/schemas/a/b.json` is loaded from `schemas/a/b.json`, as YAML if its name
+ * ends in `.yaml` or `.yml`. The `$ref`s in such schemas are resolved the same way. They are
+ * documented like the others, but not written to `schemaOut`.
  * @returns {GeneratedOutput} List of raw markdown that were generated from input schema.
  */
 export declare function jsonschema2md(schema: JsonSchema | SchemaFiles, options: {
@@ -101,6 +109,9 @@ export declare function jsonschema2md(schema: JsonSchema | SchemaFiles, options:
     layout?: "flat" | "nested";
     headingLevel?: number;
     customPropertiesRef?: string | string[];
+    resolve?: {
+        [prefix: string]: string;
+    } | string[];
 }): GeneratedOutput;
 /**
  * Main function used in the CLI.

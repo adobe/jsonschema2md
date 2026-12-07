@@ -193,7 +193,25 @@ By default, every file in the `-d` directory and its subfolders that ends in the
 $ jsonschema2md -d schemas -o docs --exclude 'drafts/**' --exclude '**/*.scratch.schema.json'
 ```
 
-Quote the patterns so that your shell does not expand them. A leading `./` is ignored. Patterns are matched with Node.js' [`path.matchesGlob()`](https://nodejs.org/api/path.html#pathmatchesglobpath-pattern), where `*` and `**` do not match names starting with a dot. Excluded files are not loaded at all, so a `$ref` to an excluded schema cannot be resolved and causes a "cannot resolve" warning.
+Quote the patterns so that your shell does not expand them. A leading `./` is ignored. Patterns are matched with Node.js' [`path.matchesGlob()`](https://nodejs.org/api/path.html#pathmatchesglobpath-pattern), where `*` and `**` do not match names starting with a dot. Excluded files are not loaded at all, so a `$ref` to an excluded schema cannot be resolved and causes a "cannot resolve" warning, unless [`--resolve`](#resolve-references-to-other-schemas) loads it.
+
+## Resolve references to other schemas
+A `$ref` to a schema that is not in `-d` cannot be resolved and causes a "cannot resolve" warning, even if the schema is on your disk. This happens, for example, if your schemas refer to each other by `$id`s like `https://example.com/schemas/header/v1/header.schema.json` that are not published yet, or if they are in another folder. With `--resolve <prefix>=<path>` such schemas are loaded from a folder or file: the URI of the referenced schema, resolved against the URI of the schema that refers to it, starts with the prefix, which is replaced by the path. Repeat it for several prefixes; if more than one prefix matches, the longest wins. The path is relative to the current directory like `-d`.
+
+```bash
+# load https://example.com/schemas/header/v1/header.schema.json from schemas/header/v1/header.schema.json
+$ jsonschema2md -d schemas/agent -o docs --resolve https://example.com/schemas/=schemas/
+
+# load one schema from a file
+$ jsonschema2md -d schemas -o docs --resolve https://example.com/common.json=../common/common.schema.yaml
+```
+
+- Schemas loaded with `--resolve` are documented like the ones in `-d`, with pages of their own and entries in the README, and the `$ref`s in them are resolved the same way, so that they can load further schemas. They are not copied to `-x`; the links to them point to their files.
+- A schema whose URI is known, because a loaded schema declares it as `$id`, is not loaded again, so the schemas in `-d` take precedence.
+- Files are read as YAML if their name ends in `.yaml` or `.yml`, and as JSON otherwise. A file that cannot be read causes a "cannot load" warning, and the `$ref` a "cannot resolve" warning, but the documentation is still generated.
+- `$schema` is not a reference, so the meta-schema is never loaded.
+
+In the API, use the `resolve` option, an object from prefixes to paths like `{ 'https://example.com/schemas/': 'schemas/' }`, or an array of `<prefix>=<path>` strings.
 
 ## YAML schemas
 Schema files whose name ends in `.yaml` or `.yml` are read as YAML, all others as JSON. Repeat `--schema-extension` (or `-e`) to process files with several extensions. Examples in `<name>.example.1.yaml` (or `.yml`) files next to a schema are read as YAML, too. With `--schema-out` (or `-x`), schemas read from YAML are written back as YAML.
@@ -240,6 +258,15 @@ const markdown = jsonschema2md(schema, {
   includeReadme: true,
 });
 ````
+
+To resolve `$ref`s to schemas that are not in the input, pass the `resolve` option, see [Resolve references to other schemas](#resolve-references-to-other-schemas):
+
+```javascript
+const markdown = jsonschema2md(schema, {
+  includeReadme: true,
+  resolve: { 'https://example.com/schemas/': 'schemas/' },
+});
+```
 
 ## Tests
 

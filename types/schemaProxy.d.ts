@@ -6,4 +6,23 @@
  */
 export default function loader({ customPropertiesRefs: customrefs }?: {
     customPropertiesRefs?: string[];
-}): (/** @type {string} */ name: string, /** @type {any} */ schema: any) => any;
+}): {
+    (name: string, schema: any, uri?: string): any;
+    /**
+     * The URIs of the documents that references point to, but that are not loaded.
+     * @returns {string[]} absolute URIs without fragment
+     */
+    missing: () => string[];
+    /**
+     * Whether a document is known by a URI.
+     * @param {string} uri absolute URI without fragment
+     */
+    knows: (uri: string) => boolean;
+    /**
+     * Makes the document read from a file also known by a URI, if it is loaded.
+     * @param {string} uri absolute URI without fragment
+     * @param {string} file absolute path of the file
+     * @returns {boolean} whether the document is loaded
+     */
+    alias: (uri: string, file: string) => boolean;
+};

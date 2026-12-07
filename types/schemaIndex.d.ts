@@ -57,7 +57,14 @@ export declare function retrievaluri(fullpath: string | undefined, filename: str
  * the outermost resource that declares it.
  */
 export declare function createindex(): {
-    add: (file: string, document: any, retrieval: string) => void;
+    add: (file: string, document: any, retrieval: string, keep?: boolean) => void;
+    alias: (uri: string, file: string) => void;
+    missing: () => string[];
+    /**
+     * Whether a document is known by a URI
+     * @param {string} uri absolute URI without fragment
+     */
+    knows: (uri: string) => boolean;
     locate: (reference: string, base: string) => {
         file: string;
         tokens: string[];

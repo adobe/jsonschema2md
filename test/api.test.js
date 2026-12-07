@@ -621,6 +621,127 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
     });
   });
 
+  describe('Public API with resolve', () => {
+    const fixtures = 'test/fixtures/resolve';
+    const inputs = ['main.schema.json', 'known.schema.json', 'other.schema.json']
+      .map((fileName) => ({ fileName, fullPath: path.resolve(fixtures, 'input', fileName) }));
+    const resolve = {
+      'https://example.com/schemas/': `${fixtures}/schemas`,
+      'https://example.com/schemas/special/special.schema.json': `${fixtures}/special/special.schema.json`,
+      'https://example.com/input/': `${fixtures}/input/`,
+    };
+
+    const generate = (schema, options) => {
+      const warnings = [];
+      /* eslint-disable no-console */
+      const { error } = console;
+      console.error = (...args) => warnings.push(args.join(' '));
+      try {
+        const result = jsonschema2md(schema, { includeReadme: true, ...options });
+        const pages = Object.fromEntries(result.markdown
+          .map(({ fileName, content }) => [fileName, content]));
+        return { result, pages, warnings };
+      } finally {
+        console.error = error;
+      }
+      /* eslint-enable no-console */
+    };
+    // the type of each property in the table of properties of a page
+    const types = (page) => Object.fromEntries(page.split('\n')
+      .filter((line) => /^\| \[\w+\]\(#\w+\)/.test(line))
+      .map((row) => row.split('|').map((cell) => cell.trim()))
+      .map(([, name, type]) => [name.replace(/^\[(\w+)\].*$/, '$1'), type]));
+
+    it('loads the documents that $refs point to from the folders and files of the prefixes', () => {
+      const { result, pages, warnings } = generate(inputs, { resolve });
+      assert.deepStrictEqual(warnings, []);
+      assert.deepStrictEqual(Object.keys(pages).sort(), [
+        'files-items.md', 'files.md', 'header-definitions-bundled-known.md', 'header.md',
+        'known.md', 'main.md', 'other.md', 'signature-properties-signer.md', 'signature.md',
+        'special.md',
+      ]);
+      assert.deepStrictEqual(types(pages['main.md']), {
+        // loaded from the folder of the prefix, and the documents it refers to as well
+        header: '`object`',
+        // the input that declares the `$id`, not the mapped file or a copy in the header
+        known: '`string`',
+        // the file of the longest prefix
+        special: '`integer`',
+        // the input file the prefix maps to, which has no `$id`
+        other: '`boolean`',
+      });
+      assert.deepStrictEqual(types(pages['header.md']), {
+        signature: '`object`',
+        // from a YAML file
+        files: '`array`',
+      });
+      // the documents are listed like the inputs
+      assert.ok(result.readme.content.includes('* [Header](./header.md) – `https://example.com/schemas/header/v1/header.schema.json`'));
+      // but only the inputs are written to `schemaOut`
+      assert.deepStrictEqual(
+        result.schema.map(({ fileName }) => fileName).sort(),
+        inputs.map(({ fileName }) => fileName).sort(),
+      );
+    });
+
+    it('accepts a list of <prefix>=<path> strings', () => {
+      const { pages } = generate(inputs, { resolve });
+      const list = generate(inputs, { resolve: Object.entries(resolve).map((entry) => entry.join('=')) });
+      assert.deepStrictEqual(list.pages, pages);
+      assert.deepStrictEqual(list.warnings, []);
+    });
+
+    it('leaves the output unchanged without prefixes', () => {
+      const { pages, warnings } = generate(inputs, {});
+      assert.deepStrictEqual(Object.keys(pages).sort(), [
+        'known.md', 'main-properties-header.md', 'main-properties-other.md',
+        'main-properties-special.md', 'main.md', 'other.md',
+      ]);
+      assert.ok(warnings.includes('cannot resolve header/v1/header.schema.json'), warnings.join('\n'));
+      [[], {}, undefined].forEach((none) => {
+        assert.deepStrictEqual(generate(inputs, { resolve: none }), generate(inputs, {}));
+      });
+    });
+
+    it('reports documents it cannot load', () => {
+      const { pages, warnings } = generate({
+        $id: 'https://example.com/schemas/missing/main.schema.json',
+        properties: { missing: { $ref: 'missing.schema.json' } },
+      }, { resolve });
+      assert.deepStrictEqual(Object.keys(pages), ['definition.md', 'definition-properties-missing.md']);
+      assert.match(warnings[0], /^cannot load https:\/\/example\.com\/schemas\/missing\/missing\.schema\.json: .*ENOENT/);
+      assert.ok(warnings.includes('cannot resolve missing.schema.json'), warnings.join('\n'));
+    });
+
+    it('reports documents that are not schema objects', () => {
+      const { warnings } = generate({
+        $id: 'https://example.com/schemas/main.schema.json',
+        properties: { list: { $ref: 'list.json' } },
+      }, { resolve });
+      assert.ok(warnings.includes('cannot load https://example.com/schemas/list.json: not a JSON Schema object'), warnings.join('\n'));
+      assert.ok(warnings.includes('cannot resolve list.json'), warnings.join('\n'));
+    });
+
+    it('does not load the meta-schema of $schema', () => {
+      const { pages, warnings } = generate({
+        $schema: 'http://json-schema.org/draft-07/schema#',
+        $id: 'https://example.com/schemas/draft-07.schema.json',
+        type: 'object',
+      }, { resolve: { 'http://json-schema.org/': `${fixtures}/schemas` } });
+      assert.deepStrictEqual(Object.keys(pages), ['definition.md']);
+      assert.deepStrictEqual(warnings, []);
+    });
+
+    [
+      [{ 'schemas/': 'schemas/' }, /"schemas\/", which is not an absolute URI/],
+      [['https://example.com/schemas/'], /without a folder or file to load them from/],
+      [['https://example.com/schemas/='], /without a folder or file to load them from/],
+      [{ 'https://example.com/schemas/': 'https://example.org/schemas/' }, /which is not a local path/],
+    ].forEach(([invalid, message]) => it(`rejects ${JSON.stringify(invalid)}`, () => {
+      assert.throws(() => jsonschema2md(inputs, { resolve: invalid }), message);
+    }));
+  });
+
   it('Public API with outFile writes the page of the only top-level schema to that file', async () => {
     const outFile = path.resolve(__dirname, '..', 'tmp', 'docs', 'api.md');
     const result = jsonschema2md(example, {

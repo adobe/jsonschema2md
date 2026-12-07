@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/header/v1/header.schema.json",
+  "title": "Header",
+  "type": "object",
+  "definitions": {
+    "known": {
+      "$id": "https://example.com/schemas/known.schema.json",
+      "title": "Bundled Known",
+      "type": "number"
+    }
+  },
+  "properties": {
+    "signature": {
+      "$ref": "../../signature/v1/signature.schema.json"
+    },
+    "files": {
+      "$ref": "https://example.com/schemas/files/v1/files.schema.yaml"
+    }
+  }
+}
