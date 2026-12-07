@@ -3,9 +3,6 @@ export type Mapping = {
     target: string;
 };
 /**
- * @typedef {{ prefix: string, target: string }} Mapping
- */
-/**
  * Parses the URI prefixes of the `resolve` option and where schemas under them are loaded from.
  * @param {{ [prefix: string]: string } | string[] | string} [resolve] an object from URI
  * prefixes to targets, or a list of `<prefix>=<target>` strings. A target is the path of a
