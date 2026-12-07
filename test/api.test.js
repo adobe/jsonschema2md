@@ -16,8 +16,10 @@ import fs from 'fs-extra';
 import path from 'path';
 import { readdirpPromise } from 'readdirp';
 import { fileURLToPath } from 'url';
-import { assertMarkdown, findBrokenLinks, loadSchemas } from './testUtils.js';
-import { jsonschema2md } from '../lib/index.js';
+import {
+  assertMarkdown, findBrokenLinks, loadSchemas, serve,
+} from './testUtils.js';
+import { fetchSchemas, jsonschema2md } from '../lib/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -734,12 +736,238 @@ The schemas linked above follow the JSON Schema Spec version: \`http://json-sche
 
     [
       [{ 'schemas/': 'schemas/' }, /"schemas\/", which is not an absolute URI/],
-      [['https://example.com/schemas/'], /without a folder or file to load them from/],
-      [['https://example.com/schemas/='], /without a folder or file to load them from/],
-      [{ 'https://example.com/schemas/': 'https://example.org/schemas/' }, /which is not a local path/],
+      [['urn:example:schemas/'], /which is not an http\(s\) URL/],
+      [{ 'file:///schemas/': '' }, /which is not an http\(s\) URL/],
+      [{ 'https://example.com/schemas/': 'https://' }, /which is not a valid URL/],
+      [{ 'https://example.com/schemas/': 'ftp://example.org/schemas/' }, /neither a local path nor an http\(s\) URL/],
+      [{ 'https://example.com/schemas/': 42 }, /neither a path nor a URL/],
     ].forEach(([invalid, message]) => it(`rejects ${JSON.stringify(invalid)}`, () => {
       assert.throws(() => jsonschema2md(inputs, { resolve: invalid }), message);
     }));
+
+    describe('fetching schemas', () => {
+      let server;
+      let base;
+      const yaml = { 'content-type': 'application/yaml' };
+      const json = { 'content-type': 'application/schema+json' };
+
+      before(async () => {
+        server = await serve((url) => ({
+          // like the 2019-09 meta-schema and its vocabularies
+          '/draft/schema': [200, json, JSON.stringify({
+            $schema: `${url}/not-a-reference`,
+            $id: `${url}/draft/schema`,
+            title: 'Draft Meta-Schema',
+            allOf: [{ $ref: 'meta/core' }, { $ref: 'meta/data' }],
+            type: ['object', 'boolean'],
+          })],
+          '/draft/meta/core': [200, json, JSON.stringify({
+            $id: `${url}/draft/meta/core`,
+            title: 'Core Vocabulary',
+            type: 'object',
+            properties: { $id: { type: 'string' }, $comment: true },
+          })],
+          // YAML by content type, without `$id`
+          '/draft/meta/data': [200, yaml, 'title: Data Vocabulary\ntype: object\nproperties:\n  title:\n    type: string\n'],
+          '/mirror/one.json': [200, {}, JSON.stringify({
+            title: 'One', type: 'object', properties: { two: { $ref: 'two.yaml' } },
+          })],
+          // YAML by extension
+          '/mirror/two.yaml': [200, { 'content-type': 'text/plain' }, 'title: Two\ntype: integer\n'],
+          '/moved.json': [301, { location: '/target.json' }, ''],
+          '/target.json': [200, json, JSON.stringify({ title: 'Target', type: 'string' })],
+          '/list.json': [200, json, '[1, 2]'],
+          '/broken.json': [200, json, '{ "title": '],
+          '/names/a%20b.json': [200, json, JSON.stringify({ title: 'Spaced', type: 'string' })],
+          '/names/c%zz.json': [200, json, JSON.stringify({ title: 'Escaped', type: 'string' })],
+          '/': [200, json, JSON.stringify({ title: 'Root', type: 'string' })],
+        }));
+        ({ base } = server);
+      });
+
+      after(() => server.close());
+
+      beforeEach(() => {
+        server.requests.length = 0;
+      });
+
+      // the meta-schema of #178, with a remote $ref
+      const custom = () => ({
+        $schema: 'https://json-schema.org/draft/2019-09/schema',
+        $id: 'https://example.com/custom.schema.json',
+        title: 'Custom Meta-Schema',
+        allOf: [
+          { properties: { extra: { type: 'string' } } },
+          { $ref: `${base}/draft/schema` },
+        ],
+      });
+
+      const contains = (page, ...texts) => texts
+        .forEach((text) => assert.ok(page.includes(text), page));
+
+      const fetching = async (schema, options) => {
+        const warnings = [];
+        /* eslint-disable no-console */
+        const { error } = console;
+        console.error = (...args) => warnings.push(args.join(' '));
+        try {
+          return { fetched: await fetchSchemas(schema, options), warnings };
+        } finally {
+          console.error = error;
+        }
+        /* eslint-enable no-console */
+      };
+
+      it('fetches the schemas that $refs point to under a prefix, and those they refer to', async () => {
+        const options = { resolve: [base] };
+        const { fetched, warnings } = await fetching(custom(), options);
+        assert.deepStrictEqual(warnings, []);
+        assert.deepStrictEqual(Object.keys(fetched).sort(), [
+          `${base}/draft/meta/core`, `${base}/draft/meta/data`, `${base}/draft/schema`,
+        ]);
+        assert.deepStrictEqual(server.requests.sort(), ['/draft/meta/core', '/draft/meta/data', '/draft/schema']);
+
+        const generated = generate(custom(), { ...options, fetched, header: true });
+        assert.deepStrictEqual(generated.warnings, []);
+        assert.deepStrictEqual(Object.keys(generated.pages).sort(), [
+          'core-properties-id.md', 'core.md', 'data-properties-title.md', 'data.md',
+          'definition-allof-0-properties-extra.md', 'definition-allof-0.md', 'definition.md', 'schema.md',
+        ]);
+        contains(generated.pages['definition.md'], '* [Draft Meta-Schema](schema.md "check type definition")');
+        contains(generated.pages['core.md'], `[core](${base}/draft/meta/core "open original schema")`, '| [$comment](#comment) | Not specified | Optional | cannot be null | `true`');
+        contains(generated.pages['data.md'], `[data](${base}/draft/meta/data "open original schema")`);
+        assert.ok(generated.result.readme.content.includes(`* [Draft Meta-Schema](./schema.md) – \`${base}/draft/schema\``));
+        assert.deepStrictEqual(generated.result.schema.map(({ fileName }) => fileName), ['definition.schema.json']);
+        // documenting fetches nothing, and does not change the fetched schemas
+        const copy = structuredClone(fetched);
+        const again = generate(custom(), { ...options, fetched, header: true });
+        assert.deepStrictEqual(again.pages, generated.pages);
+        assert.deepStrictEqual(fetched, copy);
+        assert.strictEqual(server.requests.length, 3);
+      });
+
+      it('fetches from the URL of a prefix, and follows redirects', async () => {
+        const schema = {
+          $id: 'https://example.com/main.schema.json',
+          type: 'object',
+          properties: {
+            one: { $ref: 'https://schemas.example.org/one.json' },
+            moved: { $ref: `${base}/moved.json` },
+          },
+        };
+        const options = { resolve: [`https://schemas.example.org/=${base}/mirror`, `${base}/=`] };
+        const { fetched, warnings } = await fetching(schema, options);
+        assert.deepStrictEqual(warnings, []);
+        assert.deepStrictEqual(server.requests.sort(), ['/mirror/one.json', '/mirror/two.yaml', '/moved.json', '/target.json']);
+
+        const { pages } = generate(schema, { ...options, fetched, header: true });
+        assert.deepStrictEqual(types(pages['definition.md']), { one: '`object`', moved: '`string`' });
+        assert.deepStrictEqual(types(pages['one.md']), { two: '`integer`' });
+        contains(pages['one.md'], `[one.json](${base}/mirror/one.json "open original schema")`);
+      });
+
+      it('loads files and fetches schemas under the longest prefix, and in the files', async () => {
+        const schema = {
+          $id: 'https://example.com/main.schema.json',
+          type: 'object',
+          properties: {
+            remote: { $ref: 'https://example.com/schemas/remote.schema.json' },
+            meta: { $ref: `${base}/draft/schema` },
+          },
+        };
+        const options = {
+          resolve: {
+            ...resolve,
+            'https://schemas.example.org/': `${base}/mirror/`,
+            [base]: '',
+            [`${base}/draft/meta/core`]: `${fixtures}/special/special.schema.json`,
+          },
+        };
+        const { fetched, warnings } = await fetching(schema, options);
+        assert.deepStrictEqual(warnings, []);
+        assert.deepStrictEqual(server.requests.sort(), ['/draft/meta/data', '/draft/schema', '/mirror/one.json', '/mirror/two.yaml']);
+
+        const { pages } = generate(schema, { ...options, fetched });
+        assert.deepStrictEqual(types(pages['remote.md']), { one: '`object`' });
+        assert.deepStrictEqual(types(pages['one.md']), { two: '`integer`' });
+        contains(pages['schema.md'], '* [Special](special.md "check type definition")', '* [Data Vocabulary](data.md "check type definition")');
+      });
+
+      it('does not fetch the schemas of known URIs', async () => {
+        const core = { $id: `${base}/draft/meta/core`, title: 'Local Core', type: 'object' };
+        const schemas = [
+          { fileName: 'custom.schema.json', content: custom() },
+          { fileName: 'core.schema.json', content: core },
+        ];
+        const { fetched } = await fetching(schemas, { resolve: [base] });
+        assert.deepStrictEqual(server.requests.sort(), ['/draft/meta/data', '/draft/schema']);
+        const { pages } = generate(schemas, { resolve: [base], fetched });
+        contains(pages['schema.md'], '* [Local Core](core.md "check type definition")');
+      });
+
+      it('names fetched schemas after the last segment of their URL, or the host', async () => {
+        const schema = {
+          $id: 'https://example.com/main.schema.json',
+          type: 'object',
+          properties: {
+            spaced: { $ref: `${base}/names/a%20b.json` },
+            escaped: { $ref: `${base}/names/c%zz.json` },
+            root: { $ref: `${base}/` },
+          },
+        };
+        const options = { resolve: [base] };
+        const { fetched } = await fetching(schema, options);
+        const { pages } = generate(schema, { ...options, fetched, header: true });
+        assert.deepStrictEqual(Object.keys(pages).sort(), ['127.md', 'a-b.md', 'czz.md', 'definition.md']);
+        contains(pages['a-b.md'], `[a b.json](${base}/names/a%20b.json "open original schema")`);
+        contains(pages['czz.md'], `[c%zz.json](${base}/names/c%zz.json "open original schema")`);
+        contains(pages['127.md'], `[127.0.0.1](${base}/ "open original schema")`);
+      });
+
+      it('reports schemas it cannot fetch, once each', async () => {
+        const down = await serve(() => ({}));
+        await down.close();
+        const schema = {
+          $id: 'https://example.com/main.schema.json',
+          type: 'object',
+          properties: {
+            missing: { $ref: `${base}/missing.json` },
+            again: { $ref: `${base}/missing.json#/definitions/again` },
+            list: { $ref: `${base}/list.json` },
+            broken: { $ref: `${base}/broken.json` },
+            down: { $ref: 'https://down.example.org/down.json' },
+          },
+        };
+        const options = { resolve: [base, `https://down.example.org/=${down.base}`] };
+        const { fetched, warnings } = await fetching(schema, options);
+        assert.deepStrictEqual(fetched, {});
+        assert.deepStrictEqual(server.requests.sort(), ['/broken.json', '/list.json', '/missing.json']);
+        assert.deepStrictEqual(warnings.slice(0, 3).sort(), [
+          `cannot load ${base}/list.json: not a JSON Schema object`,
+          `cannot load ${base}/missing.json: HTTP 404`,
+          `cannot load ${down.base}/down.json: ECONNREFUSED`,
+        ].sort());
+        assert.match(warnings[3], new RegExp(`^cannot load ${base}/broken\\.json: .*JSON`));
+        assert.strictEqual(warnings.length, 4);
+
+        // the references are reported like the others that cannot be resolved
+        const generated = generate(schema, { ...options, fetched });
+        assert.ok(generated.warnings.includes(`cannot resolve ${base}/missing.json`), generated.warnings.join('\n'));
+        assert.ok(generated.warnings.includes('cannot resolve https://down.example.org/down.json'), generated.warnings.join('\n'));
+        assert.ok(!generated.warnings.some((warning) => warning.startsWith('cannot load')), generated.warnings.join('\n'));
+      });
+
+      it('fetches nothing without prefixes with URLs, or before documenting', async () => {
+        assert.deepStrictEqual(await fetchSchemas(custom()), {});
+        assert.deepStrictEqual(await fetchSchemas(custom(), { resolve }), {});
+        const { pages, warnings } = generate(custom(), { resolve: [base] });
+        assert.deepStrictEqual(Object.keys(pages).sort(), [
+          'definition-allof-0-properties-extra.md', 'definition-allof-0.md', 'definition-allof-1.md', 'definition.md',
+        ]);
+        assert.ok(warnings.includes(`cannot resolve ${base}/draft/schema`), warnings.join('\n'));
+        assert.deepStrictEqual(server.requests, []);
+      });
+    });
   });
 
   it('Public API with outFile writes the page of the only top-level schema to that file', async () => {

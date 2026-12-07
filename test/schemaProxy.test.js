@@ -263,6 +263,14 @@ describe('Testing Schema Proxy', () => {
     assert.deepStrictEqual(proxied.examples, [{ from: 'sidecar.example.1.json' }]);
   });
 
+  it('Schema proxy does not read a schema file without extension as its description', () => {
+    const schemafile = path.resolve(__dirname, 'fixtures', 'no-extension', 'core');
+    const proxied = loader()(schemafile, fs.readJSONSync(schemafile));
+
+    assert.equal(proxied[meta].description, 'Described in the schema. More text.');
+    assert.equal(proxied[meta].shortdescription, 'Described in the schema');
+  });
+
   it('Schema proxy loads complex schemas with meta information', () => {
     const myloader = loader();
 

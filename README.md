@@ -206,12 +206,25 @@ $ jsonschema2md -d schemas/agent -o docs --resolve https://example.com/schemas/=
 $ jsonschema2md -d schemas -o docs --resolve https://example.com/common.json=../common/common.schema.yaml
 ```
 
-- Schemas loaded with `--resolve` are documented like the ones in `-d`, with pages of their own and entries in the README, and the `$ref`s in them are resolved the same way, so that they can load further schemas. They are not copied to `-x`; the links to them point to their files.
-- A schema whose URI is known, because a loaded schema declares it as `$id`, is not loaded again, so the schemas in `-d` take precedence.
-- Files are read as YAML if their name ends in `.yaml` or `.yml`, and as JSON otherwise. A file that cannot be read causes a "cannot load" warning, and the `$ref` a "cannot resolve" warning, but the documentation is still generated.
+To fetch such schemas over the network instead, give an `http://` or `https://` URL instead of the path, or give only the prefix (`--resolve <prefix>`, or `--resolve <prefix>=`) to fetch them from their URIs. Nothing is fetched from prefixes you have not listed this way. For example, a custom meta-schema that extends the JSON Schema 2019-09 meta-schema with `"allOf": [{ … }, { "$ref": "http://json-schema.org/draft/2019-09/schema#" }]` can be documented together with the meta-schema and its vocabularies:
+
+```bash
+# fetch the meta-schema and the vocabularies it refers to from json-schema.org
+$ jsonschema2md -d schemas -o docs --resolve https://json-schema.org/ --resolve http://json-schema.org/=https://json-schema.org/
+
+# fetch https://example.com/schemas/a/b.json from https://mirror.example.org/schemas/a/b.json
+$ jsonschema2md -d schemas -o docs --resolve https://example.com/schemas/=https://mirror.example.org/schemas/
+```
+
+The meta-schema declares `https://json-schema.org/draft/2019-09/schema` as its `$id`, and it refers to its vocabularies relative to that, which is why the example lists the `https:` prefix as well as the `http:` one.
+
+- Schemas loaded with `--resolve` are documented like the ones in `-d`, with pages of their own and entries in the README, and the `$ref`s in them are resolved the same way, so that they can load or fetch further schemas. They are not copied to `-x`; the links to them point to their files, or to the URLs they were fetched from.
+- A schema whose URI is known, because a loaded schema declares it as `$id`, is not loaded or fetched again, so the schemas in `-d` take precedence.
+- Files are read as YAML if their name ends in `.yaml` or `.yml`, and as JSON otherwise. Fetched schemas are read as YAML if their URL ends in `.yaml` or `.yml` or the server sends a YAML content type, and as JSON otherwise. Each URL is fetched once, following redirects, and it may take up to 30 seconds.
+- A schema that cannot be read or fetched causes a "cannot load" warning, and the `$ref` a "cannot resolve" warning, but the documentation is still generated.
 - `$schema` is not a reference, so the meta-schema is never loaded.
 
-In the API, use the `resolve` option, an object from prefixes to paths like `{ 'https://example.com/schemas/': 'schemas/' }`, or an array of `<prefix>=<path>` strings.
+In the API, use the `resolve` option, an object from prefixes to paths or URLs like `{ 'https://example.com/schemas/': 'schemas/' }`, or an array of `<prefix>=<path>` strings. `jsonschema2md()` does not fetch anything; [fetch the schemas beforehand](#with-api-for-nodejs) with `fetchSchemas()`.
 
 ## YAML schemas
 Schema files whose name ends in `.yaml` or `.yml` are read as YAML, all others as JSON. Repeat `--schema-extension` (or `-e`) to process files with several extensions. Examples in `<name>.example.1.yaml` (or `.yml`) files next to a schema are read as YAML, too. With `--schema-out` (or `-x`), schemas read from YAML are written back as YAML.
@@ -266,6 +279,16 @@ const markdown = jsonschema2md(schema, {
   includeReadme: true,
   resolve: { 'https://example.com/schemas/': 'schemas/' },
 });
+```
+
+`jsonschema2md()` is synchronous and does not fetch schemas. For prefixes with URLs, or without target, fetch them first with the asynchronous `fetchSchemas()`, and pass what it returns as the `fetched` option:
+
+```javascript
+import { fetchSchemas, jsonschema2md } from '@adobe/jsonschema2md';
+
+const resolve = { 'https://example.com/schemas/': 'schemas/', 'https://json-schema.org/': '' };
+const fetched = await fetchSchemas(schema, { resolve });
+const markdown = jsonschema2md(schema, { includeReadme: true, resolve, fetched });
 ```
 
 ## Tests

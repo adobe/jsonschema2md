@@ -882,6 +882,8 @@ describe('Testing Markdown Builder: 2020-12 keywords and earlier forms', () => {
         strict: { type: 'array', unevaluatedItems: false },
         extra: { type: 'object', unevaluatedProperties: { title: 'Extra', type: 'string' } },
         labels: { type: 'object', propertyNames: { title: 'Label Name', type: 'string' } },
+        whatever: true,
+        never: false,
         customer: {
           $ref: '#/$defs/person',
           description: 'A customer',
@@ -927,6 +929,13 @@ describe('Testing Markdown Builder: 2020-12 keywords and earlier forms', () => {
     assertMarkdown(results['legacy-properties-nothing'])
       .contains('1. `false`')
       .contains('(legacy-properties-nothing-additionalitems.md "check type definition")')
+      .doesNotContain('undefined.md');
+  });
+
+  it('renders boolean schemas of properties without a page', () => {
+    assertMarkdown(results.modern)
+      .contains('| [whatever](#whatever) | Not specified | Optional | cannot be null | `true`')
+      .contains('| [never](#never)       | Not specified | Optional | cannot be null | `false`')
       .doesNotContain('undefined.md');
   });
 

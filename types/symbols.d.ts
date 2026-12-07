@@ -10,6 +10,10 @@ export declare const fullpath: unique symbol;
  */
 export declare const view: unique symbol;
 /**
+ * The URL a schema was fetched from, if it was not read from a file, see schemaResolver.js
+ */
+export declare const url: unique symbol;
+/**
  * @type {UniqueSymbols}
  * */
 declare const symbols: UniqueSymbols;

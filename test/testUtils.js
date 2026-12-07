@@ -20,6 +20,7 @@ import { inspect } from 'unist-util-inspect';
 import { select, selectAll } from 'unist-util-select';
 import path from 'path';
 import gfm from 'remark-gfm';
+import http from 'http';
 import { readdirpPromise } from 'readdirp';
 import { fileURLToPath } from 'url';
 import loader from '../lib/schemaProxy.js';
@@ -131,5 +132,35 @@ export async function findBrokenLinks(dir) {
     files: files.map((f) => f.path.split(path.sep).join('/')).sort(),
     links: links.length,
     broken,
+  };
+}
+
+/**
+ * Serves schemas over HTTP on a free local port, so tests do not need the network.
+ * @param {(base: string) => { [path: string]: [number, object, string] }} routes the status,
+ * headers and body of the response for each path, given the URL of the server
+ * @returns {Promise<{ base: string, requests: string[], close: () => Promise<void> }>} the URL
+ * of the server without slash at the end, and the paths requested from it
+ */
+export async function serve(routes) {
+  const requests = [];
+  let responses = {};
+  const server = http.createServer((req, res) => {
+    requests.push(req.url);
+    const [status, headers, body] = responses[req.url] ?? [404, {}, 'Not Found'];
+    res.writeHead(status, headers);
+    res.end(body);
+  });
+  await new Promise((resolve) => {
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  const base = `http://127.0.0.1:${server.address().port}`;
+  responses = routes(base);
+  return {
+    base,
+    requests,
+    close: () => new Promise((resolve) => {
+      server.close(() => resolve());
+    }),
   };
 }
