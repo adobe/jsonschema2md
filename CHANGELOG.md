@@ -1,3 +1,16 @@
+# [9.1.0](https://github.com/adobe/jsonschema2md/compare/v9.0.0...v9.1.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* **markdown:** keep vocabulary URIs with a pipe in their table cell ([cbd5e15](https://github.com/adobe/jsonschema2md/commit/cbd5e15f43c499dc06ffd4bb92cf70945f1f0df6))
+* **schema:** document a $ref at the top level of a schema ([ba819e5](https://github.com/adobe/jsonschema2md/commit/ba819e5f31bbd5701b43a8da701bd85c5537e8fb))
+
+
+### Features
+
+* **markdown:** document the vocabularies of meta-schemas ([6c7e122](https://github.com/adobe/jsonschema2md/commit/6c7e12284db60b1a5833a7aef0ade775a0d9322a))
+
 # [9.0.0](https://github.com/adobe/jsonschema2md/compare/v8.14.0...v9.0.0) (2026-12-06)
 
 
