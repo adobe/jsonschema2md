@@ -58,8 +58,8 @@ export declare function fetchSchemas(schema: JsonSchema | SchemaFiles, options?:
  * examples and default values.
  * @param {string[]} [options.includeProperties=[]] - (optional) Name of custom properties
  * which should be also in the description of an element.
- * @param {boolean} [options.header=true] - (optional) Whether or not to include the header
- * in markdown.
+ * @param {boolean} [options.header=false] - (optional) Whether or not to include the header
+ * in markdown. Unlike the CLI's `--header`, it defaults to false.
  * @param {string[]} [options.skipProperties=[]] - (optional) Name of a default property to
  * skip in markdown. `readmeheading`, `readmeother` and `readmeversion` leave out the title,
  * the "Other Schemas" section and the version note of the README.
