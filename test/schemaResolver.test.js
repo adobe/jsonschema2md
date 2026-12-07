@@ -15,7 +15,7 @@ import path from 'path';
 import { resolvers, sourceof } from '../lib/schemaResolver.js';
 
 describe('Testing the resolve option', () => {
-  const source = (resolve, uri) => sourceof(resolvers(resolve), uri);
+  const source = (resolve, uri) => sourceof(resolvers(resolve), uri)?.location;
 
   it('replaces the longest matching prefix by its path', () => {
     const resolve = [
@@ -47,8 +47,37 @@ describe('Testing the resolve option', () => {
 
   it('uses the last path given for a prefix', () => {
     assert.deepStrictEqual(resolvers(['https://example.com/=one', 'https://example.com/=two']), [
-      { prefix: 'https://example.com/', target: `${path.resolve('two')}${path.sep}` },
+      { prefix: 'https://example.com/', target: `${path.resolve('two')}${path.sep}`, remote: false },
     ]);
+  });
+
+  it('fetches from the URI itself without target, or from the URL of the target', () => {
+    assert.deepStrictEqual(resolvers([
+      'https://json-schema.org/',
+      'https://example.org/schemas/=',
+      'http://json-schema.org/=https://json-schema.org',
+      'https://example.com/schemas/=https://mirror.example.com/s',
+      'https://example.com/schemas/one.json=https://mirror.example.com/1.json',
+    ]), [
+      { prefix: 'https://example.com/schemas/one.json', target: 'https://mirror.example.com/1.json', remote: true },
+      { prefix: 'https://example.org/schemas/', target: 'https://example.org/schemas/', remote: true },
+      { prefix: 'https://example.com/schemas/', target: 'https://mirror.example.com/s/', remote: true },
+      { prefix: 'https://json-schema.org/', target: 'https://json-schema.org/', remote: true },
+      { prefix: 'http://json-schema.org/', target: 'https://json-schema.org/', remote: true },
+    ]);
+  });
+
+  it('replaces the prefix of a URI by the URL of the target, without decoding it', () => {
+    const resolve = {
+      'https://example.com/schemas': 'https://mirror.example.com/s/',
+      'https://example.com/schemas/one.json': 'https://mirror.example.com/1.json',
+      'https://json-schema.org/': '',
+    };
+    assert.deepStrictEqual(sourceof(resolvers(resolve), 'https://example.com/schemas/a%20b.json'), {
+      location: 'https://mirror.example.com/s/a%20b.json', remote: true,
+    });
+    assert.strictEqual(source(resolve, 'https://example.com/schemas/one.json'), 'https://mirror.example.com/1.json');
+    assert.strictEqual(source(resolve, 'https://json-schema.org/draft/2019-09/meta/core'), 'https://json-schema.org/draft/2019-09/meta/core');
   });
 
   it('accepts Windows paths with drive letters', () => {

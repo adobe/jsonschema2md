@@ -17,7 +17,7 @@ import * as yaml from 'js-yaml';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { main } from '../lib/index.js';
-import { findBrokenLinks } from './testUtils.js';
+import { findBrokenLinks, serve } from './testUtils.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -360,6 +360,27 @@ describe('Integration Test', () => {
       assert.match(page, /\n\| \[special\]\(#special\) +\| `integer` +\|/);
     });
 
+    it('documents the schemas it fetches, and links to their URLs', async () => {
+      const server = await serve(() => ({
+        '/mirror/one.json': [200, {}, JSON.stringify({ title: 'One', type: 'object', properties: { two: { $ref: 'two.yaml' } } })],
+        '/mirror/two.yaml': [200, {}, 'title: Two\ntype: integer\n'],
+      }));
+      try {
+        await main(['-d', `${fixtures}/schemas/remote.schema.json`, '-o', 'tmp/docs', '-x', 'tmp/schemas',
+          '--resolve', `https://schemas.example.org/=${server.base}/mirror/`]);
+      } finally {
+        await server.close();
+      }
+      assert.deepStrictEqual(server.requests.sort(), ['/mirror/one.json', '/mirror/two.yaml']);
+      const { broken } = await findBrokenLinks(path.resolve(tmp, 'docs'));
+      assert.deepStrictEqual(broken, []);
+      assert.deepStrictEqual(await fs.readdir(path.resolve(tmp, 'schemas')), ['remote.schema.json']);
+      const one = await fs.readFile(path.resolve(tmp, 'docs', 'one.md'), 'utf-8');
+      assert.ok(one.includes(`[one.json](${server.base}/mirror/one.json "open original schema")`), one);
+      const two = await fs.readFile(path.resolve(tmp, 'docs', 'two.md'), 'utf-8');
+      assert.match(two, /^# Two Schema\n/);
+    });
+
     it('rejects invalid prefixes', async () => {
       const errors = [];
       /* eslint-disable no-console */
@@ -370,11 +391,13 @@ describe('Integration Test', () => {
       };
       try {
         await assert.rejects(main(['-d', `${fixtures}/input`, '-o', 'tmp', '--resolve', 'schemas/=schemas/']), /exit 1/);
+        await assert.rejects(main(['-d', `${fixtures}/input`, '-o', 'tmp', '--resolve', 'urn:example:']), /exit 1/);
       } finally {
         console.error = olderror;
       }
       /* eslint-enable no-console */
       assert.ok(errors.some((msg) => msg.includes('Cannot resolve schemas under "schemas/", which is not an absolute URI.')), errors.join('\n'));
+      assert.ok(errors.some((msg) => msg.includes('Cannot fetch the schemas under "urn:example:", which is not an http(s) URL.')), errors.join('\n'));
     });
   });
 

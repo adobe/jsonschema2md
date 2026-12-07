@@ -7,7 +7,7 @@
 export default function loader({ customPropertiesRefs: customrefs }?: {
     customPropertiesRefs?: string[];
 }): {
-    (name: string, schema: any, uri?: string): any;
+    (name: string, schema: any, uri?: string, url?: string): any;
     /**
      * The URIs of the documents that references point to, but that are not loaded.
      * @returns {string[]} absolute URIs without fragment
@@ -19,10 +19,11 @@ export default function loader({ customPropertiesRefs: customrefs }?: {
      */
     knows: (uri: string) => boolean;
     /**
-     * Makes the document read from a file also known by a URI, if it is loaded.
+     * Makes the document read from a file or fetched from a URL also known by a URI, if it is
+     * loaded.
      * @param {string} uri absolute URI without fragment
-     * @param {string} file absolute path of the file
+     * @param {string} source absolute path of the file, or the URL
      * @returns {boolean} whether the document is loaded
      */
-    alias: (uri: string, file: string) => boolean;
+    alias: (uri: string, source: string) => boolean;
 };

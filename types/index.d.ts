@@ -4,20 +4,23 @@ export type SchemaContent = import("../types/api.js").SchemaContent;
 export type SchemaFiles = import("../types/api.js").SchemaFiles;
 export type GeneratedOutput = import("../types/api.js").GeneratedOutput;
 /**
- * @typedef {import("../types/api.js").JsonSchema} JsonSchema
+ * Fetches the schemas that `$ref`s point to under the prefixes of the `resolve` option that
+ * have URLs, also in the schemas that are fetched or loaded from files, for the `fetched` option
+ * of {@link jsonschema2md}. Each URL is fetched once. If that fails, it is reported, and the
+ * schema is not loaded. Without such prefixes, nothing is fetched.
+ * @param {JsonSchema | SchemaFiles} schema - JSON Schema input to get data from, as for
+ * {@link jsonschema2md}
+ * @param {object} [options] - the options for {@link jsonschema2md}
+ * @param {{ [prefix: string]: string } | string[]} [options.resolve] - see {@link jsonschema2md}
+ * @returns {Promise<{ [url: string]: JsonSchema }>} the fetched schemas by URL
  */
-/**
- * @typedef {import("../types/api.js").SchemaList} SchemaList
- */
-/**
- * @typedef {import("../types/api.js").SchemaContent} SchemaContent
- */
-/**
- * @typedef {import("../types/api.js").SchemaFiles} SchemaFiles
- */
-/**
- * @typedef {import("../types/api.js").GeneratedOutput} GeneratedOutput
- */
+export declare function fetchSchemas(schema: JsonSchema | SchemaFiles, options?: {
+    resolve?: {
+        [prefix: string]: string;
+    } | string[];
+}): Promise<{
+    [url: string]: JsonSchema;
+}>;
 /**
  * Public API for jsonschema2md that can be used to turn JSON Schema files
  * into readable Markdown documentation.
@@ -82,7 +85,12 @@ export type GeneratedOutput = import("../types/api.js").GeneratedOutput;
  * replaced by its path, e.g. with `{ 'https://example.com/schemas/': 'schemas/' }`,
  * `https://example.com/schemas/a/b.json` is loaded from `schemas/a/b.json`, as YAML if its name
  * ends in `.yaml` or `.yml`. The `$ref`s in such schemas are resolved the same way. They are
- * documented like the others, but not written to `schemaOut`.
+ * documented like the others, but not written to `schemaOut`. Instead of a path, a prefix can
+ * have an http(s) URL, or an empty string for the prefix itself, to fetch the schemas under it
+ * from there, which {@link fetchSchemas} does beforehand.
+ * @param {{ [url: string]: JsonSchema }} [options.fetched] - (optional) The schemas that
+ * {@link fetchSchemas} fetched for the `resolve` option. Schemas under prefixes with URLs that
+ * are not among them are not loaded.
  * @returns {GeneratedOutput} List of raw markdown that were generated from input schema.
  */
 export declare function jsonschema2md(schema: JsonSchema | SchemaFiles, options: {
@@ -112,6 +120,9 @@ export declare function jsonschema2md(schema: JsonSchema | SchemaFiles, options:
     resolve?: {
         [prefix: string]: string;
     } | string[];
+    fetched?: {
+        [url: string]: JsonSchema;
+    };
 }): GeneratedOutput;
 /**
  * Main function used in the CLI.

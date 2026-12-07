@@ -1,0 +1,10 @@
+{
+  "$id": "https://example.com/schemas/remote.schema.json",
+  "title": "Remote",
+  "type": "object",
+  "properties": {
+    "one": {
+      "$ref": "https://schemas.example.org/one.json"
+    }
+  }
+}
