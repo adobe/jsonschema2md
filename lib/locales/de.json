@@ -197,6 +197,11 @@
     "all items that no other keyword evaluates, including in subschemas, must validate against the schema: ": "alle Bestandteile, die kein anderes Schlüsselwort auswertet, auch in Unterschemas, müssen diesem Schema entsprechen: ",
     "unevaluated properties": "nicht ausgewertete Properties",
     "this object may not have properties other than the ones evaluated by other keywords, including in subschemas": "dieses Objekt darf nur Properties haben, die von anderen Schlüsselwörtern ausgewertet werden, auch in Unterschemas",
-    "all properties that no other keyword evaluates, including in subschemas, must validate against the schema: ": "alle Properties, die kein anderes Schlüsselwort auswertet, auch in Unterschemas, müssen diesem Schema entsprechen: "
+    "all properties that no other keyword evaluates, including in subschemas, must validate against the schema: ": "alle Properties, die kein anderes Schlüsselwort auswertet, auch in Unterschemas, müssen diesem Schema entsprechen: ",
+    "${0} Vocabularies": "${0} Vokabulare",
+    "Schemas that use this schema as their meta-schema can use the keywords of these vocabularies. Implementations must refuse to process such schemas if they do not know a required vocabulary.": "Schemas, die dieses Schema als Metaschema verwenden, können die Schlüsselwörter dieser Vokabulare verwenden. Implementierungen müssen die Verarbeitung solcher Schemas verweigern, wenn sie ein erforderliches Vokabular nicht kennen.",
+    "Vocabulary": "Vokabular",
+    "optional": "optional",
+    "required": "erforderlich"
   }
 }

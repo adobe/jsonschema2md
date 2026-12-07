@@ -197,6 +197,11 @@
     "all items that no other keyword evaluates, including in subschemas, must validate against the schema: ": "all items that no other keyword evaluates, including in subschemas, must validate against the schema: ",
     "unevaluated properties": "unevaluated properties",
     "this object may not have properties other than the ones evaluated by other keywords, including in subschemas": "this object may not have properties other than the ones evaluated by other keywords, including in subschemas",
-    "all properties that no other keyword evaluates, including in subschemas, must validate against the schema: ": "all properties that no other keyword evaluates, including in subschemas, must validate against the schema: "
+    "all properties that no other keyword evaluates, including in subschemas, must validate against the schema: ": "all properties that no other keyword evaluates, including in subschemas, must validate against the schema: ",
+    "${0} Vocabularies": "${0} Vocabularies",
+    "Schemas that use this schema as their meta-schema can use the keywords of these vocabularies. Implementations must refuse to process such schemas if they do not know a required vocabulary.": "Schemas that use this schema as their meta-schema can use the keywords of these vocabularies. Implementations must refuse to process such schemas if they do not know a required vocabulary.",
+    "Vocabulary": "Vocabulary",
+    "optional": "optional",
+    "required": "required"
   }
 }

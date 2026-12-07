@@ -983,3 +983,27 @@ describe('Testing Markdown Builder: 2020-12 keywords and earlier forms', () => {
       .contains('**minimum**: the value of this number must greater than or equal to: `0`');
   });
 });
+
+describe('Testing Markdown Builder: vocabularies', () => {
+  it('renders the required and optional vocabularies of a meta-schema', () => {
+    const schema = loader()('meta.schema.json', {
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      $id: 'https://example.com/schemas/meta',
+      title: 'Meta',
+      $vocabulary: {
+        'https://json-schema.org/draft/2020-12/vocab/core': true,
+        'https://example.com/vocab/extension': false,
+        'urn:example:vocab': true,
+        'https://example.com/vocab/invalid': 'yes',
+      },
+    });
+    const results = build({ header: false })(traverse([schema]));
+
+    assertMarkdown(results.meta)
+      .contains('## Meta Vocabularies')
+      .matches(/\| <https:\/\/json-schema\.org\/draft\/2020-12\/vocab\/core> +\| required +\|/)
+      .matches(/\| <https:\/\/example\.com\/vocab\/extension> +\| optional +\|/)
+      .matches(/\| `urn:example:vocab` +\| required +\|/)
+      .doesNotContain('invalid');
+  });
+});
