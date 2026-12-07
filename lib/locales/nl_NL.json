@@ -197,6 +197,11 @@
     "all items that no other keyword evaluates, including in subschemas, must validate against the schema: ": "alle items die door geen ander sleutelwoord geëvalueerd worden, ook in subschema's, moeten valide zijn ten opzichte van het schema: ",
     "unevaluated properties": "niet-geëvalueerde eigenschappen",
     "this object may not have properties other than the ones evaluated by other keywords, including in subschemas": "dit object mag alleen eigenschappen hebben die door andere sleutelwoorden geëvalueerd worden, ook in subschema's",
-    "all properties that no other keyword evaluates, including in subschemas, must validate against the schema: ": "alle eigenschappen die door geen ander sleutelwoord geëvalueerd worden, ook in subschema's, moeten valide zijn ten opzichte van het schema: "
+    "all properties that no other keyword evaluates, including in subschemas, must validate against the schema: ": "alle eigenschappen die door geen ander sleutelwoord geëvalueerd worden, ook in subschema's, moeten valide zijn ten opzichte van het schema: ",
+    "${0} Vocabularies": "${0} vocabulaires",
+    "Schemas that use this schema as their meta-schema can use the keywords of these vocabularies. Implementations must refuse to process such schemas if they do not know a required vocabulary.": "Schema's die dit schema als metaschema gebruiken, kunnen de sleutelwoorden van deze vocabulaires gebruiken. Implementaties moeten weigeren zulke schema's te verwerken als ze een vereist vocabulaire niet kennen.",
+    "Vocabulary": "Vocabulaire",
+    "optional": "optioneel",
+    "required": "vereist"
   }
 }

@@ -983,3 +983,41 @@ describe('Testing Markdown Builder: 2020-12 keywords and earlier forms', () => {
       .contains('**minimum**: the value of this number must greater than or equal to: `0`');
   });
 });
+
+describe('Testing Markdown Builder: vocabularies', () => {
+  it('renders the required and optional vocabularies of a meta-schema', () => {
+    const schema = loader()('meta.schema.json', {
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      $id: 'https://example.com/schemas/meta',
+      title: 'Meta',
+      $vocabulary: {
+        'https://json-schema.org/draft/2020-12/vocab/core': true,
+        'https://example.com/vocab/extension': false,
+        'urn:example:vocab': true,
+        'https://example.com/vocab/a|b': false,
+        'https://example.com/vocab/invalid': 'yes',
+      },
+    });
+    const results = build({ header: false })(traverse([schema]));
+
+    assertMarkdown(results.meta)
+      .contains('## Meta Vocabularies')
+      .matches(/\| <https:\/\/json-schema\.org\/draft\/2020-12\/vocab\/core> +\| required +\|/)
+      .matches(/\| <https:\/\/example\.com\/vocab\/extension> +\| optional +\|/)
+      .matches(/\| `urn:example:vocab` +\| required +\|/)
+      .matches(/\| `https:\/\/example\.com\/vocab\/a\\\|b` +\| optional +\|/)
+      .doesNotContain('invalid');
+  });
+
+  it('renders no vocabularies section for values that are not objects of booleans', () => {
+    const myloader = loader();
+    const values = { list: [true], uri: 'https://example.com/vocab', flags: { 'https://example.com/vocab': 'yes' } };
+    const schemas = Object.entries(values).map(([name, $vocabulary]) => myloader(`${name}.schema.json`, {
+      $id: `https://example.com/schemas/${name}`,
+      $vocabulary,
+    }));
+    const results = build({ header: false })(traverse(schemas));
+
+    Object.keys(values).forEach((name) => assertMarkdown(results[name]).doesNotContain('Vocabularies'));
+  });
+});
