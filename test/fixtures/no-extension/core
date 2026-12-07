@@ -1,0 +1,5 @@
+{
+  "$id": "https://example.com/schemas/core",
+  "description": "Described in the schema. More text.",
+  "type": "string"
+}
