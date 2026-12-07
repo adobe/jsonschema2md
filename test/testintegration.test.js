@@ -329,6 +329,55 @@ describe('Integration Test', () => {
     });
   });
 
+  describe('CLI --resolve', () => {
+    const tmp = path.resolve(__dirname, '..', 'tmp');
+    const fixtures = 'test/fixtures/resolve';
+    const resolve = [
+      '--resolve', `https://example.com/schemas/=${fixtures}/schemas`,
+      '--resolve', `https://example.com/schemas/special/special.schema.json=${fixtures}/special/special.schema.json`,
+    ];
+
+    it('documents the schemas that $refs point to, and links to their files', async () => {
+      await main(['-d', `${fixtures}/input`, '-o', 'tmp/docs', '-x', 'tmp/schemas', ...resolve]);
+      const { links, broken } = await findBrokenLinks(path.resolve(tmp, 'docs'));
+      assert.ok(links > 0);
+      assert.deepStrictEqual(broken, []);
+      // only the inputs are copied
+      assert.deepStrictEqual((await fs.readdir(path.resolve(tmp, 'schemas'))).sort(), [
+        'known.schema.json', 'main.schema.json', 'other.schema.json',
+      ]);
+      const header = await fs.readFile(path.resolve(tmp, 'docs', 'header.md'), 'utf-8');
+      assert.ok(header.includes('[header.schema.json](../../test/fixtures/resolve/schemas/header/v1/header.schema.json "open original schema")'));
+      const special = await fs.readFile(path.resolve(tmp, 'docs', 'special.md'), 'utf-8');
+      assert.match(special, /^# Special Schema\n/);
+    });
+
+    it('documents a schema with the schemas that $refs point to in an output file', async () => {
+      await main(['-d', `${fixtures}/input/main.schema.json`, '-o', 'tmp/main.md', '-x', '-', ...resolve]);
+      assert.deepStrictEqual(await fs.readdir(tmp), ['main.md']);
+      const page = await fs.readFile(path.resolve(tmp, 'main.md'), 'utf-8');
+      assert.match(page, /\n\| \[header\]\(#header\) +\| `object` +\|/);
+      assert.match(page, /\n\| \[special\]\(#special\) +\| `integer` +\|/);
+    });
+
+    it('rejects invalid prefixes', async () => {
+      const errors = [];
+      /* eslint-disable no-console */
+      const olderror = console.error;
+      console.error = (...msg) => errors.push(msg.join(' '));
+      process.exit = (code) => {
+        throw new Error(`exit ${code}`);
+      };
+      try {
+        await assert.rejects(main(['-d', `${fixtures}/input`, '-o', 'tmp', '--resolve', 'schemas/=schemas/']), /exit 1/);
+      } finally {
+        console.error = olderror;
+      }
+      /* eslint-enable no-console */
+      assert.ok(errors.some((msg) => msg.includes('Cannot resolve schemas under "schemas/", which is not an absolute URI.')), errors.join('\n'));
+    });
+  });
+
   describe('YAML schemas', () => {
     const tmp = path.resolve(__dirname, '..', 'tmp');
 

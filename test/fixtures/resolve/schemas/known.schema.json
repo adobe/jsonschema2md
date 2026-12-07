@@ -1,0 +1,5 @@
+{
+  "$id": "https://example.com/schemas/known.schema.json",
+  "title": "Mapped Known",
+  "type": "integer"
+}
