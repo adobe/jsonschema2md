@@ -1,3 +1,18 @@
+# [9.3.0](https://github.com/adobe/jsonschema2md/compare/v9.2.0...v9.3.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* **cli:** report mapped files that are not schema objects ([d210523](https://github.com/adobe/jsonschema2md/commit/d21052392e0cb85334bc539af9e5ec8838eae65d))
+* **markdown:** do not read a schema file without extension as its description ([4678daf](https://github.com/adobe/jsonschema2md/commit/4678daf770352a029e384aa5aa6ad344f54ac3c7))
+* **markdown:** document boolean schemas of properties ([355cd8a](https://github.com/adobe/jsonschema2md/commit/355cd8a1275b73aec9e9e42cd2c76b5949d2aee3))
+
+
+### Features
+
+* **cli:** resolve $refs under URI prefixes from local folders and files ([6a9b804](https://github.com/adobe/jsonschema2md/commit/6a9b804ff7ccabebcdd10762f2cfbab259526fdc)), closes [#581](https://github.com/adobe/jsonschema2md/issues/581)
+* **schema:** fetch schemas that $refs point to under URI prefixes ([35752de](https://github.com/adobe/jsonschema2md/commit/35752deae126b48e78218589f35d51dcda0db239)), closes [#178](https://github.com/adobe/jsonschema2md/issues/178)
+
 # [9.2.0](https://github.com/adobe/jsonschema2md/compare/v9.1.0...v9.2.0) (2026-12-07)
 
 
