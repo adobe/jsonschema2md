@@ -1,3 +1,10 @@
+# [9.2.0](https://github.com/adobe/jsonschema2md/compare/v9.1.0...v9.2.0) (2026-12-07)
+
+
+### Features
+
+* **schema:** resolve $dynamicRef and $recursiveRef in their dynamic scope ([5250140](https://github.com/adobe/jsonschema2md/commit/5250140cf05640a5d2cab69eae2e7f1fa75525c0))
+
 # [9.1.0](https://github.com/adobe/jsonschema2md/compare/v9.0.0...v9.1.0) (2026-12-07)
 
 
