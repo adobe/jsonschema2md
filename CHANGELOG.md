@@ -1,3 +1,10 @@
+## [9.3.1](https://github.com/adobe/jsonschema2md/compare/v9.3.0...v9.3.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* decode percent-encoded local schema filenames ([de034b9](https://github.com/adobe/jsonschema2md/commit/de034b98486cdc3b45d52c08088e9ff17dddc71a))
+
 # [9.3.0](https://github.com/adobe/jsonschema2md/compare/v9.2.0...v9.3.0) (2026-12-07)
 
 
