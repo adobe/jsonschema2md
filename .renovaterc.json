@@ -1,3 +1,13 @@
 {
-  "extends": ["github>adobe/helix-shared"]
+  "extends": ["github>adobe/helix-shared"],
+  "packageRules": [
+    {
+      "description": "The build_min job in main.yaml tests the minimum Node.js version from engines.node in package.json, so Renovate must not move it. The other jobs use ranges such as '26.x' and are not matched. When engines.node changes, update build_min by hand.",
+      "matchManagers": ["github-actions"],
+      "matchFileNames": [".github/workflows/main.yaml"],
+      "matchDepNames": ["node"],
+      "matchCurrentValue": "/^\\d+\\.\\d+\\.\\d+$/",
+      "enabled": false
+    }
+  ]
 }
