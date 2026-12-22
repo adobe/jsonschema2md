@@ -350,6 +350,17 @@ describe('Testing Markdown Builder: enums', () => {
     assertMarkdown(results.arrayenums)
       .contains('| `["P","M"]` | Post Meridiem? |');
   });
+
+  it('Tables have one alignment per column', () => {
+    const tables = Object.values(results)
+      .flatMap((page) => page.children.flat(Infinity))
+      .filter((node) => node && node.type === 'table');
+
+    assert.ok(tables.some(({ children }) => children[0].children.length === 2));
+    tables.forEach(({ align, children }) => {
+      assert.deepStrictEqual(align, children[0].children.map(() => 'left'));
+    });
+  });
 });
 
 describe('Testing Markdown Builder: custom attributes', () => {
