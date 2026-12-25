@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "file://foo/inherited.json",
+  "title": "Method",
+  "type": "string",
+  "meta:enum": {
+    "read": "Fetch"
+  },
+  "enum": [
+    "constructor",
+    "toString",
+    "read"
+  ]
+}
