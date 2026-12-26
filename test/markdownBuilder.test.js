@@ -350,6 +350,15 @@ describe('Testing Markdown Builder: enums', () => {
     assertMarkdown(results.arrayenums)
       .contains('| `["P","M"]` | Post Meridiem? |');
   });
+
+  it('Enum values named like Object members have no inherited explanation', () => {
+    assertMarkdown(results.inheritedenums)
+      .matches(/\| `"constructor"` +\| +\|/)
+      .matches(/\| `"toString"` +\| +\|/)
+      .matches(/\| `"read"` +\| Fetch +\|/)
+      .doesNotContain('native code')
+      .doesNotContain('object Object');
+  });
 });
 
 describe('Testing Markdown Builder: custom attributes', () => {
