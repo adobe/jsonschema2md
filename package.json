@@ -51,7 +51,7 @@
     "ferrum": "1.9.4",
     "fs-extra": "11.4.1",
     "github-slugger": "2.0.0",
-    "js-yaml": "5.5.0",
+    "js-yaml": "5.6.0",
     "json-schema": "^0.4.0",
     "mdast-builder": "1.1.1",
     "mdast-util-to-string": "4.0.0",
@@ -61,7 +61,7 @@
     "remark-stringify": "11.0.0",
     "unified": "11.0.5",
     "unist-util-inspect": "8.1.0",
-    "yargs": "18.2.0"
+    "yargs": "18.2.1"
   },
   "devDependencies": {
     "@adobe/eslint-config-helix": "3.0.36",
