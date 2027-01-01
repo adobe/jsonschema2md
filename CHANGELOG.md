@@ -1,3 +1,10 @@
+## [9.3.5](https://github.com/adobe/jsonschema2md/compare/v9.3.4...v9.3.5) (2027-01-01)
+
+
+### Bug Fixes
+
+* **markdown:** give tables one alignment per column ([892231c](https://github.com/adobe/jsonschema2md/commit/892231c9e8c557b67e90fd2d4fb4082c4db60cdd))
+
 ## [9.3.4](https://github.com/adobe/jsonschema2md/compare/v9.3.3...v9.3.4) (2027-01-01)
 
 
