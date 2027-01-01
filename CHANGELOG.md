@@ -1,3 +1,17 @@
+## [9.3.3](https://github.com/adobe/jsonschema2md/compare/v9.3.2...v9.3.3) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** update external fixes ([#855](https://github.com/adobe/jsonschema2md/issues/855)) ([2942fb3](https://github.com/adobe/jsonschema2md/commit/2942fb3d69037299808ab9d121ac7fb6af51e616))
+
+## [9.3.2](https://github.com/adobe/jsonschema2md/compare/v9.3.1...v9.3.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **markdown:** ignore inherited members when looking up enum explanations ([d2f4e0f](https://github.com/adobe/jsonschema2md/commit/d2f4e0f33f9e115666c29d98f96cbedbc1a34c3c)), closes [#851](https://github.com/adobe/jsonschema2md/issues/851)
+
 ## [9.3.1](https://github.com/adobe/jsonschema2md/compare/v9.3.0...v9.3.1) (2026-12-18)
 
 
