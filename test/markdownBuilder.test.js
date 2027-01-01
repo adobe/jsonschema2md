@@ -346,6 +346,12 @@ describe('Testing Markdown Builder: enums', () => {
       .contains('**enum**: the value of this property must be equal to one of the following values:');
   });
 
+  it('Object Enums Schema looks OK', () => {
+    assertMarkdown(results.objectenums)
+      .contains('| `{"kind":"a"}` | the first kind')
+      .contains('| `{"kind":"b"}` | the second kind');
+  });
+
   it('Array Enums Schema looks OK', () => {
     assertMarkdown(results.arrayenums)
       .contains('| `["P","M"]` | Post Meridiem? |');
