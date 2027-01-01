@@ -1,3 +1,10 @@
+## [9.3.4](https://github.com/adobe/jsonschema2md/compare/v9.3.3...v9.3.4) (2027-01-01)
+
+
+### Bug Fixes
+
+* render enum values that are objects instead of throwing ([30fa9b9](https://github.com/adobe/jsonschema2md/commit/30fa9b9cc9b39187f0237758546a142efd0ae22c))
+
 ## [9.3.3](https://github.com/adobe/jsonschema2md/compare/v9.3.2...v9.3.3) (2026-12-30)
 
 
